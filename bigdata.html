@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>大数据技术概论刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="大数据技术概论课程的期末机考刷题页，共 158 道题，题型有单选题、判断题、问答题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"bigdata","title":"大数据技术概论","sub":"闭卷 · 158 题","note":"共 158 题（单选 88 · 判断 50 · 问答 20），题目和答案来自复习资料《大数据技术概论.xlsx》。原资料里有 88 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s0","t":"s","q":"2021年9月1日，我国（ ）正式施行","a":0,"o":["数据安全法","网络安全法"]},{"id":"s1","t":"s","q":"Apache Spark是一个（ ）","a":0,"o":["大数据处理框架","关系型数据库管理系统"]},{"id":"s2","t":"s","q":"Hadoop生态系统是一种（ ）","a":1,"o":["单机运行的数据库软件","解决大数据问题的平台"]},{"id":"s3","t":"s","q":"HDFS的可扩展性主要体现在（ ）","a":1,"o":["单个节点的性能可以无限提升","随着需求的增加，集群可以轻松扩展到更多节点"]},{"id":"s4","t":"s","q":"HDFS中，如何确保数据的可靠性？","a":1,"o":["只在一个节点保存数据，并定期对其进行校验","对数据进行冗余存储，即保存多个数据备份，并将这些备份存储到不同的节点"]},{"id":"s5","t":"s","q":"k近邻算法是一种简单但强大的（ ）算法","a":0,"o":["分类","聚类"]},{"id":"s6","t":"s","q":"按照数据的结构化程度，我们可将数据分为（ ）","a":1,"o":["定量数据、定性数据和混合数据","结构化数据、半结构化数据和非结构化数据"]},{"id":"s7","t":"s","q":"按照预先设定的搜索规则，编写程序自动浏览并下载目标网页信息的数据采集方法称作（ ）","a":1,"o":["问卷调查数据采集方法","网络爬虫数据采集方法"]},{"id":"s8","t":"s","q":"大数据处理流程中的（ ）步骤是将数据转化为图形，以更直观的方式展示和表达","a":0,"o":["数据的可视化","数据的采集"]},{"id":"s9","t":"s","q":"大数据环境中，用于检测和防止非法用户伪造身份或越权访问的技术是（ ）","a":1,"o":["数据脱敏","访问控制"]},{"id":"s10","t":"s","q":"对于只有二分属性的分类变量，最适合使用（ ）进行数据展示","a":1,"o":["折线图","饼图"]},{"id":"s11","t":"s","q":"分位数分组的基本思想是将样本（ ），各组所包含的样本个数相同","a":0,"o":["等分成若干份","随机抽取若干份"]},{"id":"s12","t":"s","q":"根据已知的类标号建立分类模型的数据集是（ ）","a":1,"o":["测试集","训练集"]},{"id":"s13","t":"s","q":"根据原始数据是否为数据的直接来源，可以将数据分为（ ）","a":1,"o":["定性数据和定量数据","一手数据和二手数据"]},{"id":"s14","t":"s","q":"关于时间序列数据的描述，以下哪一项是错误的？","a":1,"o":["数据按时间顺序排列","不能使用统计方法进行分析"]},{"id":"s15","t":"s","q":"关于数据可视化的描述中，哪一项是错误的（ ）","a":1,"o":["可视化有助于发现数据中的规律","数据可视化只能用于表示定量数据"]},{"id":"s17","t":"s","q":"目前处理大数据的需求，更倾向于使用哪种数据库？（ ）","a":1,"o":["关系型数据库","NoSQL数据库"]},{"id":"s18","t":"s","q":"气泡图中可以用来展示数据信息的属性包括（ ）","a":0,"o":["横坐标、纵坐标、气泡大小和气泡颜色","仅横坐标和纵坐标"]},{"id":"s19","t":"s","q":"如果要反映某学生在6个学期中每学期平均成绩的变化情况，采用（ ）可视化方法较为合适","a":0,"o":["折线图","饼图"]},{"id":"s20","t":"s","q":"散点图中的观测点分布得很分散，没有任何规律，表明两个变量（ ）","a":0,"o":["没有相关关系","存在强正相关关系"]},{"id":"s21","t":"s","q":"世界上最早采用图形菜单驱动界面的统计分析软件是（ ）","a":0,"o":["SPSS","SAS"]},{"id":"s22","t":"s","q":"数据仓库为什么可以帮助企业保持竞争力？","a":0,"o":["提供数据分析功能以及数据可视化和演示功能","减少数据存储空间并降低硬件成本"]},{"id":"s23","t":"s","q":"数据的离散化是指将数据由数值型变量变为（ ）","a":0,"o":["分类型变量","连续型变量"]},{"id":"s24","t":"s","q":"数据预处理的主要目的是（ ）","a":1,"o":["增加数据的规模和复杂度","提高数据的质量和挖掘效率"]},{"id":"s25","t":"s","q":"下列各项不能用于描述数据集中趋势的是（ ）","a":1,"o":["均值","峰值"]},{"id":"s26","t":"s","q":"下列各项不属于Hadoop的特点是（ ）","a":1,"o":["高可靠性","成本高"]},{"id":"s27","t":"s","q":"下列各项不属于大数据采集方法的是（ ）","a":0,"o":["逐一观测采集","网络爬虫采集"]},{"id":"s28","t":"s","q":"下列各项不属于大数据特征的是（ ）","a":1,"o":["数据量大","数据生成慢"]},{"id":"s29","t":"s","q":"下列各项不属于大数据在银行业的应用的是（ ）","a":1,"o":["信用风险评估","疾病预防与治疗"]},{"id":"s30","t":"s","q":"下列各项不属于批处理系统的特点的是（ ）","a":0,"o":["可以实现实时的分析报告或自动响应","适合处理大规模静态数据"]},{"id":"s31","t":"s","q":"下列各项不属于云计算特点的是（ ）","a":1,"o":["按需自助服务","过度配置资源"]},{"id":"s32","t":"s","q":"下列各项关于聚类的描述中，错误的是（ ）","a":0,"o":["在进行建模之前就要有明确的分组预测目标","聚类属于无监督学习方法"]},{"id":"s33","t":"s","q":"下列各项属于定性变量的是（ ）","a":0,"o":["性别","年龄"]},{"id":"s34","t":"s","q":"下列各项属于合规数据的是（ ）","a":1,"o":["未经同意爬取的个人信息","取得使用者同意的个人资料数据"]},{"id":"s35","t":"s","q":"下列各项属于结构化数据的是（ ）","a":1,"o":["网页HTML文档","二维数据表"]},{"id":"s36","t":"s","q":"下列各项属于数据仓库的特点的是（ ）","a":1,"o":["数据频繁实时修改","关注数据随时间的变化"]},{"id":"s37","t":"s","q":"下列各项属于数据仓库的特点的是（ ）","a":1,"o":["以应用为导向，支持日常事务","数据以主题为导向，提供决策支持"]},{"id":"s38","t":"s","q":"下列关于大数据背景下的数据安全问题，哪一项是错误的（ ）","a":1,"o":["数据存储环节同样存在安全风险","大数据背景下的数据安全问题只存在于数据传播过程"]},{"id":"s39","t":"s","q":"下列关于非结构化数据的描述，哪一项是错误的（ ）","a":0,"o":["非结构化数据不可以进行数据分析","非结构化数据没有固定的数据模型"]},{"id":"s40","t":"s","q":"下列关于离散化处理的描述中，错误的是（ ）","a":1,"o":["离散化处理可以简化数据","离散化处理不会影响预测精度"]},{"id":"s41","t":"s","q":"下列关于数据仓库的特点，描述错误的是（ ）","a":1,"o":["数据来自多个数据源","数据源和数据类型单一"]},{"id":"s42","t":"s","q":"下列关于数据仓库三层架构的描述中，正确的是（ ）","a":0,"o":["底层由数据仓库服务器组成","顶层由数据仓库服务器组成"]},{"id":"s43","t":"s","q":"下列关于数据预处理的描述中，错误的是（ ）","a":0,"o":["数据预处理中，无论何时数据都需要降维处理","数据预处理包括数据清洗和数据集成"]},{"id":"s44","t":"s","q":"下列哪个是常用的网络爬虫工具或框架？","a":0,"o":["Scrapy","Hive"]},{"id":"s45","t":"s","q":"下列哪个应用场景不属于大数据在医疗领域的应用（ ）","a":1,"o":["电子病历分析","动物饲养管理"]},{"id":"s46","t":"s","q":"下列哪项并非大数据在电商领域的应用？","a":1,"o":["精准营销","生态保护"]},{"id":"s47","t":"s","q":"下列哪项不是大数据存储技术NoSQL的特点（ ）？","a":1,"o":["易于水平扩展","建立严格的数据关系结构"]},{"id":"s48","t":"s","q":"下列哪项不是大数据在电商领域的主要应用（ ）","a":1,"o":["精准营销","航天探索"]},{"id":"s49","t":"s","q":"下列哪项是无监督学习的典型应用？（ ）","a":1,"o":["决策树分类","聚类分析"]},{"id":"s50","t":"s","q":"下列哪一项不是大数据处理面临的挑战（ ）","a":1,"o":["数据质量参差不齐","数据量小导致结果不准确"]},{"id":"s51","t":"s","q":"下列哪一项不是定性变量的例子（ ）？","a":1,"o":["性别","身高"]},{"id":"s52","t":"s","q":"下列哪种不是数据预处理中用于数据清洗的技术（ ）","a":0,"o":["数据加密","缺失值填补"]},{"id":"s53","t":"s","q":"下列哪种数据属于半结构化数据（ ）","a":1,"o":["关系数据库表","XML"]},{"id":"s54","t":"s","q":"下列哪种语言被广泛应用于大数据分析和机器学习中（ ）","a":0,"o":["Python","Pascal"]},{"id":"s55","t":"s","q":"下列属于数据的应用风险的是（ ）","a":0,"o":["个人账号攻击","数据采集设备故障"]},{"id":"s56","t":"s","q":"下列数据库中，属于文档数据库的是（ ）","a":1,"o":["MySQL","MongoDB"]},{"id":"s57","t":"s","q":"下列有关SQL数据库的局限性，描述错误的是（ ）","a":1,"o":["扩展性有限","无法保证事务处理的可靠性"]},{"id":"s58","t":"s","q":"下面哪个场景不适合用k近邻法进行分类（ ）","a":0,"o":["天气预报","手写数字识别"]},{"id":"s59","t":"s","q":"以下关于聚类分析的描述中，错误的是（ ）","a":1,"o":["聚类分析是一种无监督学习方法","聚类分析的目的是找出已知类别的数据"]},{"id":"s60","t":"s","q":"以下可视化图形中，（ ）是由数据集合中的最大值、最小值、中位数和两个四分位数绘制而成","a":0,"o":["箱线图","直方图"]},{"id":"s61","t":"s","q":"以下哪一项是大数据处理涉及的隐私保护问题（ ）","a":1,"o":["数据存储空间不足","数据的敏感信息泄露"]},{"id":"s62","t":"s","q":"以下哪种大数据分析方法旨在将相似对象组合在一起？","a":0,"o":["聚类分析","分类分析"]},{"id":"s63","t":"s","q":"以下哪种大数据分析技术可以发现数据集中潜在的关联规则？","a":1,"o":["聚类分析","关联规则挖掘"]},{"id":"s64","t":"s","q":"以下哪种方法不适合用于表示两个变量间的关系？","a":1,"o":["散点图","直方图"]},{"id":"s65","t":"s","q":"以下哪种方法不适宜处理大数据中的异常值（ ）","a":0,"o":["直接将异常值赋值为极大值","删除异常值"]},{"id":"s66","t":"s","q":"以下哪种方法不适用于在线数据集的实时收集（ ）？","a":0,"o":["问卷调查","网络爬虫"]},{"id":"s67","t":"s","q":"以下哪种方法不属于常见的数据挖掘任务（ ）","a":0,"o":["数据标记","分类"]},{"id":"s68","t":"s","q":"以下哪种图形适合展示时间序列数据？","a":0,"o":["折线图","饼图"]},{"id":"s69","t":"s","q":"用以表示变量之间关系的一种可视化方法是（ ）","a":0,"o":["散点图","饼图"]},{"id":"s70","t":"s","q":"在Hadoop的HDFS架构中，以下哪项功能不是主节点（NameNode）的职责（ ）？","a":1,"o":["管理文件系统命名空间","存储实际的数据块"]},{"id":"s71","t":"s","q":"在Hadoop生态系统中，被视作Hadoop生态系统的大脑，负责节点集群的任务调度和资源分配的组件是（ ）","a":1,"o":["MapReduce","YARN"]},{"id":"s72","t":"s","q":"在Hadoop生态系统中，主要负责跨节点存储结构化或非结构化数据，并以日志文件的形式管理数据的组件是（ ）","a":1,"o":["YARN","HDFS"]},{"id":"s73","t":"s","q":"在HDFS的工作机制中，如果NameNode无法正常工作，它会做什么？（ ）","a":1,"o":["将数据块直接转存到客户端","重新分配DataNode的处理任务"]},{"id":"s74","t":"s","q":"在HDFS架构中，以下哪一项行为由数据节点（DataNodes）执行（ ）","a":0,"o":["存储数据块","管理文件系统命名空间"]},{"id":"s75","t":"s","q":"在大数据处理中，用以确保数据完整性、防止被非法篡改的安全技术是（ ）","a":1,"o":["身份认证","数据水印技术"]},{"id":"s76","t":"s","q":"在大数据的安全与隐私保护中，下列哪一项是用来防止数据在传输过程中被窃取或篡改的（ ）","a":0,"o":["数据加密","数据备份"]},{"id":"s77","t":"s","q":"在大数据的处理流程中，下列各项中最先进行的是（ ）","a":0,"o":["采集与预处理","数据的可视化"]},{"id":"s78","t":"s","q":"在大数据的挖掘中，用于解决分类问题的机器学习算法不包括（ ）","a":0,"o":["线性回归","决策树"]},{"id":"s79","t":"s","q":"在大数据分析和处理中，以下哪种算法经常用于进行数据降维？","a":0,"o":["主成分分析算法","Apriori算法"]},{"id":"s80","t":"s","q":"在大数据中，以下哪项可能导致个人信息被泄露？","a":1,"o":["严格的访问控制措施","不完善的隐私保护政策"]},{"id":"s81","t":"s","q":"在工业网络实时监控系统中，需要连续不断地采集和处理数据。以下（ ）不属于这种计算模式","a":0,"o":["批量计算","流式计算"]},{"id":"s82","t":"s","q":"在进行数据分析时，通常将定性变量转换为（ ）以便进行数学分析和建模","a":0,"o":["定量变量","定性变量"]},{"id":"s83","t":"s","q":"在数据仓库的三层架构中，哪一层可以实现数据的快速查询？","a":0,"o":["中间层","底层"]},{"id":"s84","t":"s","q":"在数据的变换中，下列哪种处理方式能够消除不同变量之间量纲、数量级等属性的差异，使得各数据可以进行综合分析比较？","a":0,"o":["标准化","离散化"]},{"id":"s85","t":"s","q":"在数据可视化中，适合表示数据随时间变化的趋势的是（ ）","a":1,"o":["饼图","折线图"]},{"id":"s86","t":"s","q":"在数据挖掘中，用以预测具有连续值输出的问题，一般选用（ ）方法","a":1,"o":["分类","回归"]},{"id":"s87","t":"s","q":"在以二维表形式表示的数据集中，行表示（ ）","a":0,"o":["样本","属性"]},{"id":"s88","t":"s","q":"噪声是指测量数据中的（ ）","a":1,"o":["缺失值","随机误差"]},{"id":"j89","t":"j","q":"DIKW模型描述了数据如何逐步转化为信息、知识及智慧的过程。","a":0},{"id":"j90","t":"j","q":"Hadoop和Spark都是大数据处理的工具，其中Hadoop适用于处理大量静态数据，而Spark适合处理需要实时处理的数据流。","a":0},{"id":"j91","t":"j","q":"k近邻算法实际上是一种分类算法，其通过找出样本最近的k个邻居并根据多数投票进行分类。","a":0},{"id":"j92","t":"j","q":"MapReduce基于分而治之的算法范式，利用多台计算机完成数据处理","a":0},{"id":"j93","t":"j","q":"MapReduce可以通过在存储数据的节点上进行有效地任务调度来减少对网络资源的浪费，并且因为所有节点都在并行处理数据，可以大幅度缩短处理时间。","a":0},{"id":"j94","t":"j","q":"NoSQL和NewSQL数据库是为满足非结构化数据和大数据处理应用的特殊要求，作为对关系型数据库的补充而出现的。","a":0},{"id":"j95","t":"j","q":"NoSQL数据库，如Cassandra和MongoDB，是设计用来处理大量数据的数据库系统。","a":0},{"id":"j96","t":"j","q":"NoSQL数据库是专门为大数据和实时网页应用设计的，因此通常不支持ACID事务。","a":0},{"id":"j97","t":"j","q":"大数据的采集技术已经逐渐成为数据高速增长的主要推动因素之一，成为大数据技术的重要活动。","a":0},{"id":"j98","t":"j","q":"大数据的五个V特性是：体量（Volume）、速度（Velocity）、价值（Value）、多样性（Variety）和真实性（Veracity）。","a":0},{"id":"j99","t":"j","q":"大数据分析就是对大量复杂的数据进行分析，以揭示隐藏的模式、未知的关联、市场趋势、客户偏好等有用信息。","a":0},{"id":"j100","t":"j","q":"大数据技术主要处理的数据类型是结构化数据，而对于非结构化数据处理能力较弱。","a":1},{"id":"j101","t":"j","q":"大数据科学不仅包括数据采集和数据分析，还涵括数据预处理、数据存储和数据管理等环节。","a":0},{"id":"j102","t":"j","q":"大数据预处理阶段不包括数据插补步骤。","a":1},{"id":"j103","t":"j","q":"大数据在诸如消费者行为监测、市场趋势分析等一系列商业领域都有广泛的应用。","a":0},{"id":"j104","t":"j","q":"大数据中的\"大\"主要指的是数据种类的多样性，而不是指数据量的大小。","a":1},{"id":"j105","t":"j","q":"电子商务通过大数据技术优化推荐算法，改善用户购物体验。","a":0},{"id":"j106","t":"j","q":"对于数据缺失的现象，数据预处理通过如删除、插补等方式进行处理。","a":0},{"id":"j107","t":"j","q":"对于一个分类变量的各类别的频数占比，常用柱形图、条形图和饼图来展示。","a":0},{"id":"j108","t":"j","q":"对于一组数值型数据的中位数、四分位数等分布情况，常用箱线图来展示。","a":0},{"id":"j109","t":"j","q":"对于预测样本的分类，决策树从根节点开始，根据预测样本的属性结果选择适当的分支，直到到达某个叶节点的类标号。","a":0},{"id":"j110","t":"j","q":"根据数据在收集过程中是否控制有关因素，可以将数据分为观测数据和实验数据。","a":0},{"id":"j111","t":"j","q":"根据数据在收集过程中是否有控制因素，可以将数据分为截面数据和时间序列数据。","a":1},{"id":"j112","t":"j","q":"关系数据库是用来存储和访问具有彼此相关性数据的数据库。","a":0},{"id":"j113","t":"j","q":"黑客技术的非法入侵是大数据隐私保护所面临的主要威胁之一。","a":0},{"id":"j114","t":"j","q":"疾病预防和治疗属于大数据在生物医学领域的应用。","a":0},{"id":"j115","t":"j","q":"聚类分析是一种常用的无监督学习方法，用于发现数据集中的模式或结构。","a":0},{"id":"j116","t":"j","q":"决策树是一种简单高效的分类模型。","a":0},{"id":"j117","t":"j","q":"批处理系统支持作业执行状态的监控。","a":0},{"id":"j118","t":"j","q":"气泡图中气泡的面积大小没有实际意义。","a":1},{"id":"j119","t":"j","q":"缺失值的处理方法只有直接删除，没有其他的处理方法。","a":1},{"id":"j120","t":"j","q":"散点图是最常用于展示两个数值型变量之间关系的可视化方法。","a":0},{"id":"j121","t":"j","q":"适当地使用数据脱敏技术，可以有效地减少敏感数据在采集、传输、使用等环节中的暴露，降低敏感数据泄露的风险。","a":0},{"id":"j122","t":"j","q":"数据安全性与隐私保护并不需要遵守相关法律和政策规定。","a":1},{"id":"j123","t":"j","q":"数据的收集过程中，数据采集的工具和方法对数据质量、全面性和后续处理没有影响。","a":1},{"id":"j124","t":"j","q":"数据科学的发展不仅可以推动学科的发展，而且能够助推相关产业的发展与进步。","a":0},{"id":"j125","t":"j","q":"数据可视化的作用仅限于将抽象的数据进行可视表达，无法帮助我们发现数据中的规律和特征。","a":1},{"id":"j126","t":"j","q":"数据清洗就是将无用的、重复的、不完整的数据进行修改或删除，以保证数据质量的过程。","a":0},{"id":"j127","t":"j","q":"数据缺失的现象大量存在而又无法避免。","a":0},{"id":"j128","t":"j","q":"数据预处理的过程中不需要进行数据转换。","a":1},{"id":"j129","t":"j","q":"数据预处理的一种方法是数据归一化，它将所有数据缩放到一个固定的范围中，以消除数据之间的尺度差异。","a":0},{"id":"j130","t":"j","q":"特征选择是指选择对预测结果影响力较大的特征，以改善学习算法的性能和解释性。","a":0},{"id":"j131","t":"j","q":"通过收集特定疾病患者群体的数据信息来分析该疾病的具体诱因，是大数据在医学领域中的一种重要应用。","a":0},{"id":"j132","t":"j","q":"相对于结构化数据，非结构化数据的主要特点是没有固定的格式，它可能来自各种源，并且无法直接存入传统的关系型数据库。","a":0},{"id":"j133","t":"j","q":"样本相关系数（correlation coefficient）可以用于衡量两个变量之间的线性关系强度。","a":0},{"id":"j134","t":"j","q":"在大数据的应用中，只需要依赖大数据分析技术，与各行业的业务关联性并不大。","a":1},{"id":"j135","t":"j","q":"在大数据环境下，数据使用的合规性并不需要考虑，因为大数据的收集和分析主要是为了提供更好的服务和产品。","a":1},{"id":"j136","t":"j","q":"在分布式文件系统HDFS中，数据丢失的问题可以通过在多个数据节点上复制相同的数据块来解决。","a":0},{"id":"j137","t":"j","q":"在数据分析中，数据可视化只是一种辅助工具，不具有实际的分析功能。","a":1},{"id":"j138","t":"j","q":"遵守GDPR等数据保护法规，不仅能够保护个人和企业数据的安全，也有助于提升企业的声誉和客户信任。","a":0},{"id":"e139","t":"e","q":"大数据在应用中主要面临哪些挑战？","a":"大数据在应用中主要面临数据的获取、存储、处理和分析的困难，以及数据的安全性和隐私保护的问题。此外，大数据应用还需要解决数据的质量、可靠性、实时性、分布式计算和算法等方面的挑战。"},{"id":"e140","t":"e","q":"当预测变量包含的缺失值比率较高时，我们一般使用什么方法处理？为什么要这样做？","a":"处理方法：伸出发、模型预测法、多重插补法。原因：缺失率搞时，简单填充会严重扭曲数据分布。删除发快速去掉无效数据，模型预测法和多重插补法能更精准估算缺失值，减少偏差，保障分析准确性。"},{"id":"e141","t":"e","q":"非结构化数据在大数据时代的特点和挑战是什么？","a":"非结构化数据通常包含办公文档、图像、声音、树结构和文本等，不存在或者很难发现统一的数据结构，不能以二维表的形式存储在数据库中。非结构数据的容量大、产生速度快并且来源多样，且非结构化数据增长速度比结构化数据增长速度高。由于没有规定的结构，需要特定软件才能浏览，因此无法直接在传统的关系数据库中存储、管理和处理，给数据分析带来挑战。"},{"id":"e142","t":"e","q":"请分别解释结构化数据、非结构化数据和半结构化数据的含义，并各自举一个例子？","a":"1.结构化数据：格式固定有序，可表格存储，易分析。例：Excel学习成绩表、数据库客户信息。2.非机构化数据，无固定格式、结构混乱，需要特殊解析。例：微信文字动态、短视频、会议录音。3.半结构化数据，无严格格式，含属性标记，有一定逻辑。例：JSON数据、HTML网页代码等"},{"id":"e143","t":"e","q":"请简述大数据的价值所在？","a":"大数据的价值在于可以通过对海量数据的分析和挖掘，帮助企业发现潜在的商业机会、改善决策过程、提升运营效率、优化用户体验等，从而实现商业增长和竞争优势。"},{"id":"e144","t":"e","q":"请简述基于人口统计的推荐算法有何特点及应用场景。","a":"基于人口统计的推荐算法主要是根据用户的人口学信息(如性别，年龄，职业等)给用户推荐物品，其特点是不需要用户的历史行为数据，只需要用户的基本信息，适用场景包括新用户推荐等场合。"},{"id":"e145","t":"e","q":"请简述解释大数据中的“脏数据”是什么以及可能的产生原因。","a":"“脏数据”是指存有错误或者不一致性的数据，可能的产生原因包括数据采集过程中的误差、数据转换过程中的不一致、系统性的数据错误等。"},{"id":"e146","t":"e","q":"请简述决策树在大数据分析中的应用以及其主要优缺点？","a":"应用：贷款风险评级、疾病诊断、客服分群、设备故障诊断。优点：直观易懂对数据与处理要求。缺点：对噪声敏感，预测偏倚"},{"id":"e147","t":"e","q":"请解释K均值聚类算法的基本步骤是什么？","a":"1.确定K并随随机选出始聚类中心2.计算数据点与中心距离，划分至最近簇3.计算各簇均值更新聚类中心4.重复2-3步至中心稳定或大迭代次数。"},{"id":"e148","t":"e","q":"请解释什么是分类方法，什么是训练集和检验集，并给出一些常见的分类算法。","a":"分类方法是根据输入数据建立属性集X和类标号Y之间联系的分类模型。训练集用于建立分类模型，类别标签已知，而检验集中的类别标签未知，用于预测其类别。常见的分类算法包括k近邻法，朴素贝叶斯分类器，C5.0，AdaBoost，随机森林，支持向量机等。"},{"id":"e149","t":"e","q":"请解释什么是截面数据，并给出一个相关的例子。","a":"指同一时间点多个研究对象的同一变量数据。比如2024全国各省市GDP数据"},{"id":"e150","t":"e","q":"请列举三种大数据在教育领域的应用。","a":"个性化学习推荐、学情动态监测与干预、课程设计优化"},{"id":"e151","t":"e","q":"请列举三种大数据在金融领域的应用。","a":"欺诈交易实时识别、智能投顾个性化推荐、多维度信用评估"},{"id":"e152","t":"e","q":"请列举三种大数据在汽车领域的应用。","a":"精准营销、交通事故预防和无人驾驶"},{"id":"e153","t":"e","q":"请说明什么是数据降维，在大数据处理中，其作用是什么？","a":"指通过保留原始数据中最具代表性的调整，减少数据维度的过程。在大数据处理中，数据降维的作用是减少数据的存储空间和计算复杂度，提高数据处理的效率。"},{"id":"e154","t":"e","q":"数据离散化的定义是什么？","a":"指数据有数值型变量分成分类型变量，即将变量的取值由原来的一个区间内连续取值映射到为若干个有限个值。"},{"id":"e155","t":"e","q":"数据整理的内容主要包括哪四个方面？","a":"数据审核、数据分类、数据清洗、数据汇总"},{"id":"e156","t":"e","q":"为什么我们在做聚类分析之前需要进行特征选择或者特征抽取？","a":"数据的提取、数据的连接、数据的聚合、去除冗余和重复。"},{"id":"e157","t":"e","q":"银行如何利用大数据进行风险管理？","a":"银行使用大数据技术可以有效分析经营过程中可能会存在的风险因素，比如通过整合银行内外部数据，了解客户贷前准入情况、贷后偿债分线等信息，及时发现并控制客户风险。"},{"id":"e158","t":"e","q":"在教育领域，大数据主要能够带来哪些创新应用？","a":"1、差异化教学方案制定2.教育资源统筹配置3.升学择校智能指导4.教学质量精准改进。"}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

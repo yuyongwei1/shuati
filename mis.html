@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>管理信息系统刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="管理信息系统课程的期末机考刷题页，共 125 道题，题型有单选题、判断题、问答题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"mis","title":"管理信息系统","sub":"闭卷 · 125 题","note":"共 125 题（单选 67 · 判断 54 · 问答 4），题目和答案来自复习资料《管理信息系统.xlsx》。原资料里有 67 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s0","t":"s","q":"信息使用能力就是指利用信息进行正确决策的能力。它取决于信息敏感力、信息转化力、__________。","a":0,"o":["信息决策力","信息收集力"]},{"id":"s21","t":"s","q":"B/S是一种重要的网络计算机模式，其含义是（ ）。","a":0,"o":["浏览器/服务器模式","客户/服务器模式"]},{"id":"s22","t":"s","q":"C/S是一种重要的网络计算模式，其含义是（ ）。","a":1,"o":["浏览器/服务器模式","客户/服务器模式"]},{"id":"s23","t":"s","q":"ERP的含义是（ ）。","a":1,"o":["物料需求计划","企业资源计划"]},{"id":"s24","t":"s","q":"MRP-II是在（ ）的基础上发展起来的。","a":0,"o":["物料需求计划","企业资源计划"]},{"id":"s25","t":"s","q":"按组织职能构建的管理信息系统，其结构为（ ）。","a":0,"o":["职能结构","层次结构"]},{"id":"s26","t":"s","q":"帮助系统分析员了解一个组织内部业务处理活动的内容与工作流程的图表是（ ）。","a":1,"o":["数据流图","业务流程图"]},{"id":"s27","t":"s","q":"程序设计语言的发展通常可分为三个阶段，按顺序分别是（ ）。","a":0,"o":["机器语言、汇编语言、高级语言","汇编语言、机器语言、高级语言"]},{"id":"s28","t":"s","q":"从使用者角度看，任何一个管理信息系统均有明确的目标，并由若干具体功能组成，为了完成这个目标，各功能相互联系，构成了一个有机结合的整体，表现出系统的特征，这就是管理信息系统的（ ）。","a":0,"o":["功能结构","层次结构"]},{"id":"s29","t":"s","q":"当原有系统完全不能使用时所采取的切换方式是（ ）。","a":1,"o":["平行切换","直接切换"]},{"id":"s30","t":"s","q":"导出模块结构图的基础是（ ）。","a":1,"o":["业务流程图","数据流图"]},{"id":"s31","t":"s","q":"对当前系统进行初步调查所在的阶段是（ ）。","a":1,"o":["系统分析阶段","总体规划阶段"]},{"id":"s32","t":"s","q":"关于MIS的建设，下列叙述正确的是（ ）。","a":0,"o":["在结构化方法中，“自顶向下”是主导原则","在结构化方法中，“自底向上”是主导原则"]},{"id":"s33","t":"s","q":"关于管理信息系统开发的的组织管理工作，以下叙述不正确的是（ ）。","a":0,"o":["系统开发的进度与投入的人力成正比","系统开发需要成立专门的开发领导小组"]},{"id":"s34","t":"s","q":"管理活动的高、中、基3个层次分别对应着3种类型的决策过程，即（ ） 。","a":1,"o":["结构化决策、半结构化决策和非结构化决策","非结构化决策、半结构化决策和结构化决策"]},{"id":"s35","t":"s","q":"管理信息的特点是（ ）。","a":0,"o":["信息处理方法的多样性","信息来源单一"]},{"id":"s36","t":"s","q":"管理信息系统的层次结构中，最高层是（ ）。","a":1,"o":["管理控制子系统","战略计划子系统"]},{"id":"s37","t":"s","q":"管理信息系统的功能很多，下列中一般认为不属于管理信息系统功能的是（ ）。","a":0,"o":["办公自动化功能","数据处理功能"]},{"id":"s38","t":"s","q":"管理信息系统的功能很多，一般认为不属于管理信息系统功能的是（ ）。","a":0,"o":["系统开发功能","预测功能"]},{"id":"s39","t":"s","q":"管理信息系统的三大核心技术是（ ）。","a":1,"o":["计算机网络、多媒体、人工智能","计算机网络、数据库、开发语言"]},{"id":"s40","t":"s","q":"管理信息系统的学科基础是（ ）。","a":1,"o":["经济学、管理学、心理学","管理科学、系统科学、计算机科学"]},{"id":"s41","t":"s","q":"管理信息系统的纵向结构是按（ ）划分的。","a":0,"o":["管理层次","组织职能"]},{"id":"s42","t":"s","q":"国家信息化发展战略的总体目标是建设网络强国，具体规划了“三步走”，时间节点分别是2020年、2025年、__________。","a":0,"o":["本世纪中叶","2030年"]},{"id":"s43","t":"s","q":"计算机系统组成的两大部分是（ ）。","a":1,"o":["主机和外设","硬件和软件"]},{"id":"s44","t":"s","q":"结构化开发方法是一种开发管理信息系统较为成熟的方法，下列选项中，不具有该方法所具有的特征是（ ）。","a":1,"o":["严格区分工作阶段","动态地定义系统功能"]},{"id":"s45","t":"s","q":"模块结构图是（ ）阶段的结果（ ）。","a":0,"o":["系统设计","系统分析"]},{"id":"s46","t":"s","q":"耦合表示模块之间联系的程度，如果两个模块之间传输的信息是控制信息，则这种耦合方式称为（ ）。","a":0,"o":["控制耦合","数据耦合"]},{"id":"s47","t":"s","q":"企业信息管理主要研究企业信息的来源和使用、信息的保管方法和管理手段，以__________，并为信息增值做好准备。","a":0,"o":["提高信息的使用效率","降低信息的存储成本"]},{"id":"s48","t":"s","q":"软件危机通常是指在计算机软件开发和维护中所产生的一系列严重问题，这些问题中相对次要的因素是（ ）。","a":0,"o":["软件性能","软件成本"]},{"id":"s49","t":"s","q":"事务型管理信息系统的主要目的是（ ）。","a":1,"o":["为高层管理者提供战略决策支持","具体业务过程的自动化"]},{"id":"s50","t":"s","q":"数据库设计的主要步骤不包括（ ）。","a":0,"o":["界面设计","需求分析"]},{"id":"s51","t":"s","q":"数据流图的基本符号包括：（ ）","a":1,"o":["模块、调用、数据、控制信息","数据流、加工、文件、数据源和终点"]},{"id":"s52","t":"s","q":"所谓管理信息系统的横向结构是按（ ）划分的。","a":0,"o":["组织或机构的职能","管理层次"]},{"id":"s53","t":"s","q":"系统测试的对象是（ ）。","a":1,"o":["单个模块","整个系统"]},{"id":"s54","t":"s","q":"系统的存在需要3个基本条件，即：（ ）。","a":0,"o":["要素、功能、结构","输入、处理、输出"]},{"id":"s55","t":"s","q":"系统分解的原则包括（ ）。","a":0,"o":["可控性原则、功能聚合性原则、接口标准化原则","完整性原则、可行性原则、经济性原则"]},{"id":"s56","t":"s","q":"系统分析阶段的目标是完成（ ）。","a":0,"o":["系统逻辑设计","系统物理设计"]},{"id":"s57","t":"s","q":"系统分析员应当（ ）。","a":1,"o":["只需精通计算机编程技术","是用户和计算机技术人员的有效协调者与组织者"]},{"id":"s58","t":"s","q":"系统设计报告描述了新系统的（ ）。","a":1,"o":["逻辑模型","物理模型"]},{"id":"s59","t":"s","q":"系统设计说明书描述了新系统的（ ）。","a":1,"o":["逻辑模型","物理模型"]},{"id":"s60","t":"s","q":"系统实施的依据是（ ）。","a":0,"o":["系统分析与设计文档资料","用户的口头需求"]},{"id":"s61","t":"s","q":"系统实施与转换是落实系统研制方案的关键阶段，其任务不包括（ ）。","a":0,"o":["数据库设计","程序设计与调试"]},{"id":"s62","t":"s","q":"系统总体规划的最终目的是（ ）。","a":0,"o":["勾画出企业信息系统建设的蓝图","完成系统的详细设计"]},{"id":"s63","t":"s","q":"下列说法不正确的是（ ）。","a":0,"o":["管理信息系统在技术上依靠计算机网络和数据库，因而管理信息系统是一个技术系统","管理信息系统是一个人机系统"]},{"id":"s64","t":"s","q":"下列系统测试方法中属于“穷举路径”测试的是（ ）","a":0,"o":["白盒测试法","黑盒测试法"]},{"id":"s65","t":"s","q":"下列最差的耦合方式是（ ）。","a":1,"o":["数据耦合","内容耦合"]},{"id":"s66","t":"s","q":"下面所列对系统测试表述不正确的是（ ）。","a":1,"o":["系统测试是为了发现程序中的错误","系统测试是要说明程序无错"]},{"id":"s67","t":"s","q":"新老系统的转换有同时使用的过度期，这种系统转换方式称为（ ）","a":1,"o":["直接切换","平行切换"]},{"id":"s69","t":"s","q":"信息系统的英文缩写是：（ ）。","a":1,"o":["MIS","IS"]},{"id":"s70","t":"s","q":"信息系统开发的可行性研究可以从三个方面入手，下列选项中不包括（ ）。","a":1,"o":["技术可行性分析","信息可行性分析"]},{"id":"s71","t":"s","q":"信息系统开发各阶段的顺序是（ ）。","a":0,"o":["总体规划、系统分析、系统设计、系统实施、运行维护、系统评价","系统分析、总体规划、系统设计、系统实施、运行维护、系统评价"]},{"id":"s72","t":"s","q":"信息系统是由硬件、软件、数据库、远程通讯和网络、人员以及过程组成的，其中起主导作用的是（ ）。","a":0,"o":["人员","硬件"]},{"id":"s73","t":"s","q":"信息与管理一样，也具有层次性，从信息来源看，高层信息主要来自（ ）。","a":0,"o":["外部","内部"]},{"id":"s74","t":"s","q":"信息源中的同一信息可以为多个信息接受者使用，这种特性称为信息的（ ）。","a":0,"o":["共享性","时效性"]},{"id":"s75","t":"s","q":"一般情况下，可将管理分为三个层次，即高层、中层和基层，其中高层管理属于（ ）。","a":0,"o":["战略级管理","战术级管理"]},{"id":"s76","t":"s","q":"一个合理的模块划分应该是内部联系（ ）。","a":0,"o":["强","弱"]},{"id":"s77","t":"s","q":"一种从用户的基本需求入手，快速地实现新系统的一个原型，用户、开发者及其它有关人员在适用原型的过程中，反复修改原型系统，确定各种需求细节，最终达到建立系统的目的的方法为（ ）。","a":1,"o":["结构化方法","原型化法"]},{"id":"s78","t":"s","q":"以下关于管理信息系统特点的说法，错误的是（ ）。","a":0,"o":["管理信息系统是模型驱动的","管理信息系统是面向管理决策的"]},{"id":"s79","t":"s","q":"原型化方法一般可分为三类，即（ ）。","a":0,"o":["探索型、实验型、演化型","结构型、功能型、演化型"]},{"id":"s80","t":"s","q":"在管理信息系统的开发过程中，最重要的阶段是（ ）。","a":0,"o":["需求分析","系统设计"]},{"id":"s81","t":"s","q":"在系统开发过程中，系统详细调查所处的阶段是（ ）。","a":0,"o":["系统分析","总体规划"]},{"id":"s82","t":"s","q":"在系统设计时应（ ）。","a":0,"o":["按逻辑功能划分子系统","按物理位置划分子系统"]},{"id":"s83","t":"s","q":"在系统设计时应按（ ）。","a":1,"o":["按物理位置划分子系统","按职能划分子系统"]},{"id":"s84","t":"s","q":"战术级计划和控制的管理信息适用于（ ）。","a":1,"o":["高层管理","中层管理"]},{"id":"s85","t":"s","q":"总体规划的目的包括（ ）。","a":1,"o":["编写程序代码、调试程序、进行系统测试","保证信息共享、协调子系统间的工作、使开发工作有序进行"]},{"id":"s86","t":"s","q":"总体规划阶段的主要工作不包括（ ）。","a":0,"o":["建立系统的逻辑模型","对现行系统进行初步调查"]},{"id":"s87","t":"s","q":"总体上说，管理信息系统由四大部分组成，它们是（ ）。","a":1,"o":["硬件、软件、数据库和人员","信息源、信息处理器、信息用户和信息管理者"]},{"id":"j88","t":"j","q":"BPR的过程就是企业信息化的过程。","a":0},{"id":"j89","t":"j","q":"CIO更多地应该是个管理者而不是具体的技术人员。","a":0},{"id":"j90","t":"j","q":"MIS的开发必须在具备一定条件下才能着手进行。","a":0},{"id":"j91","t":"j","q":"MIS的开发方式有自行开发、委外开发和合作开发等几种，最好的方式是自行开发。","a":1},{"id":"j92","t":"j","q":"MIS开发的核心问题是采用何种语言、数据库编写程序代码。","a":1},{"id":"j93","t":"j","q":"MIS是一个人机合成系统，充分发挥人和机各自的特长，是MIS的目标所在。","a":0},{"id":"j94","t":"j","q":"MIS是一个软件系统，属于无形资产，其效益不易用货币形式直接反映。","a":0},{"id":"j95","t":"j","q":"MIS之所以要以计算机网络为基础主要是进行信息的贮备和加工处理。","a":1},{"id":"j96","t":"j","q":"白盒测试法是一种穷举输入的测试方法。","a":1},{"id":"j97","t":"j","q":"编码是用数字或字符来代表事物或属性的符号，编码设计就是给有需要的实体及属性进行相应的编码","a":0},{"id":"j98","t":"j","q":"程序设计过程就是把系统分析的结果翻译成可为计算机理解、可执行的代码的过程。","a":0},{"id":"j99","t":"j","q":"程序语言的发展顺序依据是汇编语言、机器语言、高级语言。","a":1},{"id":"j100","t":"j","q":"从概念结构看，可以把任何组织的管理体系都视作管理信息系统。","a":0},{"id":"j101","t":"j","q":"从概念上看，管理信息系统由信息源、信息处理器、信息用户和信息管理者四大部件组成。","a":0},{"id":"j102","t":"j","q":"从管理/职能角度看，MIS具有金字塔结构。","a":0},{"id":"j103","t":"j","q":"服务器是计算机的一种，是指网络上一种为客户端计算机提供各种服务的高性能计算机。","a":0},{"id":"j104","t":"j","q":"管理活动的高、中、基3个层次分别对应着结构化、半结构化和非结构化3种决策过程。","a":1},{"id":"j105","t":"j","q":"管理信息系统按照核心业务活动分类可分为电子业务系统、电子政务系统和电子商务系统。","a":0},{"id":"j106","t":"j","q":"管理信息系统按照数据处理方式分类可分为操作性管理信息系统和事务型管理信息系统","a":1},{"id":"j107","t":"j","q":"管理信息系统的开发，单纯是一种用某种计算机语言编制程序的工作。","a":1},{"id":"j108","t":"j","q":"管理信息系统的软件结构主要是应用开发工具。","a":1},{"id":"j109","t":"j","q":"管理信息系统的主要任务是从大量的数据中提炼有用的信息，以辅助各级管理者的决策。","a":0},{"id":"j110","t":"j","q":"管理信息系统是一种决策工具，它可以代替人进行决策。","a":1},{"id":"j111","t":"j","q":"管理型管理信息系统主要服务于组织的中层管理者。","a":0},{"id":"j112","t":"j","q":"管理者特别是高层领导在MIS的建设和使用中起主导地位。","a":0},{"id":"j113","t":"j","q":"简单的说，系统分解的目的就是把复杂问题简单化","a":0},{"id":"j114","t":"j","q":"面向对象方法学的理论基石是消息传递。","a":1},{"id":"j115","t":"j","q":"模块测试的目的是保证每个模块本身能正常运行。","a":1},{"id":"j116","t":"j","q":"模块结构设计的任务是对各个子系统进行细化，确定划分后子系统的模块结构，并画出模块结构图。","a":0},{"id":"j117","t":"j","q":"模块结构图是在业务流程图的基础上推导出来的","a":1},{"id":"j118","t":"j","q":"模块有6种内聚方式，其中逻辑内聚的聚合度最高、性能最好。","a":1},{"id":"j119","t":"j","q":"数据库设计的主要任务是对系统分析阶段的数据字典进行规范整理，设计出若干个基本二维表，并勾画出表与表之间的关系。","a":0},{"id":"j120","t":"j","q":"所谓管理就是去营造一种激励环境，使处于其中的所有工作人员努力工作，发挥群体的协同效应，以达到企业或组织的目标。","a":0},{"id":"j121","t":"j","q":"为了保证信息传输的效率，必须注意技术和语义两方面的问题。","a":0},{"id":"j122","t":"j","q":"为了有效地进行MIS开发与管理，往往将开发过程划分为若干阶段，通常称这种方法为“螺旋模型”法。","a":1},{"id":"j123","t":"j","q":"文件服务器模式是最早出现的网络计算结构。","a":1},{"id":"j124","t":"j","q":"系统测试的步骤一般按“自顶而下”的原则进行。","a":1},{"id":"j125","t":"j","q":"系统的存在需要目标、功能和结构3个基本条件。","a":0},{"id":"j126","t":"j","q":"系统分解的三原则是指可控制性原则、功能聚合性原则和接口标准化原则。","a":0},{"id":"j127","t":"j","q":"系统分析的主要目的是明确“系统是什么”。","a":1},{"id":"j128","t":"j","q":"系统具有输入、输出、处理、反馈和控制5个基本要素。","a":0},{"id":"j129","t":"j","q":"系统设计的任务就是依据模块结构图等文档资料，确定新系统的设计方案。","a":1},{"id":"j130","t":"j","q":"系统设计在逻辑上可分为总体设计和详细设计两大阶段。","a":0},{"id":"j131","t":"j","q":"系统通常可以分解为若干个子系统，一般只有网状结构。","a":1},{"id":"j132","t":"j","q":"系统总体结构设计需要从软件方面描述。","a":1},{"id":"j133","t":"j","q":"信息加工不可避免地会产生时间延迟，这是信息的一个重要特征：滞后性。","a":0},{"id":"j134","t":"j","q":"一个具有实用价值的管理信息系统多是以计算机网络、数据库管理系统、管理制度和流程等为基础的。","a":0},{"id":"j135","t":"j","q":"与企业其他资源相比，管理信息是不会在使用过程中被消耗的，但它不具有共享性。","a":1},{"id":"j136","t":"j","q":"在系统开发时不一定必须要经过总体规划阶段，但如果要进行总体规划就必须把它置于战略高度。","a":1},{"id":"j137","t":"j","q":"造成软件危机的根本原因在于缺乏有力的方法学和工具方面的支持。","a":0},{"id":"j138","t":"j","q":"战略计划子系统的主要任务是为企业战略计划的制定和调整提供辅助决策功能。","a":0},{"id":"j139","t":"j","q":"制造资源计划系统MRPII是物料需要计划系统MRP的第二版本。","a":1},{"id":"j140","t":"j","q":"总体规划的主要任务是明确“系统干什么”。","a":1},{"id":"j141","t":"j","q":"总体规划阶段必须要对当前系统进行尽可能详细的调查。","a":1},{"id":"r0","t":"e","tag":"数据流图","q":"数据流图填空（物资采购）：对照教材里的数据流图，说出①～⑤处依次应填的内容。","a":"① 生产车间\n② 编制物资采购计划P1\n③ 编制合同台账P2\n④ F3：合同台账\n⑤ 进行物资入库处理P3"},{"id":"r1","t":"e","tag":"数据流图","q":"数据流图填空（学生成绩管理）：对照教材里的数据流图，说出①～⑤处依次应填的内容。","a":"① 录入成绩\n② 进行综合分析\n③ 打印报告\n④ 学生成绩文件\n⑤ 学生"},{"id":"r2","t":"e","tag":"数据流图","q":"数据流图填空（订单处理）：对照教材里的数据流图，说出①～⑤处依次应填的内容。","a":"① 审核订单\n② 检验订单\n③ 发货单\n④ 库存台账\n⑤ 情况说明书"},{"id":"r3","t":"e","tag":"数据流图","q":"数据流图填空（会计账务处理）：对照教材里的数据流图，说出①～⑤处依次应填的内容。","a":"① 填写记账凭证\n② 分类汇总\n③ 会计报表\n④ 会计科目文件\n⑤ 总账文件"}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Python语言基础刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Python语言基础课程的期末机考刷题页，共 149 道题，题型有单选题、判断题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"py","title":"Python语言基础","sub":"闭卷 · 149 题","note":"共 149 题（单选 74 · 判断 75），题目和答案来自复习资料《Python语言基础.xlsx》。原资料里有 74 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s1","t":"s","q":"Python变量名可以由哪些字符组合而成？","a":0,"o":["大小写字母、数字和下划线","仅字母和数字"]},{"id":"s2","t":"s","q":"Python属于什么类型的编程语言？","a":1,"o":["编译型语言","解释型语言"]},{"id":"s3","t":"s","q":"Python语言提供的def语句是用来干什么的？","a":0,"o":["将一段相对完整的功能语句代码段封装为“函数”","定义一个新的类"]},{"id":"s4","t":"s","q":"Python中的哪个关键字可以定义一个函数？","a":1,"o":["function","def"]},{"id":"s5","t":"s","q":"Python中浮点数的精度大约是多少？","a":1,"o":["7位","17位"]},{"id":"s6","t":"s","q":"当程序需要调整元组内各元素的次序时，哪个函数可能会被使用？","a":1,"o":["len()","reversed()"]},{"id":"s7","t":"s","q":"当使用 open 函数打开一个文本文件进行读写操作后，下面哪个方法可以将文件内的指针移动到文件开头？","a":1,"o":["file.rewind()","file.seek(0)"]},{"id":"s8","t":"s","q":"当我们使用Python处理文件时，如果不再需要打开的文件，我们应当执行什么操作来释放资源？","a":0,"o":["f.close()","f.delete()"]},{"id":"s9","t":"s","q":"对于for循环，以下哪个说法不正确?","a":1,"o":["for循环可以遍历列表、元组和字符串","for循环会修改正在遍历的序列"]},{"id":"s10","t":"s","q":"函数在定义时，括号中的参数称为什么？","a":0,"o":["形参","实参"]},{"id":"s11","t":"s","q":"假设我们使用open（ ）函数以二进制模式打开一个文件，当我们使用read（ ）方法读取数据时，返回的数据类型是什么？","a":0,"o":["字节序列bytes","字符串str"]},{"id":"s12","t":"s","q":"假设有两个字符串s1 = \"Hello\"，s2 = \"World\"，如果想要生成新字符串\"HelloWorld\"，需要使用哪种操作？","a":0,"o":["s1 + s2","s1 - s2"]},{"id":"s13","t":"s","q":"假设有一个元组如下：tup = ('Python', 'Java', 'C++')。如果我们尝试通过命令tup[1]='JavaScript'修改元组中的元素，那么将会出现什么样的错误？","a":1,"o":["ValueError","TypeError"]},{"id":"s14","t":"s","q":"利用Python的哪个内置函数可以获取元组中元素的个数？","a":1,"o":["size()","len()"]},{"id":"s25","t":"s","q":"如果tup = (3, 7, 8, 1) 是一个元组，那么tup[1:3]将会返回什么？","a":1,"o":["(3, 7)","(7, 8)"]},{"id":"s26","t":"s","q":"如果两个集合没有任何共同的元素, 我们称两个集合是什么关系？","a":1,"o":["相交的","相离的"]},{"id":"s27","t":"s","q":"若要产生一个1～100的随机整数，在Python语言中应该使用什么函数？","a":0,"o":["random.randint()","random.random()"]},{"id":"s28","t":"s","q":"文本文件的f.read（ ）方法会返回什么数据类型？","a":1,"o":["字节序列bytes","字符串"]},{"id":"s29","t":"s","q":"下列哪个Python代码块正确地创建了一个空列表？","a":1,"o":["list = {}","list = []"]},{"id":"s30","t":"s","q":"下列哪个是合法的Python变量名？","a":0,"o":["var123","123var"]},{"id":"s31","t":"s","q":"下列选项哪个不属于文件处理的一般过程？","a":0,"o":["截断文件f.cut()函数","打开文件open()函数"]},{"id":"s32","t":"s","q":"要访问列表alist的倒数第四个元素，下列选项正确的是","a":1,"o":["alist[4]","alist[-4]"]},{"id":"s33","t":"s","q":"以下程序的输出是：n = 1for i in range(3):n = n + 1print(n)","a":1,"o":["3","4"]},{"id":"s34","t":"s","q":"以下程序的输出是：n = 1while n < 4:n = n + 1print(n)","a":0,"o":["4","3"]},{"id":"s35","t":"s","q":"以下程序的输出是：n = 3if n >= 3:print(\"OK1\")elif n > 2:print(\"OK2\")else:print(\"OK3\")","a":1,"o":["OK2","OK1"]},{"id":"s36","t":"s","q":"以下哪个Python表达式的结果将为True？","a":1,"o":["all([False, False, True])","any([False, False, True])"]},{"id":"s37","t":"s","q":"以下哪个选项实现了字符串s1和s2的拼接？","a":0,"o":["s1 + s2","s1 - s2"]},{"id":"s38","t":"s","q":"以下哪项不是Python程序的特点？","a":0,"o":["函数和类定义需以分号 ‘;' 结尾。","语法简洁，可读性强"]},{"id":"s39","t":"s","q":"以下选项哪个不是Python程序的特征？","a":0,"o":["语句书写可以根据个人爱好随意缩进。","使用缩进表示代码块的层次"]},{"id":"s40","t":"s","q":"有一个由姓名构成的列表names=['柴芳', '程英', '张想', '徐金凤', '张凯', '李四']，names[-1]的输出结果是什么？","a":1,"o":["柴芳","李四"]},{"id":"s41","t":"s","q":"在 Python 定义的循环中，continue语句的主要作用是什么？","a":1,"o":["终止整个循环并跳出","忽略当前循环的余下语句并直接开始下一轮循环"]},{"id":"s42","t":"s","q":"在Python编程中，\"#\"后面的内容通常用于什么？","a":0,"o":["写注释。","声明变量。"]},{"id":"s43","t":"s","q":"在Python的while循环中，哪一个关键词可以用于在满足某条件时立即继续下一轮的循环，不执行剩下的语句？","a":0,"o":["continue","break"]},{"id":"s44","t":"s","q":"在Python的循环结构中，如果希望在满足某些条件情况下跳出最近的一层循环，应使用哪条语句？","a":0,"o":["break","continue"]},{"id":"s45","t":"s","q":"在Python语言中,访问一个不存在的关键字，会有什么结果？","a":1,"o":["返回None","返回KeyError错误"]},{"id":"s46","t":"s","q":"在Python语言中，访问字典中的条目且并将其从字典移除应该使用哪个方法？","a":0,"o":["pop()","get()"]},{"id":"s47","t":"s","q":"在Python语言中，如果通过get（ ）方法访问一个不存在的关键字，会返回什么？","a":0,"o":["返回None","返回KeyError错误"]},{"id":"s48","t":"s","q":"在Python语言中，一个for循环可以嵌套在另一个while循环内部，这种循环结构叫做什么？","a":1,"o":["递归循环","嵌套循环"]},{"id":"s49","t":"s","q":"在Python中，while循环用于处理什么样的场景？","a":0,"o":["当我们需要循环执行一段代码，直到某个条件不再满足时","当我们需要对固定序列中的每个元素逐一处理时"]},{"id":"s50","t":"s","q":"在Python中，当我们对一个已经打开的文件使用完毕后，下一步的推荐操作是什么？","a":1,"o":["执行f.open()","执行f.close()"]},{"id":"s51","t":"s","q":"在Python中，关于集合的赋值哪项是正确的？","a":1,"o":["集合中的元素可以重复，并且可以按下标访问","集合用于去除重复元素，并且其元素排列无序"]},{"id":"s52","t":"s","q":"在Python中，关于集合运算的正确描述是什么？","a":1,"o":["如果两个集合元素个数相同，那么两个集合就是“相离”的","如果两个集合无任何共同元素，那么两个集合就是“相离”的"]},{"id":"s53","t":"s","q":"在Python中，利用哪个内置函数可以获取列表长度？","a":1,"o":["size()","len()"]},{"id":"s54","t":"s","q":"在Python中，哪个比较操作符可以用来判断两个字符串是否相同？","a":0,"o":["==","="]},{"id":"s55","t":"s","q":"在Python中，哪个操作可以实现字典元素的删除功能？","a":0,"o":["del dict1[\"a\"]","dict1.remove(\"a\")"]},{"id":"s56","t":"s","q":"在Python中，哪个关键字用于创建条件分支结构？","a":1,"o":["switch","if"]},{"id":"s57","t":"s","q":"在Python中，哪个函数可以用于将其他类型数据转换为字符串类型？","a":1,"o":["int()","str()"]},{"id":"s58","t":"s","q":"在Python中，哪种操作能获取字符串中的某个字符？","a":0,"o":["使用索引","使用拼接"]},{"id":"s59","t":"s","q":"在Python中，如果所有的if和elif语句都判断为False，那么什么语句将会被执行？","a":0,"o":["else语句","elif语句"]},{"id":"s60","t":"s","q":"在Python中，如果希望生成一个从10开始到0（不含）的递减数列，应如何使用range函数？","a":1,"o":["range(10, 0)","range(10, 0, -1)"]},{"id":"s61","t":"s","q":"在Python中，如果现有集合set1 = {1, 2, 3}，下列哪个操作能将4添加到集合中？","a":1,"o":["set1.append(4)","set1.add(4)"]},{"id":"s62","t":"s","q":"在Python中，如果想找出一组数中的最小值，应使用哪一个内置函数？","a":0,"o":["min()","max()"]},{"id":"s63","t":"s","q":"在Python中，如果一段字符串的内容中包含了双引号，那么为了避免语法错误我们应该如何正确表示该字符串？","a":1,"o":["直接用双引号包裹","使用单引号表示"]},{"id":"s64","t":"s","q":"在Python中，如果在读取或写入数据后没有立即调用文件对象的close（ ）方法关闭文件，可能会导致什么后果？","a":1,"o":["程序出现语法错误","文件损坏"]},{"id":"s65","t":"s","q":"在Python中，如何避免过多的条件判断语句导致代码过于复杂？","a":0,"o":["使用if...elif...else语句","使用多个并列的if语句"]},{"id":"s66","t":"s","q":"在Python中，如何定义一个没有参数和返回值的函数？","a":0,"o":["使用def关键字开始，后接函数名和括号，括号中无参数，函数体无return语句","使用function关键字开始，后接函数名和括号，括号中无参数，函数体无return语句"]},{"id":"s67","t":"s","q":"在Python中，若a = 3.14，那么类型（type）函数type（ ）的返回值是什么？","a":1,"o":["int","float"]},{"id":"s68","t":"s","q":"在Python中，若想构建一个从5开始，到15（不含）的数列，应如何使用range函数？","a":1,"o":["range(5, 16)","range(5, 15)"]},{"id":"s69","t":"s","q":"在Python中，为了计算3的开平方，应该使用哪个运算符？","a":0,"o":["**","//"]},{"id":"s70","t":"s","q":"在Python中，下列哪个是合法的列表定义方式？","a":1,"o":["alist = (1, 2, 3, 4)","alist = [1, 2, 3, 4]"]},{"id":"s71","t":"s","q":"在Python中，下面哪个方法可以检查一个集合是否是另一个集合的子集？","a":0,"o":["issubset()","issuperset()"]},{"id":"s72","t":"s","q":"在Python中，下述哪个表达式的结果是False？","a":1,"o":["not False","not True"]},{"id":"s73","t":"s","q":"在Python中，下述哪个表达式的结果是True？","a":1,"o":["not True or False","True and not False"]},{"id":"s74","t":"s","q":"在python中，以下哪个变量名触发了“无效语法”的语法错误SyntaxError？","a":0,"o":["import","Import"]},{"id":"s75","t":"s","q":"在Python中，以下哪个变量名是非法的？","a":0,"o":["2var","var2"]},{"id":"s76","t":"s","q":"在Python中，以下哪个关键字不能单独使用，必须配合if一起使用？","a":1,"o":["while","else"]},{"id":"s77","t":"s","q":"在Python中，以下哪个函数可以将内存中的数据写入到磁盘文件中？","a":1,"o":["f.read()","f.write()"]},{"id":"s78","t":"s","q":"在Python中，以下哪个名字是非法的？","a":1,"o":["Class","class"]},{"id":"s79","t":"s","q":"在Python中，以下哪项不能对元组进行操作？","a":0,"o":["使用.append()添加元素","使用len()获取元素个数"]},{"id":"s80","t":"s","q":"在Python中，以下哪种方式可以用来判断一个字符串是否全由字母组成？","a":1,"o":["isdigit()方法","isalpha()方法"]},{"id":"s82","t":"s","q":"在Python中定义函数的关键字是：","a":1,"o":["function","def"]},{"id":"s83","t":"s","q":"在使用open（ ）函数打开文件后，如果忘记使用close（ ）函数关闭文件，会造成什么后果?","a":1,"o":["文件会被自动永久删除","可能导致数据写入不完整和占用系统资源"]},{"id":"s84","t":"s","q":"在使用Python内置数学函数进行处理时，若在sum（ ）函数内直接输入多个数值（例如：sum(1,3,2,4)），会出现什么情况？","a":0,"o":["返回一个错误","返回10"]},{"id":"s85","t":"s","q":"在文件内容的读写过程中，哪个Python内置函数是用来关闭文件并确保文件数据一致性的？","a":0,"o":["close()","open()"]},{"id":"j0","t":"j","q":"在Python中，可以使用len函数得到列表的长度，空列表的长度为0","a":0},{"id":"j86","t":"j","q":"continue语句执行时会忽略当前循环中余下的语句，直接进行下一轮的循环。","a":0},{"id":"j87","t":"j","q":"Counter计数器对象返回的结果可以像字典那样用元素值作为关键字索引。","a":0},{"id":"j88","t":"j","q":"csv模块的DictReader/DictWriter可以直接读取/写入字典类型的数据。","a":0},{"id":"j89","t":"j","q":"def语句定义函数时，不包括对函数内部语句的执行和验证。","a":0},{"id":"j90","t":"j","q":"jieba分词可以利用用户自定义词典来改善分词效果。","a":0},{"id":"j91","t":"j","q":"jieba分词器是一个Python编写的中文分词第三方库。","a":0},{"id":"j92","t":"j","q":"len函数可以得到字符串中的字符个数，也可以得到列表中数据项的个数。","a":0},{"id":"j93","t":"j","q":"matplotlib的subplot函数可以在一个窗口中创建多个子图。","a":0},{"id":"j94","t":"j","q":"matplotlib模块的plot函数只能用于绘制折线图，无法用于散点图、柱状图、直方图和饼图的绘制。","a":1},{"id":"j95","t":"j","q":"Python词云图通常会将高频词绘制得更大，并且分布在中心位置。","a":0},{"id":"j96","t":"j","q":"Python的\"if-elif-else\"语句用于实现选择控制结构。","a":0},{"id":"j97","t":"j","q":"Python函数可以容许有多个返回值。","a":0},{"id":"j98","t":"j","q":"Python是一种静态类型语言，也就是说，在代码运行前就需要明确所有变量的数据类型。","a":1},{"id":"j99","t":"j","q":"Python是一种可读性非常强，语法清晰的编程语言。","a":0},{"id":"j100","t":"j","q":"Python语言只能在Windows操作系统上运行。","a":1},{"id":"j101","t":"j","q":"Python语言中，if、else、while等语句的末尾必须是冒号 \":\"。","a":0},{"id":"j102","t":"j","q":"Python语言中，in运算符可以判断字符串中是否存在某个子串。","a":0},{"id":"j103","t":"j","q":"Python中，对列表使用sorted函数，可以得到一个新的已排序列表，而原列表的元素顺序不会改变。","a":0},{"id":"j104","t":"j","q":"Python中，列表的sort方法进行排序时默认的排序方式是从大到小的。","a":1},{"id":"j105","t":"j","q":"Python中的break和continue语句只能用在循环语句中，如果在循环语句之外使用，会导致程序错误","a":0},{"id":"j106","t":"j","q":"Python中的赋值语句是一种计算语句，用于执行具体的计算任务。","a":0},{"id":"j107","t":"j","q":"Python中的函数，对形参进行内置方法调用，如列表的append方法，有可能会影响到实参。","a":0},{"id":"j108","t":"j","q":"Python中的函数参数如果有默认值，那么这个参数就变成了非必须的，不传入值时，系统会自动采用默认值。","a":0},{"id":"j109","t":"j","q":"Python作为开源软件，可以被自由传播和分享。","a":0},{"id":"j110","t":"j","q":"表达式“1 + 3 / 2”的计算结果是整数类型。","a":1},{"id":"j111","t":"j","q":"函数中的return语句会结束函数的执行，并返回一个数据对象。","a":0},{"id":"j112","t":"j","q":"可以用字符串的index方法来统计子串在字符串中出现的次数。","a":1},{"id":"j113","t":"j","q":"通过调用str函数，可以将一个整数或者浮点数转化为字符串。","a":0},{"id":"j114","t":"j","q":"通过运行pip install wordcloud命令，可以在Python环境下安装wordcloud模块。","a":0},{"id":"j115","t":"j","q":"为了在Python语言中进行中文分词，我们必须要自己编写复杂的算法，无法使用现有的库和工具。","a":1},{"id":"j116","t":"j","q":"在matplotlib中，我们不能通过设置参数调整图表的颜色、线型、标签等属性。","a":1},{"id":"j117","t":"j","q":"在Python的词云图中，可以通过设置参数来调整词云图的颜色，形状，大小等属性。","a":0},{"id":"j118","t":"j","q":"在Python列表中，count方法可以统计列表中某个数据出现的次数。","a":0},{"id":"j119","t":"j","q":"在Python列表中，我们可以使用in运算符来确定一个值是否在列表中。","a":0},{"id":"j120","t":"j","q":"在Python语言中，“**”运算符可以用来进行乘方运算，包括开方。","a":0},{"id":"j121","t":"j","q":"在Python语言中，'break'和'continue'语句均只能在循环内部使用，否则会引发程序错误。","a":0},{"id":"j122","t":"j","q":"在Python中，“while”和“for”都是实现循环控制结构的关键字。","a":0},{"id":"j123","t":"j","q":"在Python中，blob函数可以将一个字符串转换为布尔值类型。","a":1},{"id":"j124","t":"j","q":"在Python中，continue语句用于结束当前循环，并直接开始下一轮循环。","a":0},{"id":"j125","t":"j","q":"在Python中，CSV文件是不能保存复杂的数据结构，如嵌套的列表或字典的。","a":0},{"id":"j126","t":"j","q":"在Python中，extend方法也可以用来合并两个列表。","a":0},{"id":"j127","t":"j","q":"在Python中，int(\"123.456\")能成功将字符串转换为整数123。","a":1},{"id":"j128","t":"j","q":"在Python中，sorted函数和列表的sort方法的主要区别是，sorted函数不改变原列表，而sort方法会改变原列表。","a":0},{"id":"j129","t":"j","q":"在Python中，表达式 \"2 * (3 + 1)\"和\"2 * 3 + 1\"的计算结果是相同的。","a":1},{"id":"j130","t":"j","q":"在Python中，打开并写入CSV文件时，可以直接使用文件对象的write方法来写入行记录，不需要使用csv模块。","a":1},{"id":"j131","t":"j","q":"在Python中，对于除法表达式a/b，如果a和b都是整数，那么结果仍然会是一个浮点数。","a":0},{"id":"j132","t":"j","q":"在Python中，绘制折线图时，无法同时在一个坐标系中展示多个图像。","a":1},{"id":"j133","t":"j","q":"在Python中，可以使用\"+\"运算符来合并两个列表。","a":0},{"id":"j134","t":"j","q":"在Python中，可以通过“*”运算符来重复一个列表里的元素。","a":0},{"id":"j135","t":"j","q":"在Python中，控制流程只有顺序结构和条件分支结构两种。","a":1},{"id":"j136","t":"j","q":"在Python中，利用reversed函数可以获取一个与原列表顺序相反的迭代器，而不改变原列表。","a":0},{"id":"j137","t":"j","q":"在Python中，列表的切片操作会改变原列表的元素。","a":1},{"id":"j138","t":"j","q":"在Python中，列表切片可以用来访问并获取列表中的部分数据。","a":0},{"id":"j139","t":"j","q":"在Python中，列表中的元素是允许重复的。","a":0},{"id":"j140","t":"j","q":"在Python中，如果一个表达式中既有整数也有浮点数，那么结果将被转化为浮点数。","a":0},{"id":"j141","t":"j","q":"在Python中，如果在条件语句中无条件执行break和continue语句，那么它们后面的语句将永远不会被执行","a":0},{"id":"j142","t":"j","q":"在Python中，三个连续的引号，无论是单引号还是双引号，都能用来创建包含多行文本的字符串。","a":0},{"id":"j143","t":"j","q":"在Python中，使用collections模块中的Counter类，可以统计一个列表中各元素出现的次数。","a":0},{"id":"j144","t":"j","q":"在Python中，使用continue语句后，会直接跳过该次循环剩余的部分，进入下一轮循环","a":0},{"id":"j145","t":"j","q":"在Python中，使用csv模块的DictReader进行数据读取时，每行数据会自动转换为字典，列名作为字典的键，行内数据作为字典的值。","a":0},{"id":"j146","t":"j","q":"在Python中，使用find方法也可以在字符串中查找子串，且在找不到子串时返回-1，而不是抛出异常。","a":0},{"id":"j147","t":"j","q":"在Python中，使用reverse方法，可以对元组进行翻转操作。","a":1},{"id":"j148","t":"j","q":"在Python中，我们可以创建列表的列表，即嵌套列表。","a":0},{"id":"j149","t":"j","q":"在Python中，我们可以使用json模块的dump方法将Python对象转换为JSON格式。","a":0},{"id":"j150","t":"j","q":"在Python中，我们可以使用索引运算符[]来访问嵌套列表中的项目。","a":0},{"id":"j151","t":"j","q":"在Python中，一个名为alist的列表，其索引的有效值范围是从0到len(alist)。","a":1},{"id":"j152","t":"j","q":"在Python中，字符串的index方法在找不到子串时会抛出异常。","a":0},{"id":"j153","t":"j","q":"在Python中，字符串的切片操作中，其步长不能为负数。","a":1},{"id":"j154","t":"j","q":"在Python中使用bool函数，可以将非0数值转换为布尔值True，而0会被转换为布尔值False。","a":0},{"id":"j155","t":"j","q":"在Python中制作词云图时，我们可以使用jieba库进行中文分词。","a":0},{"id":"j156","t":"j","q":"在词云图中，词语的颜色、大小等视觉效果和词语在文本中的出现频率有关。","a":0},{"id":"j157","t":"j","q":"在一个图形窗口里，可以将多个折线图进行叠加展示。","a":0},{"id":"j158","t":"j","q":"中文和英文在解析句子为单词时表现方式相同，都可以用split方法。","a":1},{"id":"j159","t":"j","q":"中文句子同样可以用字符串的split方法来进行分词。","a":1}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>MySQL数据库应用刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="MySQL数据库应用课程的期末机考刷题页，共 190 道题，题型有单选题、多选题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"mysql","title":"MySQL数据库应用","sub":"闭卷 · 190 题","note":"共 190 题（单选 154 · 多选 36），题目和答案来自复习资料《MySQL数据库应用.xlsx》。原资料里有 190 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。另有 2 道题原答案与题意明显不符，已按题意更正，并在解析里注明。","questions":[{"id":"s1","t":"s","q":"数据库（DB），数据库系统（DBS）和数据库管理系统（DBMS）之间的关系是（ ）。","a":1,"o":["DB包括DBS和DBMS","DBS包括DB和DBMS"]},{"id":"s2","t":"s","q":"（ ）是目前数据库系统中最常用的一种数据模型。","a":0,"o":["关系模型","层次模型"]},{"id":"s3","t":"s","q":"（ ）由数据结构、关系操作集合和完整性约束三部分组成。","a":0,"o":["关系模型","层次模型"]},{"id":"s4","t":"s","q":"“汽车用品网上商城”数据库包括（ ）张表。","a":0,"o":["8","6"]},{"id":"s5","t":"s","q":"“汽车用品网上商城”中,购物车实体与（ ）实体有联系。","a":1,"o":["管理员","用户"]},{"id":"s6","t":"s","q":"“汽车用品网上商城”中，关于购物车功能的描述，（ ）是错误的。","a":0,"o":["购物车中的购物信息不可删除","购物车中的商品数量可以修改"]},{"id":"s7","t":"s","q":"“为哪些关系，在哪些属性上，创建什么样的索引”这一设计内容应该属于（ ）设计阶段。","a":1,"o":["概念设计","物理设计"]},{"id":"s8","t":"s","q":"96的数据类型是（ ）。","a":1,"o":["浮点型","整型"]},{"id":"s9","t":"s","q":"DECIMAL是（ ）数据类型。","a":1,"o":["整数","可变精度浮点值"]},{"id":"s10","t":"s","q":"E-R模型的基本成分是（ ）。","a":1,"o":["实体和属性","实体和联系"]},{"id":"s11","t":"s","q":"GROUP_CONCAT（ ）函数作用是（ ）。","a":0,"o":["将每组的结果字符串连接起来","统计每组的记录个数"]},{"id":"s12","t":"s","q":"int类型数据范围是（ ）。","a":1,"o":["-32768---32767 0---65535","-2147483648---2147483647 0---4294967295"]},{"id":"s13","t":"s","q":"MySQL是一种（ ）数据库管理系统。","a":1,"o":["层次型","关系型"]},{"id":"s14","t":"s","q":"MySQL属于（ ）数据库系统。","a":1,"o":["层次模型","关系模型"]},{"id":"s15","t":"s","q":"MySQL数据库恢复的基础是利用转储的冗余数据，这些转储的数据包指（ ）。","a":1,"o":["错误日志文件、数据库后备副本","二进制日志文件、数据库后备副本"]},{"id":"s16","t":"s","q":"MySQL中,备份数据库的命令是（ ）。","a":0,"o":["mysqldump","mysqlimport"]},{"id":"s17","t":"s","q":"MySQL中，预设的、拥有最高权限超级用户的用户名为（ ）。","a":1,"o":["admin","root"]},{"id":"s18","t":"s","q":"MySQL中存储用户全局权限的表是（ ）。","a":1,"o":["db","user"]},{"id":"s19","t":"s","q":"MySQL中唯一索引的关键字是（ ）。","a":0,"o":["uniqueindex","primaryindex"]},{"id":"s20","t":"s","q":"SELECT * FROM city limit 5,10描述正确的是（ ）。","a":1,"o":["获取第5条到第10条记录","获取第6条到第15条记录"]},{"id":"s21","t":"s","q":"SELECT CEILING(-14.7), CEILING(14.7)的结果是（ ）。","a":0,"o":["-14,15","-15,14"]},{"id":"s22","t":"s","q":"SELECT CONCAT_WS(‘/’, ‘A’, NULL, ‘B’, NULL)的结果是（ ）。","a":1,"o":["A/NULL/B","A/B"]},{"id":"s23","t":"s","q":"SELECT COUNT(SAL) FROM EMP GROUP BY DEPTNO;意思是（ ）。","a":0,"o":["求每个部门中工资的个数","求每个部门中工资的总和"]},{"id":"s24","t":"s","q":"SELECT GREATEST(‘ab’,’cd’,’ef’,’gh’)结果是（ ）。","a":0,"o":["gh","ab"]},{"id":"s25","t":"s","q":"SELECT LOCATE(‘to’, ‘Welcome to China’)的结果是（ ）。","a":1,"o":["8","9"]},{"id":"s26","t":"s","q":"SELECT SUBSTRING(‘Welcome to China’, 9, 2)的结果是（ ）。","a":0,"o":["to","o C"]},{"id":"s27","t":"s","q":"SELECT SUBSTRING_INDEX(‘Welcome to China’, ‘to’, -1)的结果是（ ）。","a":1,"o":["Welcome ","China"]},{"id":"s28","t":"s","q":"SQL是哪几个英文单词的缩写（ ）。","a":1,"o":["Standard Query Language","Structured Query Language"]},{"id":"s29","t":"s","q":"SQL是一种（ ）语言。","a":0,"o":["函数型","过程型"]},{"id":"s30","t":"s","q":"SQL是一种（ ）语言。","a":0,"o":["关系数据库","网状数据库"]},{"id":"s31","t":"s","q":"SQL语言是（ ）的语言，容易学习。","a":0,"o":["非过程化","过程化"]},{"id":"s32","t":"s","q":"SQL语言通常称为（ ）。","a":1,"o":["结构化定义语言","结构化查询语言"]},{"id":"s33","t":"s","q":"UNIQUE唯一索引的作用是（ ）。","a":1,"o":["保证各行在该索引上的值都不得为空","保证各行在该索引上的值都不得重复"]},{"id":"s34","t":"s","q":"VARCHAR类型字段保存最大的字符数是（ ）。","a":1,"o":["255","65533"]},{"id":"s35","t":"s","q":"不属于MySQL日志的是（ ）。","a":1,"o":["错误日志","服务器日志"]},{"id":"s36","t":"s","q":"参照完整性规则：表的（ ）必须是另一个表主键的有效值，或者是空值。","a":1,"o":["主键","外键"]},{"id":"s37","t":"s","q":"参照完整性要求有关联的两个或两个以上表之间数据的一致性。参照完整性可以通过建立（ ）来实现。","a":1,"o":["主键约束和默认约束","唯一约束和外键约束"]},{"id":"s38","t":"s","q":"查看MySQL版本语句是（ ）。","a":1,"o":["mysql - - status","mysql - - version"]},{"id":"s39","t":"s","q":"查看系统中可用的字符集命令是（ ）。","a":1,"o":["show collation","show character set"]},{"id":"s40","t":"s","q":"查询每门课程的最高分，要求得到的信息包括课程名称和分数，正确的命令是（ ）。","a":1,"o":["SELECT 课程名称，MIN（分数）分数 FROM curriculum, grade WHERE curriculum. 课程编号= grade.课程编号 GROUP BY课程名称","SELECT 课程名称，MAX（分数）分数 FROM curriculum, grade WHERE curriculum. 课程编号= grade.课程编号 GROUP BY课程名称"]},{"id":"s41","t":"s","q":"查找数据库中所有的数据表用（ ）。","a":0,"o":["SHOW TABLES","SHOW DATABASES"]},{"id":"s42","t":"s","q":"创建表时,不允许某列为空可以使用（ ）。","a":0,"o":["NOTNULL","ISNOTNULL"]},{"id":"s43","t":"s","q":"创建数据库使用（ ）。","a":1,"o":["create table mytest","create database mytest"]},{"id":"s44","t":"s","q":"创建用户的命令是（ ）。","a":1,"o":["adduser","createuser"]},{"id":"s45","t":"s","q":"从E-R图导出关系模型时，如果实体间的联系是M：N的，下列说法中正确的是（ ）。","a":1,"o":["将M方的关键字纳入N方实体对应的关系中","增加一个关系表示联系，其中纳入M方和N方的关键字"]},{"id":"s46","t":"s","q":"从GROUP BY分组的结果集中再次用条件表达式进行筛选的子句是（ ）。","a":0,"o":["HAVING","WHERE"]},{"id":"s47","t":"s","q":"存储过程是一组预先定义并（ ）的过程化SQL语句。","a":1,"o":["解释","编译"]},{"id":"s48","t":"s","q":"存在两个结构相同的数据库表T1(col1,col2,col3)、T2(col1,col2,col3),写出一SQL语句将所有T1数据导入到T2表（ ）。","a":1,"o":["insert into T2 (col1,col2,col3) values select col1,col2,col3 from T1","insert into T2 (col1,col2,col3) select col1,col2,col3 from T1"]},{"id":"s49","t":"s","q":"当前数据库是testdb，在该数据库中，有students、scores、courses、majors四个表，其结构及数据如下所列： 学生表Students Sid学号int(11) Name姓名char(4) Sex性别char(1) Bofd生日date Mid专业号tinyint 成绩表scores Term 学期 char(10) Sid 学号 int(11) Cid 课程编号 smallint Score 分数 numerirc(4,1) 课程表course Cid 编号 smallint Cname 课程名称 chr(24) 专业majors Mid 专业号 tinyint Mname 专业名称 chr(24) 现在要从学生表中查询20岁以下的学生编号、学生姓名及性别，写完善关系代数表达式和SQL语句，选择正确的选项（ ）。 Ⅱsid, name,sex(?(year(curdate（ ）)-year(bofd))<20 students) SELECT sid,name,（ ） FROM students WHERE (year(curdate（ ）)-year(bofd))<20","a":0,"o":["sex","bofd"]},{"id":"s50","t":"s","q":"二进制日志文件的主要作用是处理数据库的（ ）。","a":0,"o":["恢复","查询"]},{"id":"s51","t":"s","q":"返回当前日期的函数是（ ）。","a":1,"o":["curtime()","curdate()"]},{"id":"s52","t":"s","q":"返回字符串长度的函数是（ ）。","a":1,"o":["size()","length()"]},{"id":"s53","t":"s","q":"概念结构设计阶段得到的结果是（ ）。","a":0,"o":["E-R图表示的概念模型","关系模式表示的逻辑模型"]},{"id":"s54","t":"s","q":"给名字是zhangsan的用户分配对数据库studb中的student表的查询和插入数据权限的语句是（ ）。","a":0,"o":["grantselect,insertonstudb.student to‘zhangsan’@’localhost’","grantselect,insertonstudb.student from‘zhangsan’@’localhost’"]},{"id":"s55","t":"s","q":"更新数据表中的记录用（ ）。","a":1,"o":["ALTER","UPDATE"]},{"id":"s56","t":"s","q":"公司中有多个部门和多名职员，每个职员只能属于一个部门，一个部门可以有多名职员，从职员到部门的联系类型是（ ）。","a":1,"o":["一对多","多对一"]},{"id":"s57","t":"s","q":"关系代数运算是以（ ）为基础的运算。","a":0,"o":["集合运算","逻辑运算"]},{"id":"s58","t":"s","q":"关系代数中的π运算符对应SELECT语句中的（ ）子句。","a":1,"o":["WHERE","SELECT"]},{"id":"s59","t":"s","q":"关系代数中的连接操作是由（ ）操作组合而成。","a":1,"o":["投影和笛卡尔积","选择和笛卡尔积"]},{"id":"s60","t":"s","q":"关系模型中，主键是（ ）。","a":0,"o":["可有多个或者一个其值能够唯一表示该关系模式中任何元组的属性组成","只能有一个其值能够唯一表示该关系模式中任何元组的属性组成"]},{"id":"s61","t":"s","q":"关系模型中实现实体间N：M联系是通过增加一个（ ）。","a":0,"o":["关系实现","属性实现"]},{"id":"s62","t":"s","q":"关系模型中有三类完整性约束：实体完整性、参照完整性和用户自定义完整性。定义外部关键字实现的是（ ）。","a":1,"o":["实体完整性","参照完整性"]},{"id":"s63","t":"s","q":"关系数据库管理系统应能实现的专门关系运算包括（ ）。","a":1,"o":["并、交、差","选择、投影、连接"]},{"id":"s64","t":"s","q":"关系数据库用（ ）来表示实体之间的联系。","a":0,"o":["二维表","网状结构"]},{"id":"s65","t":"s","q":"关系数据库中，实现实体之间的联系是通过表与表之间的（ ）。","a":0,"o":["公共属性","主键"]},{"id":"s66","t":"s","q":"关系数据库中，主键是（ ）。","a":1,"o":["为标识表中多个实体","为标识表中唯一的实体"]},{"id":"s67","t":"s","q":"关系数据模型的三个组成部分中，不包括（ ）。","a":0,"o":["关系数据维护","关系数据结构"]},{"id":"s68","t":"s","q":"关于DATETIME与TIMESTAMP两种数据类型的描述，错误的是（ ）。","a":1,"o":["TIMESTAMP的值会根据时区转换","两者值的范围一样"]},{"id":"s69","t":"s","q":"关于索引(index)的说法（ ）是错误的。","a":1,"o":["创建索引可以提高查询的性能","创建索引能提高数据插入的性能"]},{"id":"s70","t":"s","q":"假设有关系R和S，关系代数表达式R－（R－S）表示的是（ ）。","a":1,"o":["R∪S","R∩S"]},{"id":"s71","t":"s","q":"假设有关系R和S，在下列的关系运算中，（ ）运算不要求：“R和S具有相同的元数，且它们的对应属性的数据类型也相同”。","a":1,"o":["R∪S","R×S"]},{"id":"s72","t":"s","q":"进入要操作的数据库TEST用（ ）。","a":1,"o":["OPEN TEST","USE TEST"]},{"id":"s73","t":"s","q":"连接MySQL服务器的指令是（ ）。","a":1,"o":["mysql -u root -p -h test","mysql -u root -p test"]},{"id":"s74","t":"s","q":"连接查询使用的关键字是（ ）。","a":1,"o":["UNION","JOIN"]},{"id":"s75","t":"s","q":"某工厂生产多种产品，每种产品由不同的零件组装而成，有的零件可用在不同的产品上。产品有产品号和产品名两个属性，零件有零件号和零件名两个属性。 设计系统的关系数据库逻辑模型，完善表结构，选择正确的选项（ ）。 （ ） products（pid,name）,pid是主键 零件表 compnents(cid,name)，cid为主键 组装表 takes(pid,cid)，pid、cid是外键，分别参照产品表的pid和零件表的cid","a":1,"o":["零件表","产品表"]},{"id":"s76","t":"s","q":"取出关系中的某些列，并消去重复的元组的关系运算称为（ ）。","a":1,"o":["选择运算","投影运算"]},{"id":"s77","t":"s","q":"若要删除数据库中已经存在的表S，可用（ ）。","a":0,"o":["DROP TABLE S","DELETE TABLE S"]},{"id":"s78","t":"s","q":"若用如下的SQL语句创建了一个表SC：CREATE TABLE SC（S# CHAR（6） NOT NULL，C# CHAR（3） NOT NULL，SCORE INTEGER，NOTE CHAR（20））；向SC表插入如下行时，（ ）行可以被插入。。","a":1,"o":["（NULL，’101’，60，’成绩优秀’）","（’200823’，’101’，NULL，NULL）"]},{"id":"s79","t":"s","q":"删除列指令是（ ）。","a":1,"o":["ALTER TABLE … DELETE COLUMN …","ALTER TABLE … DROP COLUMN …"]},{"id":"s80","t":"s","q":"删除用户的命令是（ ）。","a":1,"o":["deleteuser","dropuser"]},{"id":"s81","t":"s","q":"设F是基本关系R的一个或一组属性，但不是关系R的主键。如果F与基本关系S的主键K相对应，则称F是基本关系R的（ ）。","a":0,"o":["外键","主键"]},{"id":"s82","t":"s","q":"设关系R，按条件f对关系R进行选择，其关系代数是（ ）。","a":0,"o":["σf(R)","πf(R)"]},{"id":"s83","t":"s","q":"设关系R和S的属性个数为r和s，则（R×S）操作结果的属性个数为（ ）。","a":0,"o":["r+s","r×s"]},{"id":"s84","t":"s","q":"设关系数据库中一个表S的结构为：S（SN，CN，grade），其中SN为学生名，CN为课程名，二者均为字符型；grade为成绩，数值型，取值范围0－100。若要更正王二的化学成绩为85分，则可用（ ）。","a":0,"o":["UPDATE S SET grade＝85 WHERE SN＝’王二’ AND CN＝’化学’","UPDATE S SET ’85’ WHERE SN＝’王二’ AND CN＝’化学’"]},{"id":"s85","t":"s","q":"设计一表结构，某字段要求存放员工编号，为固定10位长字符，采用哪种类型字段。（ ）","a":0,"o":["CHAR","VARCHAR"]},{"id":"s86","t":"s","q":"设某商业公司数据库中有三个实体，一是”公司”实体，属性有公司编号、公司名、地址等；二是”仓库”实体，属性有仓库编号、仓库名、地址等；三是”职工”实体，属性有职工编号、姓名、性别等。每个公司有若干个仓库，每个仓库只能属于1个公司，每个仓库可聘用若干职工，每个职工只能在一个仓库工作，仓库聘用职工有聘期和工资。 设计系统的关系数据库逻辑模型，完善表结构，选择正确的选项。 公司表companys(cid,name,address),cid是主键 （ ） warehouses（wid,name,address,cid）,wid是主键,cid是外键，参照公司表的cid 职工表 emplyoees(eid,name,sex,wid,date,wage)，eid为主键, wid是外键，参照仓库表的wid","a":1,"o":["供应商表","仓库表"],"x":"原题库答案写的是“产品表”，但题目里这一行是仓库表 warehouses，按题意应为仓库表。"},{"id":"s87","t":"s","q":"设置存储过程中语句结束符的命令是（ ）。","a":0,"o":["delimiter","terminator"]},{"id":"s88","t":"s","q":"实体-联系模型是一种（ ）工具。","a":1,"o":["数据存储","系统设计"]},{"id":"s89","t":"s","q":"使用CREATE TABLE语句的（ ）子句，在创建基本表时可以启用全文本搜索。","a":0,"o":["FULLTEXT","INDEX"]},{"id":"s90","t":"s","q":"使用SELECT语句随机地从表中挑出指定数量的行，可以使用的方法是（ ）。","a":1,"o":["在WHERE子句中使用RAND()函数，并用LIMIT子句定义行数","在ORDER BY子句中使用RAND()函数，并用LIMIT子句定义行数"]},{"id":"s91","t":"s","q":"视图是一个“虚表”，视图的构造基于（ ）。","a":1,"o":["基本表或索引","基本表或视图"]},{"id":"s92","t":"s","q":"数据库备份的作用是（ ）。","a":0,"o":["故障后的恢复","提高查询速度"]},{"id":"s93","t":"s","q":"数据库服务器、数据库和表的关系，正确的说法是（ ）。","a":0,"o":["一个数据库服务器可以管理多个数据库，一个数据库可以包含多个表","一个数据库服务器只能管理一个数据库，一个数据库可以包含多个表"]},{"id":"s94","t":"s","q":"数据库设计的概念设计阶段，表示概念结构的常用方法和描述工具是（ ）。","a":0,"o":["实体—联系法和实体—联系图","层次分析法和层次图"]},{"id":"s95","t":"s","q":"数据库系统的数据独立性体现在（ ）。","a":1,"o":["不会因为应用程序的变化而影响系统数据的存储结构","不会因为系统数据存储结构与数据逻辑结构的变化而影响应用程序"]},{"id":"s96","t":"s","q":"数据库系统是采用了数据库技术的计算机系统，它是一个集合体，包含数据库、计算机硬件、软件和（ ）。","a":0,"o":["数据库管理员","数据库开发人员"]},{"id":"s97","t":"s","q":"数据库与文件系统的根本区别在于（ ）。","a":1,"o":["数据的共享性","数据的结构化"]},{"id":"s98","t":"s","q":"数据模型的三要素是（ ）。","a":0,"o":["数据结构、数据操作和数据完整性","数据结构、数据查询和数据安全性"]},{"id":"s99","t":"s","q":"条件“BETWEEN 20 AND 30”表示年龄在20到30之间，且（ ）。","a":1,"o":["不包括20岁和30岁","包括20岁和30岁"]},{"id":"s100","t":"s","q":"为数据表创建索引的目的是（ ）。","a":0,"o":["提高查询的检索性能","提高数据的插入性能"]},{"id":"s101","t":"s","q":"下列（ ）不属于连接种类。","a":0,"o":["中间连接","内连接"]},{"id":"s102","t":"s","q":"下列（ ）运算不是专门的关系运算。","a":1,"o":["选择","笛卡尔积"]},{"id":"s103","t":"s","q":"下列SQL语句中，创建关系表的是（ ）。","a":0,"o":["CREATE","ALTER"]},{"id":"s104","t":"s","q":"下列的SQL语句中，（ ）不是数据定义语句。","a":0,"o":["GRANT","CREATE"]},{"id":"s105","t":"s","q":"下列关于INSERT语句使用正确的是（ ）。","a":0,"o":["如果列设置了默认值，则可以不为该列提供数据","必须为所有列提供数据"]},{"id":"s106","t":"s","q":"下列聚合函数中不忽略空值(NULL)的是（ ）。","a":1,"o":["COUNT(列名)","COUNT(*)"]},{"id":"s107","t":"s","q":"下列连接MySQL数据库的语句格式错误的是（ ）。","a":0,"o":["mysql –H myhost.example.com","mysql -h myhost.example.com -u root -p"]},{"id":"s108","t":"s","q":"下列哪些是MYSQL的配置文件（ ）。","a":0,"o":["my.ini","my.exe"]},{"id":"s109","t":"s","q":"下列四项中，不属于数据库系统特点的是（ ）。","a":0,"o":["数据冗余度高","数据共享性高"]},{"id":"s110","t":"s","q":"下列四项中说法不正确的是（ ）。","a":1,"o":["数据库减少了数据的冗余","数据库避免了一切数据的重复"]},{"id":"s112","t":"s","q":"下列选项中，不属于数据库特点的是（ ）。","a":1,"o":["数据共享性好","数据冗余很高"]},{"id":"s113","t":"s","q":"下面的选项不是关系数据库基本特征的是（ ）。","a":0,"o":["不同的列应有不同的数据类型","同一列的数据类型应一致"]},{"id":"s114","t":"s","q":"下面关于索引描述中错误的一项是（ ）。","a":1,"o":["MyISAM存储引擎支持全文索引","innodb存储引擎支持全文索引"]},{"id":"s115","t":"s","q":"下面列出的数据库管理技术发展的三个阶段中，没有专门的软件对数据进行管理的是（ ）。I．人工管理阶段 II．文件系统阶段 III．数据库阶段","a":1,"o":["只有II","只有I"]},{"id":"s116","t":"s","q":"下述（ ）不是DBA数据库管理员的职责。","a":0,"o":["数据库管理系统设计","数据库的备份与恢复"]},{"id":"s117","t":"s","q":"现有如下关系：患者（患者编号，患者姓名，性别，出生日起，所在单位），医疗（患者编号，患者姓名，医生编号，医生姓名，诊断日期，诊断结果）其中，医疗关系中的外键是（ ）。","a":0,"o":["患者编号","医生编号"]},{"id":"s118","t":"s","q":"现有一个关系：借阅（书号，书名，库存数，读者号，借期，还期），假如同一本书允许一个读者多次借阅，但不能同时对一种书借多本，则该关系模式的外键是（ ）。","a":1,"o":["书号","书号+读者号+借期"]},{"id":"s119","t":"s","q":"修改列指令是（ ）。","a":1,"o":["ALTER TABLE … CHANGE TYPE …","ALTER TABLE … MODIFY …"]},{"id":"s120","t":"s","q":"修改自己的mysql服务器密码的命令是（ ）。","a":1,"o":["updatepassword","setpassword"]},{"id":"s121","t":"s","q":"研究所有多名科研人员，每一个科研人员只属于一个研究所，研究所有多个科研项目，每个科研项目有多名科研人员参加，每个科研人员可以参加多个科研项目。科研人员参加项目要统计工作量。“研究所”有属性：编号，名称、地址，“科研人员”有属性：职工号、姓名、性别、年龄，职称。“科研项目”有属性：项目号、项目名、经费。 设计系统的关系数据库逻辑模型，完善表结构，选择正确的选项。 （ ）companys(cid,name,address),cid是主键 项目表projects（pid,name,total,cid）,pid是主键,cid是外键，参照公司表的cid 职工表emplyoees(eid,name,sex,age,job,cid)，eid为主键, cid是外键，参照公司表的cid 参加表works（pid,eid,hour）,pid、eid是外键，分别参照项目表的pid和职工表的eid","a":1,"o":["学院表","研究所表"],"x":"原题库答案写的是“教师表”，但这一行 companys(cid,name,address) 对应“研究所”实体，按题意应为研究所表。"},{"id":"s122","t":"s","q":"要保证数据库的数据独立性，需要修改的是（ ）。","a":0,"o":["三层之间的两种映射","模式和数据"]},{"id":"s123","t":"s","q":"一个实体型转换为一个关系模式，关系的主键为（ ）。","a":1,"o":["实体的任意属性","实体的码"]},{"id":"s124","t":"s","q":"一张表的主键个数为（ ）。","a":1,"o":["至少1个","至多1个"]},{"id":"s125","t":"s","q":"以下不属于DML操作的是（ ）。","a":1,"o":["insert","create"]},{"id":"s126","t":"s","q":"以下聚合函数求平均数的是（ ）。","a":1,"o":["SUM","AVG"]},{"id":"s127","t":"s","q":"以下聚合函数求数据总和的是（ ）。","a":0,"o":["SUM","AVG"]},{"id":"s128","t":"s","q":"以下能够实现参照完整性的操作是（ ）。","a":1,"o":["设置主键","设置外键"]},{"id":"s129","t":"s","q":"用二维表来表示实体及实体之间联系的数据模型称为（ ）。","a":1,"o":["层次模型","关系模型"]},{"id":"s130","t":"s","q":"用户或应用程序看到的那部分局部逻辑结构和特征的描述是（ ），它是模式的逻辑子集。","a":1,"o":["模式","子模式"]},{"id":"s131","t":"s","q":"有SQL语句：SELECT部门.部门名，COUNT（*）AS部门人数FROM 部门，职工WHERE 部门.部门号=职工.部门号GROUP BY 部门.部门名与该语句等价的语句是（ ）。","a":0,"o":["SELECT部门.部门名，COUNT（*）AS部门人数 FROM职工INNER JOIN部门ON部门.部门号=职工.部门号 GROUP BY 部门.部门名","SELECT部门.部门名，COUNT（*）AS部门人数 FROM职工LEFT JOIN部门ON部门.部门号=职工.部门号 ORDER BY 部门.部门名"]},{"id":"s132","t":"s","q":"有订单表orders，包含用户信息userid,产品信息productid,以下（ ）语句能够返回至少被订购过两回的productid。","a":1,"o":["selectproductidfromordersgroupbyproductidwherecount(productid)>1","selectproductidfromordersgroupbyproductidhavingcount(productid)>1"]},{"id":"s133","t":"s","q":"有关系S（S＃，SNAME，SEX），C（C＃，CNAME），SC（S＃，C＃，GRADE）。其中S＃是学生号，SNAME是学生姓名，SEX是性别， C＃是课程号，CNAME是课程名称。要查询选修“数据库”课的全体男生姓名的SQL语句是SELECT SNAME FROM S，C，SC WHERE子句。这里的WHERE子句的内容是（ ）。","a":1,"o":["S.S#=SC.S# and C.C#=SC.C# and SEX=’女’ and CNAME=’数据库’","S.S#=SC.S# and C.C#=SC.C# and SEX=’男’ and CNAME=’数据库’"]},{"id":"s134","t":"s","q":"有一个关系：学生（学号，姓名，系别），规定学号的值域是8个数字组成的字符串，这一规则属于（ ）。","a":0,"o":["用户自定义完整性约束","实体完整性约束"]},{"id":"s135","t":"s","q":"有一个关于商品供应及顾客订单的数据库CRM-DB，包括四个表，表中信息如下： 供应表apply（id、name、sid、price），说明：id供应厂家编号，name供应厂家名称，sid商品编号，price商品价格 顾客表customers（gid、name、address、balance），说明：gid顾客编号，name顾客姓名，address地址，balance余额 订单表orders（sid、gid、date），说明：sid商品编号，gid顾客编号，date订单日期 商品表goods（sid、name、count），说明：sid商品编号，name商品名称，count商品数量 现在要从商品表中查询以“可乐”两个字结尾的商品名称及数量，并按数量降序排序，请完善以下SQL语句，选择正确的答案： SELECT name,count FROM （ ） WHERE name like “%可乐” ORDER BY count DESC;","a":0,"o":["goods","customers"]},{"id":"s136","t":"s","q":"在E-R模型向关系模型转换时，M：N的联系转换为关系模式时，其外键包括（ ）。","a":0,"o":["M、N端实体的关键字","M端实体的关键字"]},{"id":"s137","t":"s","q":"在E-R模型中，如果有3个不同的实体集，3个M：N联系，根据E-R模型转换为关系模型的规则，转换为关系的数目是（ ）。","a":0,"o":["6","3"]},{"id":"s138","t":"s","q":"在MySQL数据库中可以创建和删除表、视图、索引，可以修改表，这是因为MySQL提供了（ ）。","a":0,"o":["数据操作功能","数据查询功能"]},{"id":"s139","t":"s","q":"在MySQL中，不能在整个会话期间都有作用的是（ ）。","a":1,"o":["用户变量","局部变量"]},{"id":"s140","t":"s","q":"在MySQL中有5种约束，以下（ ）不属于该5种约束。","a":1,"o":["主键约束","关联约束"]},{"id":"s141","t":"s","q":"在SQL查询时，使用WHERE子句指出的是（ ）。","a":0,"o":["查询条件","查询目标"]},{"id":"s142","t":"s","q":"在SQL语言中，子查询是（ ）。","a":1,"o":["连接两个表的查询语句","嵌入到另一个查询语句之中的查询语句"]},{"id":"s143","t":"s","q":"在student表录入数据时，常常需要一遍又一遍地输入“男”到学生“性别”列，以下可以解决这个问题的是（ ）。","a":1,"o":["创建一个CHECK约束","创建一个DEFAULT约束(或默认值)"]},{"id":"s144","t":"s","q":"在表中设置外键实现的是哪一类数据完整性（ ）。","a":0,"o":["引用完整性","实体完整性"]},{"id":"s145","t":"s","q":"在关系代数中，对一个关系做投影操作后，新关系的元组个数（ ）原来关系的元组个数。","a":1,"o":["大于","小于或等于"]},{"id":"s146","t":"s","q":"在关系模式中，实现“关系中不允许出现相同的元组”的约束是（ ）约束。","a":1,"o":["外键","主键"]},{"id":"s147","t":"s","q":"在关系数据库设计中，设计关系模式是数据库设计中（ ）阶段的任务。","a":0,"o":["逻辑设计阶段","概念设计阶段"]},{"id":"s148","t":"s","q":"在视图上不能完成的操作是（ ）。","a":0,"o":["在视图上定义新的表","在视图上定义新的视图"]},{"id":"s149","t":"s","q":"在数据库技术中，独立于计算机系统的模型是（ ）。","a":1,"o":["关系模型","E-R模型"]},{"id":"s150","t":"s","q":"在数据库设计中，将E-R图转换成关系数据模型的过程属于（ ）。","a":0,"o":["逻辑设计阶段","概念设计阶段"]},{"id":"s151","t":"s","q":"在数据库中，概念模型是（ ）。","a":0,"o":["用于信息世界的建模，与具体的DBMS无关","用于数据世界的建模，与具体的DBMS有关"]},{"id":"s152","t":"s","q":"在下列关于关系的陈述中，错误的是（ ）。","a":0,"o":["关系中任意两列的值不能相同","关系中任意两行的值不能相同"]},{"id":"s153","t":"s","q":"在下列描述中，正确的描述是（ ）。","a":1,"o":["SQL是一种过程化语言","SQL是一种DBMS"]},{"id":"s154","t":"s","q":"在一个关系中，如果有这样一个属性组存在，它的值能唯一的标识此关系中的一个元组，该属性组称为（ ）。","a":1,"o":["外键","主键"]},{"id":"s155","t":"s","q":"子查询中可以使用运算符ANY,它表示的意思是（ ）。","a":0,"o":["满足至少一个条件","满足所有条件"]},{"id":"m156","t":"m","q":"“show databases like ‘student%’”命令可以显示出以下数据库（ ）。","a":[0,1,3],"o":["studenty","student","mystudent","student_my"]},{"id":"m157","t":"m","q":"MySQL存储引擎类型有（ ）。","a":[1,2],"o":["MEMORY_DB","InnoDB","MyISAM"]},{"id":"m158","t":"m","q":"MySQL服务器的管理包括（ ）。","a":[1,2,3,4],"o":["备份","启动","连接","断开","停止"]},{"id":"m159","t":"m","q":"MySQL可以授予的权限包括（ ）。","a":[0,1,2,4],"o":["表权限","用户权限","列权限","触发器权限","数据库权限"]},{"id":"m160","t":"m","q":"MySQL数据导出方法包括（ ）。","a":[0,1,2],"o":["mysql –u root –p --excute","使用mysqldump","SELECT…INTO OUTFILE语句","mysql –u root –p --import"]},{"id":"m161","t":"m","q":"MySQL数据库运行过程中可能发生的故障包括（ ）。","a":[0,1,2,3],"o":["操作系统故障","病毒侵害","自然灾害","磁盘损坏","编译错误"]},{"id":"m162","t":"m","q":"MySQL图形化工具包括（ ）。","a":[0,1,3],"o":["MySQL Query Browser","MySQL Front","MySQL Server","MySQL Workbench"]},{"id":"m163","t":"m","q":"MySQL中，下列操作语法正确的是（ ）。","a":[0,1,3],"o":["SNAME=‘王五’","AGE IS NOT NULL","AGE = NULL IS","SNAME LIKE /‘王%/’"]},{"id":"m164","t":"m","q":"MySQL中有关数据库内容，描述正确的有（ ）。","a":[0,2,3],"o":["一行为一个记录，描述某个实体对象","一个数据库只能包含一个表","一列为一个字段，描述实体对象的属性","MySQL数据库基于“关系数据模型”，又称为关系型数据库"]},{"id":"m165","t":"m","q":"MySQL字符串类型包括（ ）。","a":[1,2,3],"o":["INT","VARCHAR","CHAR","TEXT"]},{"id":"m166","t":"m","q":"当选择一个数值数据类型时，应该考虑的因素（ ）。","a":[0,1,3],"o":["列的精度与标度（适用于浮点与定点数）","列值所需要的存储空间数量","列值的颜色","数据类型数值的范围"]},{"id":"m167","t":"m","q":"对某个数据库日志，可以进行的操作有（ ）。","a":[0,2,3],"o":["新建","修改日志内容","显示","删除"]},{"id":"m168","t":"m","q":"对于关系模式S（Sno，Sname，Age，Dept）；C（Cno，Cname，Teacher）；SC（Sno，Cno，Score）。下列查询结果相同的是（ ）。","a":[1,2],"o":["πSname(S∞σScore<60(SC))","πSname(σScore>60(S∞SC))","πSname((S)∞σScore>60(SC))"]},{"id":"m169","t":"m","q":"对于删除操作以下说法正确的是（ ）。","a":[0,2,3,4],"o":["drop database 数据库名：删除数据库","drop table 表名：删除表中所有记录","delete from 表名：删除表中所有记录","drop table 表名：删除表","delete from 表名 where 字段名=值：删除符合条件的记录"]},{"id":"m170","t":"m","q":"对于语句TeacherNO INT NOT NULL UNIQUE，正确的描述是（ ）。","a":[0,2],"o":["TeacherNO不能为空","TeacherNO可以取重复值","每一个TeacherNO必须是唯一的"]},{"id":"m171","t":"m","q":"根据数据完整性实施的方法，可以将其分为（ ）。","a":[0,1,3],"o":["主键约束","引用完整性","游标约束","CHECK约束"]},{"id":"m172","t":"m","q":"关系模型由（ ）组成。","a":[0,2,3],"o":["关系数据结构","关系存储结构","关系操作集合","关系完整性"]},{"id":"m173","t":"m","q":"关于CREATE语句下列说法正确的是（ ）。","a":[0,1],"o":["create table 表名(字段名1 字段类型,字段名2 字段类型,.....)","create table 表名(字段类型,字段名1 字段类型,字段名2.....)","create table 表名(字段名1,字段名2,字段类型,.....)"]},{"id":"m174","t":"m","q":"关于DELETE和TRUNCATE TABLE的说法，正确的是（ ）。","a":[0,2],"o":["前者返回被删除记录数目，后者不返回","后者可以删除指定条目的记录，前者不能","前者可以删除指定条目的记录，后者不能"]},{"id":"m175","t":"m","q":"关于insert语句，下列语法正确的是（ ）。","a":[0,2],"o":["insert into 表名 values(字段名1对应的值，字段名2对应值)","insert 表名 into values(字段名1对应的值，字段名2对应值)","insert into 表名(字段名1，字段名2) values(字段名1对应的值，字段名2对应值)"]},{"id":"m176","t":"m","q":"关于TRUNCATE TABLE描述正确的是（ ）。","a":[0,1,2],"o":["TRUNCATE TABLE本身不能回滚","表中包含AUTO_INCREMENT列，使用TRUNCATE TABLE可以重置序列值","TRUNCATE TABLE返回值为0","TRUNCATE TABLE可以回滚"]},{"id":"m177","t":"m","q":"设置表的默认字符集关键字是（ ）。","a":[0,1],"o":["DEFAULT CHARACTER SET","DEFAULT CHARSET","DEFAULT CODE"]},{"id":"m178","t":"m","q":"下列关于关系的叙述，正确的是（ ）。","a":[1,2,3],"o":["关系中允许存在两个完全相同的行","关系中任意两行的值不能相同","列在关系中的顺序无关紧要","行在关系中的顺序无关紧要"]},{"id":"m179","t":"m","q":"下列命令正确的是（ ）。","a":[0,1,3],"o":["show databases","show tables","show column customers","show columns from customers"]},{"id":"m180","t":"m","q":"下列属于字符型数据的是（ ）。","a":[0,1,2],"o":["”can't”","”张三－李四”","“1+2”","张三+李四=王五"]},{"id":"m181","t":"m","q":"下列说法正确的是（ ）。","a":[0,1,2,4],"o":["alter table user modify id int primary key","alter table user drop sex","alter table user drop column sex","alter table user delete column sex","alter table user add sex varchar(20)"]},{"id":"m182","t":"m","q":"下列选项中，属于MySQL数据类型的是（ ）。","a":[0,2,3,4],"o":["INTEGER","NUMBER","TINYINT","INT","BIGINT"]},{"id":"m183","t":"m","q":"下面的选项是关系数据库基本特征的是（ ）。","a":[1,2,3],"o":["不同的列允许有相同的列名","与列的次序无关","不同的列应有不同的列名","与行的次序无关"]},{"id":"m184","t":"m","q":"下面说法正确的是（ ）。","a":[0,1,3],"o":["在一个关系中，主键字的值不能为空","一个关系中的所有值唯一的列均可以被指定为主键","一个关系中的主键值可以为空","主键是关系中能够用来惟一标识元组的属性"]},{"id":"m185","t":"m","q":"下面题基于学生-课程数据库中的三个基本表：。","a":[0,2],"o":["πsname(σcname=‘MySQL’⊥sc.sno=s.sno⊥sc.cno=c.cno (s×sc×c))","πsname(σcname=‘MySQL’(s×sc))","πsname(σcname=‘MySQL’(s∞sc∞c))"]},{"id":"m186","t":"m","q":"以下不属于浮点型的是（ ）。","a":[0,1,2],"o":["mediumint","smallint","int","float"]},{"id":"m187","t":"m","q":"在mysql提示符下，输入（ ）命令，可以查看由mysql自己解释的命令。","a":[0,1,3],"o":["help","?","quit","\\h"]},{"id":"m188","t":"m","q":"在MySQL中，不存在的数据类型是（ ）。","a":[0,1],"o":["VARCHAR2","MONEY","DATETIME"]},{"id":"m189","t":"m","q":"在MySQL中，下列关于创建数据库表的描述不正确的是（ ）。","a":[0,1,3],"o":["在删除表的时候通过外键约束连接在一起的表会被一同删除","通过CREATE TABLE new_t SELECT * FROM old_t复制表的同时，表的约束能够一起被复制到新表中","在创建表时可以为列设置默认值","在创建表时必须设定列的约束"]},{"id":"m190","t":"m","q":"在SQL中，数据操纵语言（DML）包括（ ）。","a":[1,2],"o":["CREATE","UPDATE","INSERT"]},{"id":"m191","t":"m","q":"专门的关系运算有（ ）。","a":[0,1,3],"o":["选择","投影","并","除"]}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

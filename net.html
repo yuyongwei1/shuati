@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>网络实用技术基础刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="网络实用技术基础课程的期末机考刷题页，共 188 道题，题型有单选题、判断题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"net","title":"网络实用技术基础","sub":"闭卷 · 188 题","note":"共 188 题（单选 106 · 判断 82），题目和答案来自复习资料《网络实用技术基础.xls》。原资料里有 106 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s1","t":"s","q":"（ ）不属于数据中心网络业务流量的独有特征。","a":0,"o":["长流流量比重较低","东西向流量占主导"]},{"id":"s2","t":"s","q":"（ ）不属于移动互联网的移动性体现。","a":0,"o":["移动通信","移动场景"]},{"id":"s3","t":"s","q":"（ ）基于数学函数，同时使用两个不同的密钥，即公钥和私钥。","a":0,"o":["非对称密码体制","对称密码体制"]},{"id":"s4","t":"s","q":"（ ）实现进程到进程之间的通信 。","a":0,"o":["传输层","网络层"]},{"id":"s5","t":"s","q":"（ ）是介于LAN和WAN之间能传输语音与数据的公用网络。","a":0,"o":["城域网","局域网"]},{"id":"s6","t":"s","q":"（ ）是一种面向连接的，具有流量控制和可靠传输等功能的传输层协议。","a":1,"o":["UDP","TCP"]},{"id":"s7","t":"s","q":"（ ）是一种无连接的数据报协议，它提供“尽最大努力交付”的数据报传输服务。","a":0,"o":["UDP","TCP"]},{"id":"s8","t":"s","q":"（ ）协议主要用于控制IP数据报的传输，在网络设备之间传输错误提醒和控制信息 。","a":1,"o":["ARP","ICMP"]},{"id":"s9","t":"s","q":"IEEE 802标准的局域网参考模型中将（ ）分为逻辑链路控制子层和介质访问控制子层。","a":1,"o":["物理层","数据链路层"]},{"id":"s10","t":"s","q":"IPv6的特性不包括（ ）。","a":0,"o":["路由表较大","地址空间巨大"]},{"id":"s11","t":"s","q":"NAT功能可以部署在（ ）上。","a":0,"o":["路由器","集线器"]},{"id":"s12","t":"s","q":"RFID属于物联网（ ）。","a":1,"o":["网络层","感知层"]},{"id":"s13","t":"s","q":"SDN的三层架构中，虚拟防火墙等应用程序工作在（ ）。","a":1,"o":["控制层","应用层"]},{"id":"s14","t":"s","q":"TCP工作在（ ）。","a":0,"o":["传输层","网络层"]},{"id":"s15","t":"s","q":"UDP工作在（ ）。","a":0,"o":["传输层","网络层"]},{"id":"s16","t":"s","q":"www.baidu.com中的com代表（ ）。","a":0,"o":["商业机构","教育机构"]},{"id":"s17","t":"s","q":"www.batv.com.cn中的cn是（ ）。","a":1,"o":["组织域","国家域"]},{"id":"s18","t":"s","q":"比特币的创世区块最可能是（ ）创造的。","a":0,"o":["中本聪","维塔利克·布特林"]},{"id":"s19","t":"s","q":"从网络通信的角度上看，网络通信安全所面临的威胁不包括下列（ ）。","a":0,"o":["丢失","截获"]},{"id":"s20","t":"s","q":"对于A类网络，默认的子网掩码是（ ）。","a":0,"o":["255.0.0.0","255.255.0.0"]},{"id":"s21","t":"s","q":"对于IPv6地址 0000:1123:15AC:0000:0000:2665:1111:0000，可以简化为（ ）。","a":0,"o":["1123:15AC::2665:1111:0","0:1123:15AC:0:0:2665:1111"]},{"id":"s22","t":"s","q":"根据逻辑网络对底层网络进行抽象是（ ）的核心功能。","a":0,"o":["网络虚拟化","软件定义网络"]},{"id":"s23","t":"s","q":"根据网络的拓扑结构可分为（ ）。","a":0,"o":["总线型网、树型网、星型网、环型网、网状网","局域网、城域网、广域网"]},{"id":"s24","t":"s","q":"根据应用交换机的网络规模，下列（ ）不属于分类后的结果。","a":1,"o":["企业级交换机","网络层交换机"]},{"id":"s25","t":"s","q":"关于CSMA/CD协议的描述，错误的是（ ）。","a":0,"o":["该协议工作在数据链路层的LLC子层","该协议采用“先听后发、边听边发、冲突停止、延迟重发”的方式"]},{"id":"s26","t":"s","q":"关于光纤和同轴电缆，下列说法错误的是（ ）。","a":0,"o":["光纤也有附加的网状屏蔽层","光纤传输信号的损耗小、传输距离远"]},{"id":"s27","t":"s","q":"关于网桥的描述，错误的是（ ）。","a":1,"o":["网桥工作在数据链路层","网桥根据路由表进行帧的转发"]},{"id":"s28","t":"s","q":"互联网计算机在相互通信时必须遵循的同一规则称为（ ）。","a":1,"o":["网络拓扑","网络协议"]},{"id":"s29","t":"s","q":"计算机网络协议中，不包括（ ） 。","a":0,"o":["局域网","语法"]},{"id":"s30","t":"s","q":"计算机网络中的可共享的资源不包括（ ）。","a":0,"o":["用户个人密码","硬件资源"]},{"id":"s31","t":"s","q":"计算机网络中广域网和局域网的分类是依（ ）来划分的。","a":0,"o":["网络覆盖范围","信息交换方式"]},{"id":"s32","t":"s","q":"加密和解密除了算法外，还必须有（ ）。","a":0,"o":["密钥","明文"]},{"id":"s33","t":"s","q":"宽带技术采用（ ）协议标准。","a":0,"o":["IEEE 802.7","IEEE 802.3"]},{"id":"s34","t":"s","q":"利用电话线拨号上网的IP地址一般采用的是（ ） 。","a":1,"o":["手动静态分配IP地址","动态分配IP地址"]},{"id":"s35","t":"s","q":"两台计算机利用电话线路传输数据信号时，必备的设备是（ ）。","a":1,"o":["交换机","调制解调器"]},{"id":"s36","t":"s","q":"令牌环网采用（ ）协议标准。","a":0,"o":["IEEE 802.5","IEEE 802.3"]},{"id":"s37","t":"s","q":"区块链的共识算法不包括（ ）。","a":0,"o":["PaaS","PoW"]},{"id":"s38","t":"s","q":"区块链运用的技术不包括（ ）。","a":1,"o":["P2P网络技术","大数据分析"]},{"id":"s39","t":"s","q":"如果要在网上查找歌手周华健的歌曲《朋友》，下列（ ）方法你认为最合适。","a":0,"o":["在百度的网页搜索中输入关键字“朋友 周华健 歌曲”","在百度的网页搜索中输入关键字“朋友”"]},{"id":"s40","t":"s","q":"手动静态分配IP地址的主要缺点是（ ）。","a":0,"o":["人为失误导致IP地址分配出错","IP地址会随时变化"]},{"id":"s41","t":"s","q":"数据加密和解密使用同一个密钥，这是（ ）的基本特征。","a":0,"o":["对称密码体制","非对称密码体制"]},{"id":"s42","t":"s","q":"通信双方之间建立连接通道，当连接建立成功之后，双方通信活动才能开始进行，这种交换属于（ ）交换。","a":0,"o":["电路","报文"]},{"id":"s43","t":"s","q":"同时使用两个不同的密钥，即公钥和私钥，这是（ ）的特点。","a":0,"o":["非对称密码技术","对称密码技术"]},{"id":"s44","t":"s","q":"网络中的用户共同使用一台网络打印机，这属于利用了网络的（ ）功能。","a":0,"o":["资源共享","数据通信"]},{"id":"s45","t":"s","q":"位于网际层最下面的协议是（ ）。","a":1,"o":["IP","ARP"]},{"id":"s46","t":"s","q":"无线局域网采用（ ）作为传输数据的介质。","a":0,"o":["无线电波","双绞线"]},{"id":"s47","t":"s","q":"物联网体系架构中，应用层相当于人的（ ）。","a":1,"o":["皮肤和五官","社会分工"]},{"id":"s48","t":"s","q":"物联网中常提到的“M2M”概念不包括下列（ ）。","a":0,"o":["人到人","机器到机器"]},{"id":"s49","t":"s","q":"下列（ ）表示非对称数字用户线。","a":1,"o":["HDSL","ADSL"]},{"id":"s50","t":"s","q":"下列（ ）不是OSI七层模型中网络层的协议。","a":1,"o":["IP","FTP"]},{"id":"s51","t":"s","q":"下列（ ）不是动态路由协议 。","a":1,"o":["RIP","ARP"]},{"id":"s52","t":"s","q":"下列（ ）不是移动互联网基本要素。","a":0,"o":["物联网","移动终端"]},{"id":"s53","t":"s","q":"下列（ ）不属于传统数据中心的服务。","a":1,"o":["主机托管","提供软件服务"]},{"id":"s54","t":"s","q":"下列（ ）不属于局域网通信协议需要解决的问题 。","a":1,"o":["封装成帧","网络协议"]},{"id":"s55","t":"s","q":"下列（ ）不属于入侵检测系统模型的组成部分。","a":1,"o":["事件产生器","数据处理器"]},{"id":"s56","t":"s","q":"下列（ ）不属于网络防御的技术。","a":1,"o":["防火墙技术","弱点扫描技术"]},{"id":"s57","t":"s","q":"下列（ ）不属于网络服务。","a":0,"o":["社区服务","DNS服务"]},{"id":"s58","t":"s","q":"下列（ ）不属于移动互联网的特征。","a":1,"o":["便携性","透明化"]},{"id":"s59","t":"s","q":"下列（ ）代表军事机构。","a":1,"o":["gov","mil"]},{"id":"s60","t":"s","q":"下列（ ）情景属于身份验证（Authentication）过程。","a":1,"o":["用户把自己编写的文档共享并设置为只读","用户依照系统提示输入用户名和口令"]},{"id":"s61","t":"s","q":"下列（ ）设置不是上互联网所必须的。","a":1,"o":["IP地址","工作组"]},{"id":"s62","t":"s","q":"下列（ ）使用光纤作为传输介质 。","a":0,"o":["100BASE - FX","100BASE - TX"]},{"id":"s63","t":"s","q":"下列（ ）是URL地址。","a":1,"o":["www.sina.com.cn","http://www.sina.com.cn"]},{"id":"s64","t":"s","q":"下列（ ）是物联网的神经中枢和大脑。","a":1,"o":["感知层","网络层"]},{"id":"s65","t":"s","q":"下列（ ）是一种居民宽带接入网，在原有有线电视网的基础上发展而来。","a":1,"o":["非对称数字用户线（ADSL）","光纤同轴混合网（HFC）"]},{"id":"s66","t":"s","q":"下列（ ）属于DHCP的缺点。","a":0,"o":["DHCP服务器发生故障可导致网络瘫痪","需要手动为每台计算机配置IP地址"]},{"id":"s67","t":"s","q":"下列（ ）属于网络攻防中的被动攻击。","a":0,"o":["窃听攻击","伪装攻击"]},{"id":"s68","t":"s","q":"下列（ ）属于网络攻防中的主动攻击 。","a":1,"o":["窃听攻击","伪装攻击"]},{"id":"s69","t":"s","q":"下列（ ）协议不是网际层协议。","a":1,"o":["IP","TCP"]},{"id":"s70","t":"s","q":"下列（ ）协议用于实现网络中的组管理与多播应用。","a":1,"o":["ICMP","IGMP"]},{"id":"s71","t":"s","q":"下列（ ）协议用于通告IP层分组传输状态 。","a":0,"o":["ICMP","IGMP"]},{"id":"s72","t":"s","q":"下列不是BGP协议特点的是（ ）。","a":1,"o":["使用TCP协议传输报文","使用UDP协议传输报文，可靠性较高"]},{"id":"s73","t":"s","q":"下列不是电子邮件系统主要组成部分的是（ ）。","a":0,"o":["邮件上传代理","用户代理"]},{"id":"s74","t":"s","q":"下列不属于卫星通信技术优点的是（ ）。","a":1,"o":["通信距离远","性价比低"]},{"id":"s75","t":"s","q":"下列不属于无线传输介质的是（ ）。","a":1,"o":["无线电波","同轴电缆"]},{"id":"s76","t":"s","q":"下列地址中，（ ）是专用地址 。","a":0,"o":["192.168.30.5","11.30.30.5"]},{"id":"s77","t":"s","q":"下列地址中，（ ）是专用地址。","a":0,"o":["172.18.30.165","172.32.30.165"]},{"id":"s78","t":"s","q":"下列关于DHCP的说法，错误的是（ ）。","a":1,"o":["DHCP可以为客户端自动分配IP地址","DHCP服务器向客户端出租的IP地址没有租借期限"]},{"id":"s79","t":"s","q":"下列关于IPv6地址书写正确的是（ ）。","a":1,"o":["231A::CD00::1001:3232:0","231A:CD00::1001:3232:0"]},{"id":"s80","t":"s","q":"下列关于RIP协议描述正确的是（ ）。","a":1,"o":["RIP使用链路状态路由算法","RIP支持的最大跳数为15条"]},{"id":"s81","t":"s","q":"下列关于Web服务的说法，错误的是（ ）。","a":0,"o":["Web服务与操作系统平台有关","Web服务采用浏览器/服务器模式工作"]},{"id":"s82","t":"s","q":"下列关于路由器的描述，错误的是（ ）。","a":0,"o":["路由器是网络的主要瓶颈","路由器工作在网络层"]},{"id":"s83","t":"s","q":"下列关于路由器的描述，错误的是（ ）。","a":0,"o":["路由器工作在应用层","路由器工作在网络层"]},{"id":"s84","t":"s","q":"下列设备工作在物理层的是（ ）。","a":1,"o":["网桥","中继器"]},{"id":"s85","t":"s","q":"下列设备用于对数字信号进行再生，以扩展局域网段长度的是（ ）。","a":0,"o":["中继器","网桥"]},{"id":"s86","t":"s","q":"下列身份认证技术中，最简单易行的是（ ）方式 。","a":0,"o":["用户名/口令","数字证书"]},{"id":"s87","t":"s","q":"下列使用双绞线作为传输介质的是（ ）。","a":0,"o":["100 Base - TX","100 Base - FX"]},{"id":"s88","t":"s","q":"下列使用双绞线作为传输介质的是（ ）。","a":0,"o":["100 Base - T","100 Base - FX"]},{"id":"s89","t":"s","q":"下列属于TCP/IP模型中应用层协议的是（ ）。","a":1,"o":["TCP","SMTP"]},{"id":"s90","t":"s","q":"下列网络号为A类地址的是（ ）。","a":0,"o":["10.153.42.13","172.16.42.13"]},{"id":"s91","t":"s","q":"小明和父母都有笔记本电脑，工作需要他们经常在家上网，小明家小型局域网的恰当规划是（ ） 。","a":1,"o":["每台电脑分别申请一条宽带线路","申请ISP提供的ADSL等有线上网服务，再通过自备的无线路由器实现无线上网"]},{"id":"s92","t":"s","q":"学校电子室给教师提供打印服务，为方便教师打印，合理的方案是（ ）。","a":0,"o":["在网络上设定打印机共享","给每位教师配备一台打印机"]},{"id":"s93","t":"s","q":"以太网采用（ ）协议标准。","a":1,"o":["IEEE 802.5","IEEE 802.3"]},{"id":"s94","t":"s","q":"因特网中计算机域名的最高域名表示地区或组织性质，下列（ ）代表政府机关。","a":0,"o":["gov","com"]},{"id":"s95","t":"s","q":"邮件用户代理提供的信件处理服务不包括（ ）。","a":1,"o":["撰写","出局"]},{"id":"s96","t":"s","q":"有一台系统为Windows Server 2008的FTP服务器，其IP地址为192.163.102.18，要让客户端能使用“ftp://192.163.102.18”地址访问站点的内容，需在站点开启端口（ ）。","a":0,"o":["21","80"]},{"id":"s97","t":"s","q":"在DHCP服务器开始租用IP地址之前，必须建立一个（ ）。","a":1,"o":["保留","作用域"]},{"id":"s98","t":"s","q":"在Internet中，按（ ）地址进行寻址。","a":0,"o":["IP地址","MAC地址"]},{"id":"s99","t":"s","q":"在SET交易的参与者中，负责提供数字证书的发放、更新、废除和建立证书黑名单等各种证书管理服务的是（ ）。","a":0,"o":["数字证书认证中心","支付网关"]},{"id":"s100","t":"s","q":"在安全服务中，保护信息不泄露或暴露给未授权的实体称为（ ）。","a":0,"o":["数据保密性服务","数据完整性服务"]},{"id":"s101","t":"s","q":"在安全服务中，所有参与者都不可能否认或抵赖曾经完成的操作，称为（ ）。","a":1,"o":["数据保密性服务","抗抵赖服务"]},{"id":"s102","t":"s","q":"在计算机网络中，通常所说的WLAN是指（ ）。","a":1,"o":["广域网","无线局域网"]},{"id":"s103","t":"s","q":"在下列认证方式中，最常用的认证方式是（ ）。","a":0,"o":["基于账户名／口令认证","基于数字证书的认证"]},{"id":"s104","t":"s","q":"在用户与应用程序之间提供接口，这是（ ）的功能。","a":0,"o":["应用层","表示层"]},{"id":"s105","t":"s","q":"主要用于加密机制的协议是（ ）。","a":1,"o":["HTTP","SSL"]},{"id":"s106","t":"s","q":"专用地址是指（ ）。","a":0,"o":["只用于本地地址","可在因特网上直接路由的地址"]},{"id":"j107","t":"j","q":"10Base-T标准是目前使用最为广泛的一种以太网电缆标准，具有易于扩展的优点，但维护成本高。","a":1},{"id":"j108","t":"j","q":"ARP欺骗便是一种最常见的被动攻击类型。","a":1},{"id":"j109","t":"j","q":"ARP协议的作用是将接收到的IP地址解析为数据链路层的MAC地址。","a":0},{"id":"j110","t":"j","q":"BGP使用SMTP协议传输报文。","a":1},{"id":"j111","t":"j","q":"BGP使用UDP协议传输报文。","a":1},{"id":"j112","t":"j","q":"DNS服务器支持递归查询和迭代查询两种查询类型。","a":0},{"id":"j113","t":"j","q":"DNS域名空间结构自顶向下依次是顶级域、根域、子域、主机名。","a":1},{"id":"j114","t":"j","q":"DTE主要是指路由器。","a":1},{"id":"j115","t":"j","q":"ICMP协议根据IP地址查找对应的MAC地址。","a":1},{"id":"j116","t":"j","q":"IEEE 802.11适用于无线局域网技术。","a":0},{"id":"j117","t":"j","q":"IEEE 802.3适用于城域网。","a":1},{"id":"j118","t":"j","q":"IEEE 802.8适用于宽带技术。","a":1},{"id":"j119","t":"j","q":"IPv6采用64位地址空间。","a":1},{"id":"j120","t":"j","q":"IPv6的地址长度和报头长度都是IPv4的4倍。","a":1},{"id":"j121","t":"j","q":"IP协议提供“尽力交付”的网络服务。","a":0},{"id":"j122","t":"j","q":"ISO安全体系结构包括安全服务、安全机制和安全管理。","a":0},{"id":"j123","t":"j","q":"OpenFlow是网络防御技术使用的基本协议。","a":1},{"id":"j124","t":"j","q":"OSI/RM模型和TCP/IP模型都解决了异构网络的通信问题，实现了不同终端设备和不同交换设备之间的通信。","a":0},{"id":"j125","t":"j","q":"OSPF协议路由收敛快，占用网络资源少，可以保证整个网络拓扑结构中没有路由环路，支持VLSM和CIDR，支持大型网络。","a":0},{"id":"j126","t":"j","q":"P2P网络技术是构成区块链技术架构的核心技术之一。","a":0},{"id":"j127","t":"j","q":"PPP协议只提供无比特差错的数据传输服务。","a":0},{"id":"j128","t":"j","q":"RIP使用帧数衡量路由距离。","a":1},{"id":"j129","t":"j","q":"SET协议是由两大信用卡公司VISA和MASTER CARD联合推出的。","a":0},{"id":"j130","t":"j","q":"SMTP协议用于接收电子邮件。","a":1},{"id":"j131","t":"j","q":"TCP协议在数据开始传输前，需要通过“三次握手”建立TCP连接。","a":0},{"id":"j132","t":"j","q":"UDP是一种无连接的数据报协议，它提供“尽最大努力交付”的数据报传输服务。","a":0},{"id":"j133","t":"j","q":"常用的对称密钥密码算法包括RSA、Rabin和DSA。","a":1},{"id":"j134","t":"j","q":"当用户请求的DNS服务器中没有相应信息时，域名解析失败。","a":1},{"id":"j135","t":"j","q":"电路交换不需要在两个通信节点之间建立专用通道。","a":1},{"id":"j136","t":"j","q":"电路交换方式中不需要在两个通信节点之间建立通路。","a":1},{"id":"j137","t":"j","q":"电子邮件是通过电子通信系统进行书写、发送和接收的信件。","a":0},{"id":"j138","t":"j","q":"泛域名解析是指域名解析服务器根据来访者的IP地址类型，对同一域名给出不同的解析结果。","a":1},{"id":"j139","t":"j","q":"非对称密钥算法的一个优点是公开加密密钥。","a":0},{"id":"j140","t":"j","q":"分布式计算属于计算机网络的扩展功能。","a":0},{"id":"j141","t":"j","q":"分组交换方式中传输的是数据报文。","a":1},{"id":"j142","t":"j","q":"服务器工作在OSI七层模型中的数据链路层。","a":1},{"id":"j143","t":"j","q":"服务器软件只能工作在B/S模式下。","a":1},{"id":"j144","t":"j","q":"高带宽和低延时是数据中心网络的特点。","a":0},{"id":"j145","t":"j","q":"构建VPN时，需要为每一个专用网点配置相关软件和硬件，使每一个网点的VPN系统知晓其他网点的地址。","a":0},{"id":"j146","t":"j","q":"光纤同轴混合网是在原有有线电视网基础上发展起来的。","a":0},{"id":"j147","t":"j","q":"计算机网络的基本功能包括任务调度和设备管理。","a":1},{"id":"j148","t":"j","q":"计算机网络协议的三要素为语法、语义和同步。","a":0},{"id":"j149","t":"j","q":"计算机网络中广域网和局域网的分类是以信息交换方式来划分的。","a":1},{"id":"j150","t":"j","q":"将接收到的IP地址解析为数据链路层的MAC地址是ARP协议的作用。","a":0},{"id":"j151","t":"j","q":"交换机在转发数据帧时采用两种模式，包括存储转发模式和直接转发模式。","a":0},{"id":"j152","t":"j","q":"接入网一般不使用光纤作为接入介质。","a":1},{"id":"j153","t":"j","q":"静态网页可以实现订单管理功能。","a":1},{"id":"j154","t":"j","q":"局域网中传输数据的基本单元为字节。","a":1},{"id":"j155","t":"j","q":"每块网卡都有一个MAC地址，长度可用16个十二进制数表示。","a":1},{"id":"j156","t":"j","q":"目前建立Web服务器的主要方法有IIS和DNS。","a":1},{"id":"j157","t":"j","q":"普通FTP服务要求用户在登录时提供正确的用户名和密码。","a":0},{"id":"j158","t":"j","q":"区块链的应用已从单一的数字货币拓展至经济社会的各个领域。","a":0},{"id":"j159","t":"j","q":"入侵检测技术作为一种积极主动的安全防护技术，提供了对内部攻击、外部攻击和误操作的实时检测。","a":0},{"id":"j160","t":"j","q":"软件定义网络的核心思想是把网络控制层与数据层分离开来。","a":0},{"id":"j161","t":"j","q":"使用DHCP分配IP地址，计算机断开网络连接后，IP地址会被自动释放。","a":0},{"id":"j162","t":"j","q":"数据链路层的常用信道有点对点信道和广播信道两种。","a":0},{"id":"j163","t":"j","q":"数据中心网络中的流大多数为时延不敏感的长流。","a":1},{"id":"j164","t":"j","q":"数字签名是利用了对称密码体系的特点发展起来的一种技术。","a":1},{"id":"j165","t":"j","q":"私有网络在实施NAT时，需向外部网络通告其地址和内部拓扑。","a":1},{"id":"j166","t":"j","q":"网络安全具有保密性、完整性、可用性、可靠性和不可抵赖性等特性。","a":0},{"id":"j167","t":"j","q":"网络安全问题是一个单纯的技术性问题，因此安全防护只需从纯技术角度考虑即可。","a":1},{"id":"j168","t":"j","q":"网络安全中的可靠性是指网络信息不能被泄露给非授权的用户的特性。","a":1},{"id":"j169","t":"j","q":"网络虚拟化的本质是“资源隔离”和“用户互联”。","a":1},{"id":"j170","t":"j","q":"网络虚拟化的本质是从底层数据层分离出一个逻辑的中心控制层。","a":1},{"id":"j171","t":"j","q":"网桥用于连接相同结构的局域网，并对流经网桥的数据进行转发。","a":0},{"id":"j172","t":"j","q":"微波通信较有线通信更易被窃听。","a":0},{"id":"j173","t":"j","q":"无线网络安全协议可以提供加密、入侵防护。","a":0},{"id":"j174","t":"j","q":"无线网络安全性差的主要原因就是无线电波稳定性差。","a":1},{"id":"j175","t":"j","q":"物联网的价值在于让物体也拥有了“智慧”，从而实现物与物的沟通，但不能实现人与物的沟通。","a":1},{"id":"j176","t":"j","q":"物联网的特征包括智能化、泛在化、平台化和延伸化。","a":0},{"id":"j177","t":"j","q":"物联网是一种物理上独立存在的完整网络，不必架构在现有互联网、下一代公网或专网的基础上。","a":1},{"id":"j178","t":"j","q":"虚拟局域网技术能够一定程度上避免广播风暴对网络服务质量QoS的不利影响。","a":0},{"id":"j179","t":"j","q":"虚拟局域网是一种将广域网划分为多个小的局域网实现虚拟交换的技术。","a":1},{"id":"j180","t":"j","q":"一个IP地址可对应不同的域名。","a":0},{"id":"j181","t":"j","q":"以太网交换机工作在OSI七层模型中的数据链路层。","a":0},{"id":"j182","t":"j","q":"隐私性属于网络安全的特性。","a":1},{"id":"j183","t":"j","q":"用于测试本机的环回IP地址是127.0.0.1。","a":0},{"id":"j184","t":"j","q":"域名系统将域名与IP的映射信息按层次结构划分成多个部分，分布式存储在不同的计算机上。","a":0},{"id":"j185","t":"j","q":"在软件定义网络架构中，管理员通过更换硬件设备来重新定义网络。","a":1},{"id":"j186","t":"j","q":"在物联网的各层之间，信息是单向传递的。","a":1},{"id":"j187","t":"j","q":"在子网掩码的0和1排序规则中，所有比特1是必须连续的，所有比特0无须连续。","a":1},{"id":"j188","t":"j","q":"帧的目的MAC地址如果是FF:FF:FF:FF:FF:FF，则其为数据链路层的广播地址。","a":0}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

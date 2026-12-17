@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>移动开发导论刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="移动开发导论课程的期末机考刷题页，共 341 道题，题型有单选题、多选题、判断题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"mobile","title":"移动开发导论","sub":"闭卷 · 341 题","note":"共 341 题（单选 128 · 多选 92 · 判断 121），题目和答案来自复习资料《移动开发导论.doc》。原资料里有 157 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s121","t":"s","q":"（ ）时代推出移动通信标准GSM。","a":0,"o":["2G","1G"]},{"id":"s122","t":"s","q":"第一款智能手机是在（ ）时代出现的。","a":0,"o":["3G","2G"]},{"id":"s123","t":"s","q":"（ ）通信技术是为了适应移动数据、移动计算及移动多媒体运作需要的而出现的。","a":1,"o":["2G","4G"]},{"id":"s124","t":"s","q":"数字通信技术已发展到（ ）。","a":1,"o":["3G","5G"]},{"id":"s125","t":"s","q":"在数字通信的（ ）时期，人们真正地进入了移动互联网时代。","a":0,"o":["4G","2G"]},{"id":"s126","t":"s","q":"智能手机是由（ ）演变而来的。","a":0,"o":["掌上电脑","台式电脑"]},{"id":"s127","t":"s","q":"平板电脑是一种小型方便携带的个人电脑，以（ ）作为基本的输入设备。","a":1,"o":["键盘","触摸屏"]},{"id":"s128","t":"s","q":"（ ）是性能和便携性的最佳结合。","a":0,"o":["超极本","平板电脑"]},{"id":"s129","t":"s","q":"智能手机是指安装了（ ）的手机。","a":0,"o":["移动操作系统","嵌入式系统"]},{"id":"s130","t":"s","q":"在移动互联网的产业链中，（ ）控制力最强。","a":1,"o":["终端设备","移动互联网"]},{"id":"s131","t":"s","q":"在移动互联网的产业链中，（ ）对用户行为的直接影响最大。","a":1,"o":["移动操作系统","应用软件"]},{"id":"s132","t":"s","q":"国内第一家提供微博网站服务是（ ）。","a":0,"o":["新浪","腾讯"]},{"id":"s133","t":"s","q":"PC端服务下降幅度最小的是（ ）。","a":0,"o":["搜索","游戏"]},{"id":"s134","t":"s","q":"现代计算机体系结构基本上沿用（ ）体系结构。","a":0,"o":["冯.诺依曼","哈佛"]},{"id":"s135","t":"s","q":"通用计算机系统中CPU、内存和若干I/O设备等通过（ ）来进行通信。","a":1,"o":["指令","总线"]},{"id":"s136","t":"s","q":"（ ）是整个计算机系统的控制管理中心。","a":1,"o":["中央处理器","操作系统"]},{"id":"s137","t":"s","q":"操作系统的功能不包括（ ）。","a":1,"o":["进程管理","提供HTML"]},{"id":"s138","t":"s","q":"为了充分发挥（ ），移动操作系统成为其必须的软件环境。","a":0,"o":["智能终端的计算能力","应用软件的数量"]},{"id":"s139","t":"s","q":"移动终端设备由于要及时响应用户操作，因此需要具有比较强的（ ）。","a":0,"o":["实时性","安全性"]},{"id":"s140","t":"s","q":"目前的移动操作系统中，（ ）系统占据的市场份额最大。","a":1,"o":["iOS","Android"]},{"id":"s141","t":"s","q":"Android是一个以（ ）为基础的开源移动操作系统。","a":1,"o":["Windows","Linux"]},{"id":"s142","t":"s","q":"与iOS相比，Android最大的优势是（ ）。","a":1,"o":["流畅","开源"]},{"id":"s143","t":"s","q":"iOS系统由（ ）公司开发的操作系统。","a":1,"o":["谷歌","苹果"]},{"id":"s144","t":"s","q":"Windows Mobile、Windows Phone后来被整合进（ ）系统中。","a":0,"o":["Windows10","Windows7"]},{"id":"s145","t":"s","q":"黑莓的主要目标市场是（ ）。","a":0,"o":["商务手机","游戏玩家"]},{"id":"s146","t":"s","q":"iOS系统和Android系统最大的区别是（ ）。","a":0,"o":["平台开放性不同","使用的编程语言不同"]},{"id":"s147","t":"s","q":"Android和iOS都采用了（ ）浏览器引擎。","a":1,"o":["Gecko","WebKit"]},{"id":"s148","t":"s","q":"软件系统中主要的业务逻辑是在（ ）上处理运行的","a":0,"o":["服务器端","移动端"]},{"id":"s149","t":"s","q":"PC端和移动端使用的一些业务是通过（ ）提交到服务器端","a":1,"o":["总线","网络"]},{"id":"s150","t":"s","q":"从语言类型来看，编程语言的发展不包括以下哪个时代（ ）。","a":1,"o":["机器语言时代","面向编程者的编程语言"]},{"id":"s151","t":"s","q":"（ ）不属于Java语言中变量类型。","a":0,"o":["var","int"]},{"id":"s152","t":"s","q":"如果输出一个班级所有学生的数学成绩，应采用（ ）控制结构。","a":1,"o":["顺序","循环"]},{"id":"s153","t":"s","q":"以下哪种语言的变量可以不经过声明就可以直接使用（ ）。","a":0,"o":["JavaScript","Java"]},{"id":"s154","t":"s","q":"网页中基本页面的组成元素不包括（ ）","a":0,"o":["网页文件","文本"]},{"id":"s155","t":"s","q":"下面说法错误的是（ ）。","a":1,"o":["CSS可以将网页的内容与外观样式分离","CSS样式表只能静态地修饰网页"]},{"id":"s156","t":"s","q":"客户端网页脚本语言中最为通用的是（ ）.","a":0,"o":["JavaScript","VBScript"]},{"id":"s157","t":"s","q":"JavaScript是运行在（ ）的脚本语言","a":0,"o":["客户端","服务器端"]},{"id":"s158","t":"s","q":"（ ）不是关系型数据库。","a":1,"o":["MySQL","Neo4j"]},{"id":"s159","t":"s","q":"数据库的完整性是指数据的（ ）","a":1,"o":["完整性、一致性和安全性","正确性、有效性和相容性"]},{"id":"s160","t":"s","q":"（ ）是通用的关系数据库语言。","a":0,"o":["SQL","HTML"]},{"id":"s161","t":"s","q":"原生开发是指开发移动端的应用时，基于（ ）进行App开发。","a":1,"o":["浏览器提供的网页技术","移动端操作系统提供的原生开发语言"]},{"id":"s162","t":"s","q":"纯HTML开发方案最大的优势是（ ）。","a":0,"o":["跨平台","性能高"]},{"id":"s163","t":"s","q":"目前最稳定的混合开发方式（ ）。","a":0,"o":["多View混合型","单View混合型"]},{"id":"s164","t":"s","q":"在三种开发模式中，性能最快，安全性最高的是（ ）","a":0,"o":["Native App","Web App"]},{"id":"s165","t":"s","q":"“普通隐私权限”包括（ ）。","a":0,"o":["打开WiFi开关","读取通讯录"]},{"id":"s166","t":"s","q":"Android操作系统底层为（ ）。","a":0,"o":["Linux","Windows"]},{"id":"s167","t":"s","q":"（ ）及更高版本开始提供全面的Kotlin支持","a":1,"o":["Android Studio 1.0","Android Studio 3.0"]},{"id":"s168","t":"s","q":"Goolge目前推荐使用（ ）开发Android应用。","a":0,"o":["Android Studio","Eclipse"]},{"id":"s169","t":"s","q":"App Inventor不需要复杂的安装和配置，它直接运行在（ ），是一个图形化、积木式的Android开发环境。","a":0,"o":["浏览器","手机"]},{"id":"s170","t":"s","q":"Android的特点不包括（ ）","a":1,"o":["开源","仅能运行在手机上"]},{"id":"s171","t":"s","q":"Android开发流程不包括（ ）。","a":0,"o":["流片","初始化"]},{"id":"s172","t":"s","q":"下面说法错误的是（ ）","a":0,"o":["小米操作系统MIUI是以Windows为基础进行开发的","Android是以Linux为基础的开源操作系统"]},{"id":"s173","t":"s","q":"在开发Android程序中，说法错误的是（ ）","a":0,"o":["软件编写后，不需要经过测试，就可以发布出去","软件编写后，需要在模拟器或真机上进行测试"]},{"id":"s174","t":"s","q":"开发Android程序流程正确的次序是（ ）","a":1,"o":["编码、初始化、构建和运行、测试和发布","初始化、编码、构建和运行、测试和发布"]},{"id":"s175","t":"s","q":"在Android中，下面说法正确的是（ ）。","a":1,"o":["每个应用程序可以没有“清单”文件","每个应用程序必须有一个“清单”文件（AndroidManifest.xml）"]},{"id":"s176","t":"s","q":"关于Android Studio下面说法正确的是（ ）。","a":1,"o":["Android Studio基于Eclipse开发","Android Studio基于Intellij IDEA社区版本开发"]},{"id":"s177","t":"s","q":"在Android Studio的“Android”视图中，说法错误的是（ ）。","a":1,"o":["java文件夹存放Java源代码","app文件夹下的manifests子文件夹存放手机配置信息等"]},{"id":"s178","t":"s","q":"Android系统架构采用分层管理，从下到上的次序为（ ）","a":1,"o":["应用层、应用框架层、系统运行库层和Linux内核层","Linux内核层、系统运行库层、应用框架层和应用层"]},{"id":"s179","t":"s","q":"Android系统提供的应用程序（例如联系人、短信、电话等）和软件厂商、用户开发的应用程序位于（ ）","a":1,"o":["应用框架层","应用层"]},{"id":"s180","t":"s","q":"在Android系统中，共有4个不同类型的应用组件，不包括（ ）","a":1,"o":["活动","电话"]},{"id":"s181","t":"s","q":"Android的一个特点是程序代码和资源互相分离。这样做的好处是（ ）","a":0,"o":["可以针对不同设备、不同国家等配置单独的资源文件，而执行相同的代码","可以减少程序代码的编写量"]},{"id":"s182","t":"s","q":"关于Android四种应用组件，说法正确的是（ ）","a":0,"o":["内容提供程序（Content Provider）用于管理共享数据","活动（Activity）用于在后台执行长时间运行的操作"]},{"id":"s183","t":"s","q":"使用Android Studio开发时，提供执行各种操作的快捷按钮，包括运行、调试程序等的是以下哪个部分（ ）。","a":1,"o":["菜单栏","工具栏"]},{"id":"s184","t":"s","q":"使用Android Studio开发时，不包括在创建新工程向导页填入的信息是（ ）。","a":1,"o":["应用程序名称","运行的Android目标设备"]},{"id":"s185","t":"s","q":"为了能够在代码中访问组件，每个组件需要（ ）用来做标识。","a":0,"o":["标识符","布局"]},{"id":"s186","t":"s","q":"使用Android Studio创建工程时，需指定应用程序运行的设备及版本，下面说法正确的是（ ）","a":1,"o":["版本越高，兼容的设备越多","版本选择需要根据目标客户群，选择适当版本"]},{"id":"s187","t":"s","q":"使用Android Studio布局编辑器时，用户不可以（ ）","a":1,"o":["拖放组件到界面上","修改Activity的启动顺序"]},{"id":"s188","t":"s","q":"在Android Studio开发程序时，需要构建和运行程序，将应用程序部署到目标设备上，下面说法错误的是（ ）","a":0,"o":["用户不能修改AVD的参数，例如屏幕分辨率","用户可以修改AVD的参数，例如屏幕分辨率"]},{"id":"s189","t":"s","q":"在App Inventor中的组件面板的布局类组中，不属于系统提供的布局的是（ ）。","a":0,"o":["滑动条布局","水平布局"]},{"id":"s190","t":"s","q":"在App Inventor的“逻辑设计”界面中，其内置块不包括（ ）","a":1,"o":["逻辑","图像"]},{"id":"s191","t":"s","q":"在App Inventor逻辑设计里面，“A大于等于B”代码块位于（ ）内置块。","a":0,"o":["逻辑","数学"]},{"id":"s192","t":"s","q":"关于App Inventor下面说法正确的是（ ）。","a":0,"o":["App Inventor基于浏览器运行","App Inventor需要安装复杂的开发环境"]},{"id":"s193","t":"s","q":"在App Inventor逻辑设计里面，内置块不包括（ ）模块。","a":0,"o":["极值","数学"]},{"id":"s194","t":"s","q":"在App Inventor逻辑设计里面，“如果…则…”代码块位于（ ）内置块。","a":1,"o":["逻辑","控制"]},{"id":"s195","t":"s","q":"在App Inventor逻辑设计里面，用户不能够添加（ ）代码块。","a":1,"o":["添加变量","对数组进行排序"]},{"id":"s196","t":"s","q":"在App Inventor组件设计里面，说法正确的是（ ）。","a":0,"o":["用户界面组件包括按钮、复选框、标签等","布局组件包括按钮、复选框、标签等"]},{"id":"s197","t":"s","q":"使用App Inventor设计界面时，用户不能够（ ）。","a":0,"o":["添加键盘","添加按钮"]},{"id":"s198","t":"s","q":"（ ）是iOS应用程序最佳的集成开发环境。","a":0,"o":["Xcode","Android Studio"]},{"id":"s199","t":"s","q":"下述选项（ ）是iOS常用开发语言。","a":0,"o":["Objective-C","Java"]},{"id":"s200","t":"s","q":"（ ）是指应用正在进入前台状态，但是还不能接受事件处理。","a":1,"o":["前台活动态","前台非活动态"]},{"id":"s201","t":"s","q":"进入（ ）的应用处于“冷冻”状态，不能执行代码。如果系统内存不够，应用会被终止。","a":1,"o":["未运行状态","挂起状态"]},{"id":"s202","t":"s","q":"iOS的系统架构分为4个层次，由上到下，第三层为（ ）。","a":1,"o":["Cocoa Touch层","Core Services层"]},{"id":"s203","t":"s","q":"（ ）层包含创建iOS应用程序所需的一些基本系统服务","a":1,"o":["Media层","Cocoa Touch层"]},{"id":"s204","t":"s","q":"微信推出微信公众平台是基于（ ）的理念。","a":0,"o":["再小的个体也有自己品牌","再小的个体也有自己的渠道"]},{"id":"s205","t":"s","q":"（ ）每天（24小时内）只可以群发一条消息。","a":1,"o":["服务号","订阅号"]},{"id":"s206","t":"s","q":"（ ）每个月（自然月）仅可以发送4条群发消息。。","a":1,"o":["订阅号","服务号"]},{"id":"s207","t":"s","q":"公众平台是（ ）旗下的产品。","a":1,"o":["阿里巴巴","腾讯"]},{"id":"s208","t":"s","q":"个人想发布信息，构建与读者之间更好的沟通与管理模式，应申请（ ）。","a":1,"o":["服务号","订阅号"]},{"id":"s209","t":"s","q":"企业借助公众平台想建立员工与企业IT系统间的连接，应采用（ ）。","a":1,"o":["订阅号","企业微信"]},{"id":"s210","t":"s","q":"公众号支持（ ）级菜单。","a":0,"o":["2","1"]},{"id":"s211","t":"s","q":"想自主开发特定功能并与公众号关联，需要一个（ ）应用服务器。","a":1,"o":["使用动态IP的","具有公网固定IP的"]},{"id":"s212","t":"s","q":"公众号中一个一级菜单关联的二级菜单最多可以有（ ）个。","a":0,"o":["5","3"]},{"id":"s213","t":"s","q":"第三方对公众号进行自主开发时，定制的程序应部署在（ ）。","a":0,"o":["第三方的应用服务器","微信服务器"]},{"id":"s214","t":"s","q":"公众号的一级菜单最多可以有（ ）个。","a":0,"o":["3","2"]},{"id":"s215","t":"s","q":"（ ）协议为用户资源授权提供的一个安全、开放而又简易的标准。","a":1,"o":["HTTP","OAuth"]},{"id":"s216","t":"s","q":"（ ）是一种不需要下载安装即可使用的移动应用。","a":0,"o":["微信小程序","微信公众号"]},{"id":"s217","t":"s","q":"（ ）原则强调在用户进行某一个操作流程时，应避免出现用户目标流程之外的内容而打断用户","a":0,"o":["流程明确","反馈及时"]},{"id":"s218","t":"s","q":"（ ）原则强调当不可避免的出现加载和等待的时候，需要予以及时的反馈以舒缓用户等待的不良情绪。","a":1,"o":["流程明确","反馈及时"]},{"id":"s219","t":"s","q":"小程序的开发人员需要先在管理后台中设置相应的（ ）权限。","a":1,"o":["管理员","开发者"]},{"id":"s220","t":"s","q":"为解决软件危机问题，北大西洋公约组织（NATO）于1968年召开计算机科学会议，讨论软件危机问题，提出了（ ）的概念。","a":0,"o":["软件工程","软件危机"]},{"id":"s221","t":"s","q":"软件开发的过程模型、过程活动，软件开发的方法和技术，软件开发的工具和环境，软件项目管理，软件过程改进是系统化的统一整体体现了（ ）。","a":0,"o":["软件开发、运行和维护是系统的","软件是逻辑部件，不可见"]},{"id":"s222","t":"s","q":"软件产业是在（ ）产生的。","a":1,"o":["19世纪末","20世纪中期"]},{"id":"s223","t":"s","q":"本质上看，软件危机是落后的软件生产方式与迅速增长的（ ）之间存在矛盾。","a":1,"o":["硬件成本","软件需求"]},{"id":"s224","t":"s","q":"与CPU、内存等不同，软件是组成计算机系统的（ ），不能直接可见，这一特点给开发和维护带来了客观困难。","a":1,"o":["物理部件","逻辑部件"]},{"id":"s225","t":"s","q":"（ ）是提出最早、应用最广泛的软件过程模型，也是实践中应用最广泛的过程模型。","a":1,"o":["增量模型","瀑布模型"]},{"id":"s226","t":"s","q":"在（ ）中，软件被作为一系列的增量构建，对每个构件进行分析、设计、实现、集成和测试。","a":1,"o":["瀑布模型","增量模型"]},{"id":"s227","t":"s","q":"（ ）不用等到所有用户需求的确定，只要某个增量包对用需求的确定后即可开发。","a":1,"o":["瀑布模型","增量模型"]},{"id":"s228","t":"s","q":"（ ）需要迅速建造一个可以运行的软件模型，以便达成共识、理解和澄清问题。","a":0,"o":["快速原型模型","瀑布模型"]},{"id":"s229","t":"s","q":"（ ）是一种应对快速开发的需求的方法，它们在短周期的迭代中生产软件，并允许更大的设计变化。","a":0,"o":["敏捷开发模型","瀑布模型"]},{"id":"s230","t":"s","q":"与传统的软件开发不同，移动开发直接面对的用户是（ ）。","a":0,"o":["海量用户","特定用户"]},{"id":"s231","t":"s","q":"通常情况下，用户需求可以分为基本需求、期望型需求和兴奋型需求，其中重要性、紧急性最高的需求是（ ）。","a":1,"o":["期望型需求","基本需求"]},{"id":"s232","t":"s","q":"（ ）是产品的根源，是系统开发的基础。","a":0,"o":["需求","设计"]},{"id":"s233","t":"s","q":"需求通常包括（ ）、质量需求和约束性三类需求。","a":1,"o":["数据需求","功能需求"]},{"id":"s234","t":"s","q":"软件需求讲述的是“做什么”，而（ ）解决的是“怎么做”的问题。","a":0,"o":["软件设计","需求分析"]},{"id":"s235","t":"s","q":"（ ）定义软件中各个主要的结构元素之间的关系，确定一种架构模式。","a":1,"o":["详细设计","体系结构设计"]},{"id":"s236","t":"s","q":"程序员可以根据（ ）编写出程序代码，类似于建筑工程领域的设计图纸。","a":1,"o":["概要设计","详细设计"]},{"id":"s237","t":"s","q":"（ ）将需求分析阶段产生的信息模型转化为实现软件数据结构的过程。","a":1,"o":["接口设计","数据设计"]},{"id":"s238","t":"s","q":"（ ）是概要设计基础，也是最高层次的设计。","a":1,"o":["详细设计","体系结构设计"]},{"id":"s239","t":"s","q":"（ ）定义软件内部的通信、软件与系统的交互以及人机操作界面等。","a":1,"o":["数据设计","接口设计（界面设计）"]},{"id":"s240","t":"s","q":"（ ）主要描述各个模块的算法和数据结构，以及用特定计算机语言实现的初步描述，如变量、指针、进程、操作符号以及一些实现机制。","a":1,"o":["概要设计","详细设计"]},{"id":"s241","t":"s","q":"在软件开发完成后，通常需要对软件进行（ ）。","a":1,"o":["设计","测试"]},{"id":"s242","t":"s","q":"（ ）是软件验证和确认（Verification and Validation）的关键活动，是软件质量保证的重要组成部分。","a":1,"o":["软件设计","软件测试"]},{"id":"s243","t":"s","q":"（ ）是一种基于源程序或代码结构的逻辑，生成测试用例以尽可能多地发现并修改源程序中的错误。","a":0,"o":["白盒测试","黑盒测试"]},{"id":"s244","t":"s","q":"（ ）的目的是在与真实生产环境相似的环境下运行系统，检查整个系统是否满足需求。","a":1,"o":["单元测试","系统测试"]},{"id":"s245","t":"s","q":"（ ）是指在两个版本之间平滑过渡的一种发布方式。","a":0,"o":["灰度发布","全量发布"]},{"id":"s246","t":"s","q":"（ ）是和用户打交道的，代表项目组与用户沟通与项目需求有关的所有事项。","a":1,"o":["项目经理","产品经理"]},{"id":"s247","t":"s","q":"（ ）是全球使用最多的Web服务器。","a":0,"o":["Apache HTTP服务器","IIS"]},{"id":"s248","t":"s","q":"（ ）的最终任务是保证项目保质保量地按时完成。","a":1,"o":["产品经理","项目经理"]},{"id":"m249","t":"m","q":"下列应用中属于一类的是（ ）。","o":["微信","支付宝","京东支付","百度钱包"],"a":[1,2,3]},{"id":"m250","t":"m","q":"下列应用中属于一类的是（ ）。","o":["QQ","MSN Messenger","Skype","今日头条"],"a":[0,1,2]},{"id":"m251","t":"m","q":"下述选项中（ ）为移动端操作系统。","o":["Windows7","Android","Symbian","iOS"],"a":[1,2,3]},{"id":"m252","t":"m","q":"Android Studio是由多个部分组成的集成开发环境，包括（ ）","o":["菜单栏","工具栏","编辑器窗口","导航栏"],"a":[0,1,2,3]},{"id":"m253","t":"m","q":"iOS的原生开发语言包括（ ）.","a":[1,2],"o":["Java","Swift","Objective-C"]},{"id":"m254","t":"m","q":"根据电器电子工程师协会对软件工程的定义，要求软件开发、运行和维护的过程是（ ）。","o":["系统的","规范的","可视的","可量化的"],"a":[0,1,3]},{"id":"m255","t":"m","q":"公众平台将公众号的运行主体分为（ ）和其他组织这几种类型。","o":["个人","个体户","企业","媒体"],"a":[0,1,2,3]},{"id":"m256","t":"m","q":"可以使用JavaScript实现以下功能（ ）","o":["嵌入动态文本于HTML页面","对浏览器事件做出响应","读写HTML元素","检测访客的浏览器信息"],"a":[0,1,2,3]},{"id":"m257","t":"m","q":"App Inventor提供了（ ）方式进行程序的开发与测试。","a":[0,1,2],"o":["模拟器","USB数据线连接手机","Wi-Fi","蓝牙"]},{"id":"m258","t":"m","q":"软件危机的典型表现包括（ ）。","o":["软件的产品质量无法保证","软件开发的成本预算难以预测","软件产品缺少适当的文档资料","软件开发的进度计划难以预测"],"a":[0,1,2,3]},{"id":"m259","t":"m","q":"开发移动应用时，根据移动端所采用的技术，可以将开发分为（ ）三种模式。","o":["原生开发","纯HTML开发","嵌入式开发","混合开发"],"a":[0,1,3]},{"id":"m260","t":"m","q":"下述公司中（ ）在2017年名列全球十大科技互联网公司","o":["阿里巴巴","百度","腾讯","京东"],"a":[0,1,2,3]},{"id":"m261","t":"m","q":"软件子系统主要包括（ ）。","o":["操作系统","应用程序","控制器","系统软件"],"a":[0,1,3]},{"id":"m262","t":"m","q":"使用App Inventor实现计算器，可能要用到代码块（ ）。","o":["控制块中的“如果...则...”","数学块中的“值”","变量块中的“设置...为...”","逻辑块中的“相等”"],"a":[0,1,2,3]},{"id":"m263","t":"m","q":"存在下述情况（ ）的App很可能无法通过审核。","o":["应用中出现苹果的图标","具有人身攻击的应用","应用功能与描述不符","应用中更改了静音键的功能"],"a":[0,1,2,3]},{"id":"m264","t":"m","q":"移动应用的性能测试由（ ）组成。","o":["Web前端的性能测试","中间件的性能测试","移动应用端的性能测试","后端服务器的性能测试"],"a":[0,2,3]},{"id":"m265","t":"m","q":"微信公众平台自带功能包括（ ）。","a":[0,1,2],"o":["自定义菜单","投票管理","自动回复","在线支付"]},{"id":"m266","t":"m","q":"混合开发按HTML5开发与原生开发的混合方式，通常分为（ ）类型","o":["多View混合型","单View混合型","Web主体型","纯HTML5混合型"],"a":[0,1,2]},{"id":"m267","t":"m","q":"Android开发的应用组件包括（ ）等。","o":["Activity","服务","内容提供程序","广播接收器"],"a":[0,1,2,3]},{"id":"m268","t":"m","q":"评估一个需求点是不是用户痛点的方式主要有（ ）。","o":["反向判断法","付费策略法","需求层次判断法","调查问卷法"],"a":[0,1,2]},{"id":"m269","t":"m","q":"移动互联网应用主要受限于（ ）。","a":[1,2],"o":["用户规模","网络能力","终端能力"]},{"id":"m270","t":"m","q":"移动终端中有些功能是常用必备的，底层操作系统必须为这些功能提供支持，其中包括（ ）。","o":["收发短信","传感器支持","WIFI通信","日历"],"a":[0,1,2,3]},{"id":"m271","t":"m","q":"iOS开发的开发流程与安卓开发非常相似，但是多了（ ）步骤。","a":[0,1],"o":["审核","注册","编码"]},{"id":"m272","t":"m","q":"产生软件危机产生的原因包括（ ）。","o":["软件开发过程难以衡量","软件规模越来越大、复杂性越来越高","缺乏有效的开发和维护方法","用户需求难以明确"],"a":[0,1,2,3]},{"id":"m273","t":"m","q":"微信公众平台的自动回复可以在（ ）时回复预定义的内容。","a":[0,1,2],"o":["被关注","收到消息","收到关键词","取消关注"]},{"id":"m274","t":"m","q":"声明变量有两种方式分别是（ ）。","a":[1,2],"o":["动态声明","显式声明","隐式声明"]},{"id":"m275","t":"m","q":"开发Android应用程序，截止到目前可以使用（ ）工具开发。","a":[0,1],"o":["App Inventor","Android Studio","Visual Studio"]},{"id":"m276","t":"m","q":"增量模型的缺点包括（ ）。","a":[0,1,3],"o":["如果增量包之间存在相互依赖的情况且未很好处理，则必须做完整的需求分析。","由于各个构件是逐渐加入已有软件体系结构中的，如果设计不好则加入构件会破坏已构造好的部分。","增量模型不允许用户在开发过程中提出需求变更。","增量模型的灵活性可以适应变化，但也很容易变为为边做边修改模型，从而使软件过程的控制失去整体性。"]},{"id":"m277","t":"m","q":"下述产品（ ）是Web服务器。","a":[0,2,3],"o":["IIS","MySQL","Ngix","Apache HTTP服务器"]},{"id":"m278","t":"m","q":"iOS通常使用（ ）语言进行开发。","a":[0,2],"o":["Swift","Java","Objective-C"]},{"id":"m279","t":"m","q":"以下系统中，（ ）为移动端操作系统。","a":[0,2],"o":["ios","Windows 7","Android"]},{"id":"m280","t":"m","q":"Android Studio开发Android程序的优点在于（ ）","o":["高效智能编辑","方便部署与调试","简化了工程管理工作量","方便项目更新与维护"],"a":[0,1,2,3]},{"id":"m281","t":"m","q":"相对于通用操作系统，移动操作系统在（ ）方面更有突出的优点。","o":["强实时性","无线网络接入","统一的接口","固化代码"],"a":[0,1,2,3]},{"id":"m282","t":"m","q":"从功能上讲，计算机系统由（ ）组成。","o":["运算器","控制器","存储器","输入和输出设备"],"a":[0,1,2,3]},{"id":"m283","t":"m","q":"硬件子系统主要包括（ ）。","o":["中央处理器","主存储器","各种外围设备","输入和输出控制系统"],"a":[0,1,2,3]},{"id":"m284","t":"m","q":"iOS系统和Android系统的区别是（ ）。","o":["平台开放性不同","开发语言不同","兼容性不同","运行机制不同"],"a":[0,1,2,3]},{"id":"m285","t":"m","q":"可以从团队的（ ）这几个方面评价一个团队的好坏。","o":["计划执行能力","研发成果","团队氛围","团队协作能力"],"a":[0,1,2,3]},{"id":"m286","t":"m","q":"移动互联网的突出优势体现在（ ）两方面。","a":[0,2],"o":["高便携性","高运算能力","终端移动性"]},{"id":"m287","t":"m","q":"与传统媒体相比，微博的优势在于其信息传播的高效性，以及（ ）。","o":["信息的时效性","免费","平台的开放性","易用性"],"a":[0,2,3]},{"id":"m288","t":"m","q":"移动互联网可以分为（ ）层，为各行各业搭建了一个平台。","o":["移动互联网","应用软件","移动终端","移动操作系统"],"a":[0,1,2,3]},{"id":"m289","t":"m","q":"3G在（ ）方面提供了显著的改进。","a":[1,2],"o":["语言翻译","数据容量","语音"]},{"id":"m290","t":"m","q":"（ ）是目前最主流的移动互联网终端。","a":[1,2],"o":["台式电脑","智能手机","平板电脑"]},{"id":"m291","t":"m","q":"下述选项（ ）是智能手机的基本条件。","o":["大存储芯片","支持GPS导航","高速度处理芯片","配备大容量电池"],"a":[0,1,2,3]},{"id":"m292","t":"m","q":"移动应用的典型架构包含（ ）。","a":[0,1,2],"o":["PC端","移动端","服务器端","数据库端"]},{"id":"m293","t":"m","q":"HTML具有（ ）特点。","o":["简易性","可扩展性","平台无关性","通用性"],"a":[0,1,2,3]},{"id":"m294","t":"m","q":"HTML5主要的新特性有（ ）","o":["网页多媒体特性","本地存储特性","三维、图形及特效特性","设备兼容特性"],"a":[0,1,2,3]},{"id":"m295","t":"m","q":"目前已有的数据库类型包含（ ）。","o":["关系型数据库","面向列的数据库","面向图的数据库","面向文档的数据库"],"a":[0,1,2,3]},{"id":"m296","t":"m","q":"无论是哪种数据库，一个健壮的、实用的DBMS应该具备下述要求（ ）。","o":["实现数据不共享","减少数据的冗余度","数据的独立性","数据实现集中控制"],"a":[1,2,3]},{"id":"m297","t":"m","q":"数据一致性和可维护性以确保数据的安全性和可靠性的措施主要包括（ ）。","o":["安全性控制","独立性控制","并发控制","完整性控制"],"a":[0,2,3]},{"id":"m298","t":"m","q":"下列领域的应用，最适合采用原生开发模式的是（ ）","o":["频繁访问文件系统的应用","使用移动端传感器的应用","手游领域","地图导航领域"],"a":[0,1,2,3]},{"id":"m299","t":"m","q":"下述关于纯HTML方案的描述正确的是（ ）。","o":["具有良好的平台移植性","发布升级方便","功能和性能方面比原生开发要差","开发成本低，适用于任何类型的应用开发"],"a":[0,1,2]},{"id":"m300","t":"m","q":"目前比较流行的Web主体型移动应用中间件包括（ ）。","o":["PhoneGap","WeX5","AppCan","Rexsee"],"a":[0,1,2,3]},{"id":"m301","t":"m","q":"“重要隐私权限”包括（ ）。","o":["打开WiFi开关","拨打电话","打开数据网络","使用话筒录音"],"a":[1,3]},{"id":"m302","t":"m","q":"一些恶意App可能会利用隐私授权给用户带来（ ）危害。","o":["私自读取联系人信息从而造成信息泄露","利用位置的授权泄露个人地理位置信息等","默认关注一些社交公众号，并进行消息推送","利用电话呼叫的授权自动拨打收费电话"],"a":[0,1,2,3]},{"id":"m303","t":"m","q":"移动软件开发者在采集用户信息时要遵循（ ）的原则。","a":[0,2,3],"o":["必要","随意","合法","正当"]},{"id":"m304","t":"m","q":"Android的应用市场包括（ ）。","a":[1,2,3],"o":["微软商店","华为","豌豆荚","小米"]},{"id":"m305","t":"m","q":"Android开发支持的编程语言有（ ）。","a":[0,1,2],"o":["Kotlin","C++","Java","Swift"]},{"id":"m306","t":"m","q":"Android应用程序资源文件可以包括（ ）。","o":["图片","声音","菜单","字符串"],"a":[0,1,2,3]},{"id":"m307","t":"m","q":"小米操作系统MIUI的特点包括（ ）","o":["小米操作系统MIUI是以Android为基础进行开发的","MIUI版本快速更新","MIUI目前已经发布多个版本，覆盖多个国家和地区，支持多种语言","MIUI提供MIUI安全中心、小米消息推送服务、应用双开与系统分身、MIUI天气、小米云服务等多个应用"],"a":[0,1,2,3]},{"id":"m308","t":"m","q":"Android系统架构采用分层管理，包括（ ）。","o":["Linux内核层","系统运行库层","应用框架层","应用层"],"a":[0,1,2,3]},{"id":"m309","t":"m","q":"（ ）位于Android系统架构的应用层","o":["联系人应用程序","短信应用程序","京东应用程序","淘宝应用程序"],"a":[0,1,2,3]},{"id":"m310","t":"m","q":"在Android系统中，每个应用程序必须有一个“清单”文件（AndroidManifest.xml），该文件记录了（ ）","o":["应用程序所包含的应用组件","需要的用户权限、运行所需要的最低API等级","需要的软硬件功能（例如蓝牙、多点触摸屏等）","需要电池电量、网络服务器等配置信息"],"a":[0,1,2]},{"id":"m311","t":"m","q":"Android程序可以运行在下列哪些设备上（ ）。","o":["手机","平板","TV","手表"],"a":[0,1,2,3]},{"id":"m312","t":"m","q":"在Android Studio的工具窗口里，app文件夹下主要包含了（ ）。","o":["Gradle Scripts文件夹","manifests文件夹","java文件夹","res文件夹"],"a":[1,2,3]},{"id":"m313","t":"m","q":"Android Studio支持的操作系统为：（ ）","a":[0,2,3],"o":["Linux","iOS","MacOS","Windows"]},{"id":"m314","t":"m","q":"在Android Studio中，用户可以（ ）","a":[0,1,3],"o":["编辑代码","运行程序","编译芯片","版本控制"]},{"id":"m315","t":"m","q":"在Android Studio中编写代码时，说法正确的是（ ）","o":["用户可以编写界面响应代码","用户可以编写业务逻辑代码","用户可以编写代码，修改文本框内容","用户可以编写代码，为按钮设置单击事件监听器"],"a":[0,1,2,3]},{"id":"m316","t":"m","q":"App Invertor采用（ ）的方法来简化Android App编写。","o":["积木式","可视化","声控式","模块化"],"a":[0,1,3]},{"id":"m317","t":"m","q":"在App Inventor中，可以设置的组件包括（ ）。","o":["按钮","Web浏览框","通信连接","乐高机器人"],"a":[0,1,2,3]},{"id":"m318","t":"m","q":"在App Inventor逻辑设计里面，能够完成的逻辑实现有（ ）","a":[1,2],"o":["设计“Button1”按钮的外观属性","数字“1”按钮的处理逻辑","选择“初始化全局变量…为”代码块并进行拖动"]},{"id":"m319","t":"m","q":"使用App Inventor设计界面时，用户能够添加（ ）。","o":["布局","用户界面组件，例如按钮","照相机","键盘"],"a":[0,1,2]},{"id":"m320","t":"m","q":"在App Inventor逻辑设计里面，用户能够添加（ ）代码块。","o":["逻辑","控制","数学","变量"],"a":[0,1,2,3]},{"id":"m321","t":"m","q":"使用App Inventor开发应用程序，一般包括如下步骤（ ）。","o":["需求分析","界面设计","逻辑设计","运行部署"],"a":[0,1,2,3]},{"id":"m322","t":"m","q":"Xcode能够编译（ ）多种语言，并生成运行速度快、体积小的二进制文件。","o":["C","C++","Objective-C","Java"],"a":[0,1,2,3]},{"id":"m323","t":"m","q":"高质量的需求分析从（ ）等方面入手改进软件质量。","a":[0,1,2],"o":["减少早期错误","降低开发成本","提高软件生产率","增加软件规模"]},{"id":"m324","t":"m","q":"向目标软件的利益相关方展开调查获取软件需求的方法主要有（ ）","o":["访谈和会议","业务文档分析","调查问卷","现场调研"],"a":[0,1,2,3]},{"id":"m325","t":"m","q":"需求验证的主要形式是组织需求评审，主要评审（ ）这几个方面。","o":["一致性","现实性","完整性","有效性"],"a":[0,1,2,3]},{"id":"m326","t":"m","q":"面向对象分析方法（OOA）所建立的模型包括（ ）。","o":["功能模型","动态模型","用户模型","数据模型"],"a":[0,1,3]},{"id":"m327","t":"m","q":"结构化分析（Structured Analysis）是面向数据流进行分析的方法，通过结构化分析主要建立的模型包括（ ）。","o":["实体关系图","数据流图","状态转换图","对象图"],"a":[0,1,2]},{"id":"m328","t":"m","q":"软件工程过程中开发活动主要包括（ ）环节。","a":[0,2,3],"o":["设计","签约","实现","测试"]},{"id":"m329","t":"m","q":"概要设计模型是从需求分析模型转化而来，主要包括（ ）。","o":["体系结构设计","构件设计","数据设计","接口设计"],"a":[0,1,2,3]},{"id":"m330","t":"m","q":"软件设计包括一整套原理、概念和实践，通常是一个逐步求精的过程。根据设计粒度和目的不同可以分为（ ）。","a":[0,2],"o":["详细设计","需求设计","概要设计"]},{"id":"m331","t":"m","q":"软件测试是软件（ ）的关键活动，是软件质量保证的重要组成部分。","a":[1,2],"o":["编码","验证","确认"]},{"id":"m332","t":"m","q":"软件测试根据是否关注程序的代码实现可分为（ ）两种。","a":[1,2],"o":["灰盒测试","黑盒测试","白盒测试"]},{"id":"m333","t":"m","q":"与软件的生命周期不同阶段对应，测试活动可分为（ ）。","o":["单元测试","集成测试","系统测试","验收测试"],"a":[0,1,2,3]},{"id":"m334","t":"m","q":"移动应用存在其特殊的应用环境，除了传统测试方法外，还需要侧重考虑（ ）。","o":["兼容性测试","耗电量测试","流量测试","用户体验测试"],"a":[0,1,2,3]},{"id":"m335","t":"m","q":"下述（ ）类型的应用在发布前需要提交审核。","a":[1,2],"o":["Android应用","微信小程序","iOS应用"]},{"id":"m336","t":"m","q":"申请小程序账号需要通过（ ）个步骤。","a":[0,2,3],"o":["信息登记","注册域名","填写帐号信息","邮箱激活"]},{"id":"m337","t":"m","q":"开发小程序的步骤包括（ ）。","o":["注册","小程序信息完善","开发小程序","提交审核和发布"],"a":[0,1,2,3]},{"id":"m338","t":"m","q":"用户需求难以明确，这主要是指（ ）。","o":["用户在软件开发出来之前，自己也不确定软件具体需求，对软件开发需求的描述不准确、有错误或二义性","在软件开发过程中，用户还会陆续提出修改软件功能、界面等方面的要求","软件开发人员和用户对需求的理解有偏差","软件开发人员在准确理解需求前就匆忙开始编写程序"],"a":[0,1,2,3]},{"id":"m339","t":"m","q":"敏捷软件开发宣言包括（ ）。","o":["个人和互动高于过程和工具","可工作软件高于详尽的文档","客户合作高于合同谈判","响应变化高于遵循计划"],"a":[0,1,2,3]},{"id":"m340","t":"m","q":"常用的软件过程模型有（ ）。","o":["瀑布模型","增量模型","原型模型","螺旋模型"],"a":[0,1,2,3]},{"id":"j0","t":"j","q":"移动互联网是互联网的技术、平台、商业模式和应用与移动通信技术结合并实践的活动总称。","a":0},{"id":"j1","t":"j","q":"3G时期，移动通信就与计算机行业融为一体了。","a":1},{"id":"j2","t":"j","q":"预计5G的网络延迟将小于1毫秒，可支持超可靠低延迟通信设备。","a":0},{"id":"j3","t":"j","q":"PDA、掌上电脑、MID等移动互联网终端在功能上完全不同。","a":1},{"id":"j4","t":"j","q":"智能手机的操作系统一定要支持安装各种新的应用。","a":0},{"id":"j5","t":"j","q":"移动通信和运行在智能手机上的各种应用都会加速电量消耗，因此大容量电池保证手机续航的时间是很重要的。","a":0},{"id":"j6","t":"j","q":"在移动互联网时代，传统的信息产业运作模式正在被打破，新的运作模式正在形成。","a":0},{"id":"j7","t":"j","q":"在移动互联网时代，业务参与主体的单一性是一个显著的特征。","a":1},{"id":"j8","t":"j","q":"目前传统应用软件基本上都专门开发了相应的移动版本。","a":0},{"id":"j9","t":"j","q":"移动开发中开发人员和测试人员的比例应该是1:1。","a":1},{"id":"j10","t":"j","q":"在开发团队中，主要成员的技术过硬，就可以顺利推进完成项目。","a":1},{"id":"j11","t":"j","q":"操作系统是控制和管理计算机系统内各种硬件和软件资源、有效组织多道程序运行的系统软件。","a":0},{"id":"j12","t":"j","q":"用户需要执行程序时，操作系统必须先把它们装入内存，当程序正常完成或者发生意外而无法继续运行时，操作系统必须终止该程序的执行。","a":0},{"id":"j13","t":"j","q":"操作系统的用户接口可以分为两类，即程序接口和命令行接口。","a":1},{"id":"j14","t":"j","q":"移动操作系统只能应用在智能手机上。","a":1},{"id":"j15","t":"j","q":"移动操作系统本质上是一种嵌入式操作系统。","a":0},{"id":"j16","t":"j","q":"移动操作系统应支持打电话、发短信、日历、通讯录、WIFI通信等常用功能。","a":0},{"id":"j17","t":"j","q":"Android系统只能应用于智能手机上。","a":1},{"id":"j18","t":"j","q":"iOS应用必须在真机上运行测试。","a":1},{"id":"j19","t":"j","q":"IOS可以使用Objective-C和Swift语言进行开发。","a":0},{"id":"j20","t":"j","q":"Windows10是一个跨平台系统，无论手机、平板、笔记本、二合一设备、PC都可以运行。","a":0},{"id":"j21","t":"j","q":"iOS采用的是沙盒运行机制。","a":0},{"id":"j22","t":"j","q":"安卓采用的是虚拟机运行机制。","a":0},{"id":"j23","t":"j","q":"Android系统比iOS市场占有率高的主要原因是Android系统平台更加开放。","a":0},{"id":"j24","t":"j","q":"一般软件开发中都使用数据库进行数据存储，因此查询请求最终会转化为对数据库的查询","a":0},{"id":"j25","t":"j","q":"服务器是指硬件配置较高计算机设备。","a":1},{"id":"j26","t":"j","q":"变量是一种使用方便的占位符，用于引用计算机内存地址，变量的值就存储在该地址中。","a":0},{"id":"j27","t":"j","q":"各种高级语言中的关键词和语法存在不同，并且原理也是不同的。","a":1},{"id":"j28","t":"j","q":"面向过程、结构化、面相对象的语言则被认为是“低级语言”。","a":1},{"id":"j29","t":"j","q":"HTML标记和属性一般不区分大小写。","a":0},{"id":"j30","t":"j","q":"所有的HTML标记符都包括开始标记和结束标记。","a":1},{"id":"j31","t":"j","q":"一个HTML文件的样式可以从其他的样式表中继承。","a":0},{"id":"j32","t":"j","q":"JavaScript既是一种解释型的脚本语言，也是一种基于对象的脚本语言","a":0},{"id":"j33","t":"j","q":"Web服务器专门处理HTTP请求，应用程序服务器是通过很多协议来为应用程序提供商业逻辑。","a":0},{"id":"j34","t":"j","q":"Web服务通过接口方式向外提供各类服务。","a":1},{"id":"j35","t":"j","q":"Web服务器和应用服务器必须是两台高性能计算机。","a":1},{"id":"j36","t":"j","q":"目前在实现上很多产品将Web服务器和应用服务器合二为一。","a":0},{"id":"j37","t":"j","q":"数据库系统应提供故障恢复功能。","a":0},{"id":"j38","t":"j","q":"数据是数据库系统的核心和基础。","a":1},{"id":"j39","t":"j","q":"大数据时代，NoSQL类数据库的出现是为了取代现在广泛应用的关系型数据库。","a":1},{"id":"j40","t":"j","q":"混合开发同时使用原生的开发语言和前端页面技术两种方式，通过JavaScript和原生代码相互调用的形式将两者混合在一起。","a":0},{"id":"j41","t":"j","q":"Web主体型混合开发中的全Web开发，一定程度上有利于Web前端技术人员快速地构建页面样式，有利于在不同的平台上面展示同一个交互层，平台兼容性较好，因此，用户体验和性能上比原生App要好一点。","a":1},{"id":"j42","t":"j","q":"相对而言，纯HTML方案最大的好处是平台可移植性，发布升级方便。","a":0},{"id":"j43","t":"j","q":"原生开发的缺点在于用户体验差、App首次使用和更新升级时必须下载安装，比较麻烦。","a":1},{"id":"j44","t":"j","q":"由于采用原生开发模式的安全性能较高，因此其开发出的App在使用获取设备信息等这类普通隐私权限的时候不必提示用户。","a":1},{"id":"j45","t":"j","q":"如果App本身嵌入了基于地理位置的功能，或者具有地图功能（包含地理查询），那么它可以要求拥有“位置”的权限，否则该App就是越权。","a":0},{"id":"j46","t":"j","q":"应用发布前对软件签名认证，是为了证明软件开发者的身份，防止被冒名顶替。","a":0},{"id":"j47","t":"j","q":"每个开发的Android应用都可以用在所有的Android手机上。","a":1},{"id":"j48","t":"j","q":"开发Android一定要使用Android Studio","a":1},{"id":"j49","t":"j","q":"开发Android一定要使用Java语言","a":1},{"id":"j50","t":"j","q":"Android应用程序一定要放在应用市场上用户才能够安装使用","a":1},{"id":"j51","t":"j","q":"Android底层基于Linux操作系统，使用Linux核心驱动各种硬件，管理进程。","a":0},{"id":"j52","t":"j","q":"SQLite数据库服务，SSL网络安全访问等位于系统运行库层","a":0},{"id":"j53","t":"j","q":"每个应用程序必须有一个“清单”文件（AndroidManifest.xml）","a":0},{"id":"j54","t":"j","q":"在Android系统中，共有4个不同类型的应用组件，分别是Activity、服务、内容提供程序、资源管理器","a":1},{"id":"j55","t":"j","q":"在Android中，任何应用都可以启动其它应用的组件。这样做的好处是减少了程序的工作量，更有利于协同工作","a":0},{"id":"j56","t":"j","q":"Android Studio的开发环境中，状态栏是提供对项目管理、搜索和版本控制等的访问。","a":1},{"id":"j57","t":"j","q":"应用程序界面最重要的工作之一是设计界面元素。","a":0},{"id":"j58","t":"j","q":"当用户点击按钮后，（用代码实现）弹出登录对话框，这属于业务逻辑代码的任务。","a":1},{"id":"j59","t":"j","q":"选择系统映像时必须大于前面创建项目时指定的目标设备的版本号。","a":1},{"id":"j60","t":"j","q":"Android Studio基于IDEA开发，同时专门为开发Android量身定做了相关工具，是集编辑、构建、测试、代码分析、模拟运行、版本控制等为一体的集成开发环境","a":0},{"id":"j61","t":"j","q":"Android Studio不需要安装即可使用","a":1},{"id":"j62","t":"j","q":"应用程序界面最重要的工作之一是设计界面元素，包括界面中包含的组件及其相互位置关系","a":0},{"id":"j63","t":"j","q":"对于非专业开发人员或零基础人员来说，使用Android Studio则方便简单很多。","a":1},{"id":"j64","t":"j","q":"App Inventor应用程序的开发流程有几个步骤，首先完成用户需求，并编写代码，然后配置环境、开发测试，最后发布。","a":1},{"id":"j65","t":"j","q":"App Inventor提供了通过Wi-Fi、USB数据线连接手机或者模拟器等三种方式进行程序的开发与测试","a":0},{"id":"j66","t":"j","q":"App Inventor允许用户自定义变量，并且为该变量赋值","a":0},{"id":"j67","t":"j","q":"App Inventor内置块包括控制、逻辑、数学、文本、列表、颜色、变量、过程等8种模块，并且每种模块都使用不同颜色用于区分","a":0},{"id":"j68","t":"j","q":"开发者需要先注册App ID，在被苹果公司正式确认为开发者之后才可以开始正式开发产品。","a":0},{"id":"j69","t":"j","q":"Swift自从发布以来，发展迅速，取代了Objective-C。","a":1},{"id":"j70","t":"j","q":"iOS是底层硬件和应用程序的中介。创建的应用程序不能直接访问硬件，需要和系统接口进行交互。","a":0},{"id":"j71","t":"j","q":"iOS应用可以直接发布在App Store。","a":1},{"id":"j72","t":"j","q":"被挂起的应用是可以重新运行的，此时状态迁移过程为：挂起→后台状态→前台非活动态→前台活动态。","a":0},{"id":"j73","t":"j","q":"Xcode中既可以使用模拟器运行项目，也可以真机运行。","a":0},{"id":"j74","t":"j","q":"用户需要先验证身份才可以关注成功企业号。","a":0},{"id":"j75","t":"j","q":"不同类型的主体申请公众号时需要的材料是完全相同的。","a":1},{"id":"j76","t":"j","q":"公众平台的“被关注回复”可以设置很多条回复消息，每次可以随机回复。","a":1},{"id":"j77","t":"j","q":"公众平台的关键词回复每条规则中下面可以设置一条或多条回复内容。","a":0},{"id":"j78","t":"j","q":"公众号的用户在公众号中都有一个唯一的ID，称为OpenID。","a":0},{"id":"j79","t":"j","q":"微信公众平台提供开发接口可以获得用户的地理位置信息，而且不需要用户授权。","a":1},{"id":"j80","t":"j","q":"用户可以用同一个邮箱申请订阅号和微信小程序的账号。","a":1},{"id":"j81","t":"j","q":"小程序平台与服务号或订阅号平台的AppID是通用的。","a":1},{"id":"j82","t":"j","q":"开发的小程序需要提交审核并通过后才能发布。","a":0},{"id":"j83","t":"j","q":"小程序同一个页面中使用的加载动画越多越好。","a":1},{"id":"j84","t":"j","q":"《小程序设计指南》中的内容仅适用于小程序的设计。","a":1},{"id":"j85","t":"j","q":"在用户进行某一个操作流程时，应避免出现用户目标流程之外的内容而打断用户。","a":0},{"id":"j86","t":"j","q":"小程序的使用过程中，当不可避免的出现加载和等待的时候，不需要提示，用户可以等待。","a":1},{"id":"j87","t":"j","q":"小程序的载入过程中，为了保持界面的简介，不建议使用动画效果。","a":1},{"id":"j88","t":"j","q":"为了最大化利益，用户进行搜索时，应该在页面中间跳出广告。","a":1},{"id":"j89","t":"j","q":"在小程序的管理平台中，管理员可以通过勾选的方式设置任何用户的权限。","a":0},{"id":"j90","t":"j","q":"由于“软件危机”是软件上的问题，因此计算机硬件相关的研究和开发教训并没有多大的借鉴价值。","a":1},{"id":"j91","t":"j","q":"对于用户需求难以明确这一问题，只要在开发前确定用户想要达成的效果即可。","a":1},{"id":"j92","t":"j","q":"由于过分地依赖软件开发人员的技巧和创造性，使软件产品缺少统一标准、难以理解，也是产生软件开发危机的重要原因。","a":0},{"id":"j93","t":"j","q":"电气电子工程师协会（IEEE）给出的软件工程定义是：（1）将系统的、规范的、可量化的方法应用于软件的开发、运行和维护过程，即将工程化应用于软件；（2）对（1）中所述方法的研究。","a":0},{"id":"j94","t":"j","q":"在软件开发过程中，用户不会再提出修改软件功能、界面等方面的要求。","a":1},{"id":"j95","t":"j","q":"由于瀑布模型关键活动的划分比较明确，并且是线性顺序依次完成，活动之间联系较低，因此瀑布模型流程简单便于管理。","a":0},{"id":"j96","t":"j","q":"V形瀑布模型中有多个不同层次的测试与开发阶段对应起来。","a":0},{"id":"j97","t":"j","q":"增量提交是指在项目开发周期内，以一定的时间间隔开发软件的一部分。","a":1},{"id":"j98","t":"j","q":"增量模型能够在较短时间内向用户提交一些有用的工作产品，因此能够解决用户的一些迫切需要使用的功能。","a":0},{"id":"j99","t":"j","q":"快速模型建立起来的系统因为连续的修改可能使产品质量降低。","a":0},{"id":"j100","t":"j","q":"为了规范地描述软件开发的管理和技术活动，需要建立软件过程模型，以定义软件开发的各个阶段，并描述它们之间的关系。","a":0},{"id":"j101","t":"j","q":"瀑布模型是提出最早、应用最广泛的软件过程模型，也是软件工程实践中应用最广泛的过程模型。","a":0},{"id":"j102","t":"j","q":"瀑布模型是在项目的开发过程中通过完成一系列增量来开发整个系统。","a":1},{"id":"j103","t":"j","q":"敏捷开发认为面对面的沟通没有书面文档有效。","a":1},{"id":"j104","t":"j","q":"非功能性需求由于和软件功能不太相关，因此在软件需求分析过程中可以稍加忽视以节省人力。","a":1},{"id":"j105","t":"j","q":"为了保证软件系统设计质量，面对客户变更的需求应及时冻结。","a":1},{"id":"j106","t":"j","q":"与传统的软件开发不同，移动开发直接面对海量的用户，准确掌握用户需求、深入理解用户使用场景，是移动开发是否能取得成功的关键。","a":0},{"id":"j107","t":"j","q":"对于移动开发而言，由于用户数量巨大、竞争激烈，需求变更往往比传统软件更为频繁。","a":0},{"id":"j108","t":"j","q":"对需求进需要按照优先级进行排序，主要通过重要性和紧急性来进行判断。","a":0},{"id":"j109","t":"j","q":"软件设计是将需求描述的“做什么”问题变为一个实施方案的创造性过程，使整个项目在逻辑上和物理上能够得以实现。","a":0},{"id":"j110","t":"j","q":"概要设计也称为过程设计，主要针对程序开发的部分，设计出程序的规格说明。","a":1},{"id":"j111","t":"j","q":"在移动应用的设计中应特别注意移动设备交互方式的差异。","a":0},{"id":"j112","t":"j","q":"详细设计主要包括模块描述、算法描述、数据描述。","a":0},{"id":"j113","t":"j","q":"黑盒测试着重测试软件功能。黑盒测试可以取代白盒测试。","a":1},{"id":"j114","t":"j","q":"验收测试的目的主要是代码程序是否有问题。","a":1},{"id":"j115","t":"j","q":"移动营业的流量测试时不需要进行特定应用场景的功能测试。","a":1},{"id":"j116","t":"j","q":"通常情况下，白盒测试在测试过程的早期阶段进行，黑盒测试主要用于测试过程的后期。","a":0},{"id":"j117","t":"j","q":"常见的黑盒测试方法有等价类划分和边界值分析技术。","a":0},{"id":"j118","t":"j","q":"与传统的软件可以直接供用户下载安装不同，移动应用通常需要在应用市场发布上架之后，才能被用户下载使用。","a":0},{"id":"j119","t":"j","q":"QQ是世界上第一款即时通信软件。","a":1},{"id":"j120","t":"j","q":"服务号主要偏于为用户传达资讯（类似报纸杂志）。","a":1}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

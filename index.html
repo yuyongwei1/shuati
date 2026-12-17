@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>期末机考刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="期末机考复习用的刷题目录，列出管理信息系统、网络实用技术基础、计算机系统与维护等闭卷课程。每门课可以进入做题（答错马上提示正确答案），也可以打开只列题目和答案的答案册。显示每门课的题量、进度和错题数。">
+<style>
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--paper:#0f131b;--card:#171c26;--ink:#e5e8ef;--muted:#98a1b3;--line:#2b3242;--accent:#8fa8ff;--ok:#53c78a;--ok-soft:#132a1f;--bad:#ff7d70;--bad-soft:#341816;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0f131b;--card:#171c26;--ink:#e5e8ef;--muted:#98a1b3;--line:#2b3242;--accent:#8fa8ff;--ok:#53c78a;--ok-soft:#132a1f;--bad:#ff7d70;--bad-soft:#341816;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--f-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 布局：单列课程清单；左边进入做题，右边进度和“看答案” */
+.wrap{max-width:640px;padding-block:28px 40px;display:grid;gap:18px}
+header{display:grid;gap:6px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--accent)}
+h1{margin:0;font:700 26px/1.3 var(--f-title);text-wrap:balance}
+.lead{margin:0;color:var(--muted);font-size:14px;max-width:34em}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.item{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.main{flex:1;min-width:0;display:grid;gap:3px;padding:13px 14px 13px 16px;color:inherit;text-decoration:none}
+.main:hover .name{color:var(--accent)}
+.name{font-weight:700;font-size:16px;line-height:1.4}
+.name small{font-weight:500;color:var(--muted);font-size:13px;margin-left:4px}
+.kinds{font-size:12px;color:var(--muted);font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex;margin-top:5px}
+.bar i{display:block;height:100%;width:0}
+.bar .ok{background:var(--ok)} .bar .bad{background:var(--bad)}
+.prog{font-size:12px;color:var(--muted);font-family:var(--f-mono);font-variant-numeric:tabular-nums;margin-top:2px}
+.prog .w{color:var(--bad);margin-left:8px}
+.ans{flex:none;display:grid;place-items:center;padding:0 14px;border-left:1px solid var(--line);font-size:13px;font-weight:600;text-decoration:none;color:var(--accent);min-width:64px;text-align:center;line-height:1.3}
+.ans:hover{background:var(--paper)}
+.item.off{background:transparent;border-style:dashed}
+.item.off .name{color:var(--muted)}
+.foot{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap"><header><span class="eyebrow">期末机考 · 闭卷</span><h1>期末机考刷题</h1><p class="lead">点课程名开始做题，答错马上提示正确答案，进度保存在当前浏览器里。点右边的「看答案」只看题目和正确答案，不需要联网，手机直接打开文件也能看。</p></header><ul class="list"><li class="item" data-key="mis" data-n="125"><a class="main" href="mis.html"><span class="name">管理信息系统<small>（闭卷）</small></span><span class="kinds">单选 67 · 判断 54 · 问答 4</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 125</span></a><a class="ans" href="answers/mis.html">看<br>答案</a></li><li class="item" data-key="net" data-n="188"><a class="main" href="net.html"><span class="name">网络实用技术基础<small>（闭卷）</small></span><span class="kinds">单选 106 · 判断 82</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 188</span></a><a class="ans" href="answers/net.html">看<br>答案</a></li><li class="item" data-key="csm" data-n="345"><a class="main" href="csm.html"><span class="name">计算机系统与维护<small>（闭卷）</small></span><span class="kinds">单选 152 · 多选 64 · 判断 129</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 345</span></a><a class="ans" href="answers/csm.html">看<br>答案</a></li><li class="item" data-key="itm" data-n="296"><a class="main" href="itm.html"><span class="name">信息化管理与运作<small>（闭卷）</small></span><span class="kinds">单选 114 · 多选 89 · 判断 93</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 296</span></a><a class="ans" href="answers/itm.html">看<br>答案</a></li><li class="item" data-key="mysql" data-n="190"><a class="main" href="mysql.html"><span class="name">MySQL数据库应用<small>（闭卷）</small></span><span class="kinds">单选 154 · 多选 36</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 190</span></a><a class="ans" href="answers/mysql.html">看<br>答案</a></li><li class="item" data-key="eng1" data-n="267"><a class="main" href="eng1.html"><span class="name">人文英语1<small>（闭卷）</small></span><span class="kinds">单选 222 · 判断 45</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 267</span></a><a class="ans" href="answers/eng1.html">看<br>答案</a></li><li class="item" data-key="mobile" data-n="341"><a class="main" href="mobile.html"><span class="name">移动开发导论<small>（闭卷）</small></span><span class="kinds">单选 128 · 多选 92 · 判断 121</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 341</span></a><a class="ans" href="answers/mobile.html">看<br>答案</a></li><li class="item" data-key="bigdata" data-n="158"><a class="main" href="bigdata.html"><span class="name">大数据技术概论<small>（闭卷）</small></span><span class="kinds">单选 88 · 判断 50 · 问答 20</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 158</span></a><a class="ans" href="answers/bigdata.html">看<br>答案</a></li><li class="item" data-key="py" data-n="149"><a class="main" href="py.html"><span class="name">Python语言基础<small>（闭卷）</small></span><span class="kinds">单选 74 · 判断 75</span><span class="bar" aria-hidden="true"><i class="ok"></i><i class="bad"></i></span><span class="prog">已答 <b>0</b> / 149</span></a><a class="ans" href="answers/py.html">看<br>答案</a></li><li class="item off"><div class="main"><span class="name">数据标注技术<small>（闭卷）</small></span><span class="kinds">复习资料文件夹里没有这门课的题库</span></div></li></ul><p class="foot">共 9 门课、2059 道题，题目来自「期末机考复习资料，仅供参考」文件夹。原资料只给了正确答案的选择题，做题时只有正确答案和一个编的错误答案。</p></div><script>
+(function(){
+  var items = document.querySelectorAll('.item[data-key]');
+  for (var i = 0; i < items.length; i++) {
+    var el = items[i], n = +el.getAttribute('data-n'), done = 0, ok = 0, wrong = 0;
+    try {
+      var s = JSON.parse(localStorage.getItem('quiz:' + el.getAttribute('data-key') + ':v2') || 'null');
+      if (s && s.rec) { for (var k in s.rec) { done++; if (s.rec[k].ok) ok++; } wrong = Object.keys(s.wrong || {}).length; }
+    } catch (e) {}
+    el.querySelector('.ok').style.width = (ok / n * 100) + '%';
+    el.querySelector('.bad').style.width = ((done - ok) / n * 100) + '%';
+    el.querySelector('.prog b').textContent = done;
+    if (wrong) { var w = document.createElement('span'); w.className = 'w'; w.textContent = '错题 ' + wrong; el.querySelector('.prog').appendChild(w); }
+  }
+})();
+</script>
+</body>
+</html>

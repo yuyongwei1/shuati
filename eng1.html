@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>人文英语1刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="人文英语1课程的期末机考刷题页，共 267 道题，题型有单选题、判断题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"eng1","title":"人文英语1","sub":"闭卷 · 267 题","note":"共 267 题（单选 222 · 判断 45），题目和答案来自复习资料《人文英语1.xls》。原资料里有 222 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s1","t":"s","q":"_______ students are playing on the ground.","tag":"词汇与结构","a":1,"o":["The number of","A number of"]},{"id":"s2","t":"s","q":"________ the ice is a good way to make friends.","tag":"词汇与结构","a":1,"o":["Break","Breaking"]},{"id":"s3","t":"s","q":"________ you speak, ________ your English will be, in my opinion.","tag":"词汇与结构","a":0,"o":["The more; the better","More; better"]},{"id":"s4","t":"s","q":"____________recent report stated that the number of Spanish speakers in the U.S. would be higher than the number of English speakers by_____ year 2090.","tag":"词汇与结构","a":0,"o":["A, the","A, a"]},{"id":"s5","t":"s","q":"______a result of his hard work, he gained admission to Beijing University.","tag":"词汇与结构","a":0,"o":["As","At"]},{"id":"s6","t":"s","q":"As a result of his hard work, he gained ______ to Beijing University.","tag":"词汇与结构","a":1,"o":["admit","admission"]},{"id":"s7","t":"s","q":"As a result of his hard work, he has ________ admission to Beijing University.","tag":"词汇与结构","a":0,"o":["gained","gain"]},{"id":"s8","t":"s","q":"At least 20 people were treated for gunshot wounds in hospital, three of _____ in serious conditions.","tag":"词汇与结构","a":1,"o":["who","whom"]},{"id":"s9","t":"s","q":"Bai Mei doesn’t know Liu Hui, so Zhuang Hua _________ her to Liu Hui.","tag":"词汇与结构","a":0,"o":["introduces","introduce"]},{"id":"s10","t":"s","q":"Bankers were __________ of a world banking crisis.","tag":"词汇与结构","a":1,"o":["fearless","fearful"]},{"id":"s11","t":"s","q":"Breaking _______ ice is a good way to make friends.","tag":"词汇与结构","a":1,"o":["a","the"]},{"id":"s12","t":"s","q":"CNN reported at least 20 people _____ for gunshot wounds in hospital.","tag":"词汇与结构","a":1,"o":["were treating","were being treated"]},{"id":"s13","t":"s","q":"Don’t forget to ________ your seat belt.","tag":"词汇与结构","a":0,"o":["put on","put up"]},{"id":"s14","t":"s","q":"Everyone in the family _______ Chinese food.","tag":"词汇与结构","a":1,"o":["love","loves"]},{"id":"s15","t":"s","q":"Everything in it ___________ that Jacob is a Christian.","tag":"词汇与结构","a":1,"o":["suggest","suggests"]},{"id":"s16","t":"s","q":"Go on _____ other exercises after you finish this one.","tag":"词汇与结构","a":1,"o":["do","to do"]},{"id":"s17","t":"s","q":"He ______ a class when the cell phone rang.","tag":"词汇与结构","a":1,"o":["has had","was having"]},{"id":"s18","t":"s","q":"He ______ in jail because he broke the traffic law last night.","tag":"词汇与结构","a":1,"o":["put","was put"]},{"id":"s19","t":"s","q":"He _______ enjoy the concert last Saturday.","tag":"词汇与结构","a":1,"o":["doesn’t","didn’t"]},{"id":"s20","t":"s","q":"He ________ her a beautiful hat on her next birthday.","tag":"词汇与结构","a":1,"o":["gave","is going to give"]},{"id":"s21","t":"s","q":"He did not ________ on my proposal about the new project.","tag":"词汇与结构","a":1,"o":["commit","comment"]},{"id":"s22","t":"s","q":"He had his car ______ yesterday.","tag":"词汇与结构","a":0,"o":["repaired","repair"]},{"id":"s23","t":"s","q":"He is an ______ person and has many hobbies","tag":"词汇与结构","a":0,"o":["outgoing","outside"]},{"id":"s24","t":"s","q":"He is respected as a very aggressive and ________ executive.","tag":"词汇与结构","a":0,"o":["competitive","competition"]},{"id":"s25","t":"s","q":"He made up a good __________for staying at home.","tag":"词汇与结构","a":1,"o":["excused","excuse"]},{"id":"s26","t":"s","q":"He often gets up late ________ Sunday morning.","tag":"词汇与结构","a":1,"o":["in","on"]},{"id":"s27","t":"s","q":"He told me the thief ______ by the police.","tag":"词汇与结构","a":0,"o":["had been arrested","had arrested"]},{"id":"s28","t":"s","q":"He usually __________from headache.","tag":"词汇与结构","a":0,"o":["suffers","suffer"]},{"id":"s29","t":"s","q":"He was absent because he ______ last night.","tag":"词汇与结构","a":0,"o":["drank","drinks"]},{"id":"s30","t":"s","q":"His red face suggested that he _________ shy.","tag":"词汇与结构","a":1,"o":["were","was"]},{"id":"s31","t":"s","q":"Houyi, a capable archer, shot ________ nine of them to save the people and the earth.","tag":"词汇与结构","a":0,"o":["down","up"]},{"id":"s32","t":"s","q":"I ______ in the Open University of China last year.","tag":"词汇与结构","a":0,"o":["enrolled","enroll"]},{"id":"s33","t":"s","q":"I _______ appointed as one of the deputy general managers in my company last week.","tag":"词汇与结构","a":1,"o":["am","was"]},{"id":"s34","t":"s","q":"I _______ to see the movie next Monday.","tag":"词汇与结构","a":1,"o":["went","will go"]},{"id":"s35","t":"s","q":"I ________ go to see my teacher next Monday.","tag":"词汇与结构","a":0,"o":["will","did"]},{"id":"s36","t":"s","q":"I am ______ of your success in your job.","tag":"词汇与结构","a":1,"o":["pride","proud"]},{"id":"s37","t":"s","q":"I am interested in taking ______ of homeless people.","tag":"词汇与结构","a":0,"o":["care","part"]},{"id":"s38","t":"s","q":"I am very familiar with him, so I recognized his voice ___________.","tag":"词汇与结构","a":0,"o":["immediately","immediate"]},{"id":"s39","t":"s","q":"I believe you ________ a wonderful experience at Yale.","tag":"词汇与结构","a":0,"o":["will have","had"]},{"id":"s40","t":"s","q":"I can ______ you to the railway station on foot.","tag":"词汇与结构","a":1,"o":["accomplish","accompany"]},{"id":"s41","t":"s","q":"I can help you if you have trouble ______ your homework.","tag":"词汇与结构","a":1,"o":["on","in"]},{"id":"s42","t":"s","q":"I enjoy _____________ books in the library.","tag":"词汇与结构","a":1,"o":["read","reading"]},{"id":"s43","t":"s","q":"I had to give ______ the chance to work in a big company.","tag":"词汇与结构","a":1,"o":["in","up"]},{"id":"s44","t":"s","q":"I thought you_______ like something to read, so I have brought you some books.","tag":"词汇与结构","a":0,"o":["would","will"]},{"id":"s45","t":"s","q":"I was busy _____ my English lessons.","tag":"词汇与结构","a":1,"o":["review","reviewing"]},{"id":"s46","t":"s","q":"I would _________ any weakness and any fear.","tag":"词汇与结构","a":0,"o":["overcome","overcame"]},{"id":"s47","t":"s","q":"I’d like to know what time we can get our luggage_____________ it is in the port.","tag":"词汇与结构","a":0,"o":["when","which"]},{"id":"s48","t":"s","q":"In 2000 she was ________ as Associate Dean, a very important role in the Faculty.","tag":"词汇与结构","a":0,"o":["appointed","appoint"]},{"id":"s49","t":"s","q":"It offers help to people ______ are in need.","tag":"词汇与结构","a":1,"o":["which","who"]},{"id":"s50","t":"s","q":"It's been a(n) ___________ tradition ever since. People celebrate it every year.","tag":"词汇与结构","a":1,"o":["annually","annual"]},{"id":"s51","t":"s","q":"Jim is one of the most popular ________ in my company.","tag":"词汇与结构","a":0,"o":["colleagues","colleague"]},{"id":"s52","t":"s","q":"John ________ three bottles of beer just now, so he can’t drive himself home now.","tag":"词汇与结构","a":0,"o":["did drink","does drink"]},{"id":"s53","t":"s","q":"Kate ______ if she can use Tom’s bike.","tag":"词汇与结构","a":1,"o":["wonder","wonders"]},{"id":"s54","t":"s","q":"Kate asks Tom to ______ a message for her.","tag":"词汇与结构","a":1,"o":["make","take"]},{"id":"s55","t":"s","q":"Kids must __________ when they walk to school.","tag":"词汇与结构","a":1,"o":["be at their guard","be on their guard"]},{"id":"s56","t":"s","q":"Last but not ____, team building is pretty crucial if you want to succeed.","tag":"词汇与结构","a":0,"o":["least","last"]},{"id":"s57","t":"s","q":"Listen! The baby ____ in the next room.","tag":"词汇与结构","a":0,"o":["is crying","cries"]},{"id":"s58","t":"s","q":"Many western festivals are ___________ at the very beginning.","tag":"词汇与结构","a":0,"o":["religious","religion"]},{"id":"s59","t":"s","q":"More than 4000 students from 300 schools _______ England applied to Cambridge.","tag":"词汇与结构","a":1,"o":["among","across"]},{"id":"s60","t":"s","q":"Ms. Gareis says the activities _______ be held repeatedly throughout the term.","tag":"词汇与结构","a":1,"o":["should","shouldn’t"]},{"id":"s61","t":"s","q":"Passers-by _______to see the accident.","tag":"词汇与结构","a":0,"o":["were shocked","were shocking"]},{"id":"s62","t":"s","q":"People can’t live without____________ sun.","tag":"词汇与结构","a":1,"o":["a","the"]},{"id":"s63","t":"s","q":"Peter_______ come with us tonight, but he isn’t very sure.","tag":"词汇与结构","a":1,"o":["must","may"]},{"id":"s64","t":"s","q":"Please don’t make so much noise. The baby ________ now.","tag":"词汇与结构","a":1,"o":["sleeps","is sleeping"]},{"id":"s65","t":"s","q":"Police asked students to always be on their guard when ______ to school.","tag":"词汇与结构","a":0,"o":["walking","walk"]},{"id":"s66","t":"s","q":"She also suggests____ foreign students share housing with American students.","tag":"词汇与结构","a":0,"o":["that","what"]},{"id":"s67","t":"s","q":"She is ____________ General Manager of___________ big company.","tag":"词汇与结构","a":1,"o":["an, the","the, a"]},{"id":"s68","t":"s","q":"She suggested that the class ______ a gathering this Saturday.","tag":"词汇与结构","a":0,"o":["hold","holds"]},{"id":"s69","t":"s","q":"Social workers should learn how to _________ people.","tag":"词汇与结构","a":1,"o":["look for","look after"]},{"id":"s70","t":"s","q":"Someone suggested they ________ the car home, and said that the exercise would do them all good.","tag":"词汇与结构","a":1,"o":["pushes","push"]},{"id":"s71","t":"s","q":"Special congratulations go to the winners, ______ work has demonstrated not only a high level of academic excellence, but also creativity and original thought.","tag":"词汇与结构","a":1,"o":["who","whose"]},{"id":"s72","t":"s","q":"St. Valentine’s Day is ________every year on February 14.","tag":"词汇与结构","a":1,"o":["celebrate","celebrated"]},{"id":"s73","t":"s","q":"The CEO ________ that Tony was appointed as the manager of the marketing department at today’s meeting.","tag":"词汇与结构","a":1,"o":["announce","announced"]},{"id":"s74","t":"s","q":"The firefighters are going to ______________ the cause of the fire.","tag":"词汇与结构","a":0,"o":["look into","look after"]},{"id":"s75","t":"s","q":"The girl _____________ the case to the police when her parents arrived.","tag":"词汇与结构","a":0,"o":["was reporting","reports"]},{"id":"s76","t":"s","q":"The government ______them with accommodation.","tag":"词汇与结构","a":1,"o":["provide","provides"]},{"id":"s77","t":"s","q":"The higher the temperature is, __________ the liquid evaporates.","tag":"词汇与结构","a":1,"o":["faster","the faster"]},{"id":"s78","t":"s","q":"The number of students in our school has increased _____ 2000.","tag":"词汇与结构","a":1,"o":["in","to"]},{"id":"s79","t":"s","q":"The number of these families has ________ by 40 percent in the past ten years.","tag":"词汇与结构","a":0,"o":["increased","increase"]},{"id":"s80","t":"s","q":"The old lady __________Tom for breaking the window.","tag":"词汇与结构","a":1,"o":["blame","blamed"]},{"id":"s81","t":"s","q":"The pace of __________ growth is picking up.","tag":"词汇与结构","a":1,"o":["economy","economic"]},{"id":"s82","t":"s","q":"The police asked students to always be on their ______ when walking to school.","tag":"词汇与结构","a":0,"o":["guard","guards"]},{"id":"s83","t":"s","q":"The police asked the driver to __________ the car to have an alcohol test.","tag":"词汇与结构","a":0,"o":["pull over","pull away"]},{"id":"s84","t":"s","q":"The police responded ______ the case right away.","tag":"词汇与结构","a":0,"o":["to","at"]},{"id":"s85","t":"s","q":"The police saw him _________ on the ground when they arrived.","tag":"词汇与结构","a":1,"o":["lie","lying"]},{"id":"s86","t":"s","q":"The sales of private cars have increased______ 40 percent in the past ten years.","tag":"词汇与结构","a":1,"o":["to","by"]},{"id":"s87","t":"s","q":"The school informed the parents _____ the case immediately.","tag":"词汇与结构","a":1,"o":["to","of"]},{"id":"s88","t":"s","q":"The traffic accident _________ three days ago.","tag":"词汇与结构","a":1,"o":["took part","took place"]},{"id":"s89","t":"s","q":"These books date back _______ the 15th century.","tag":"词汇与结构","a":0,"o":["to","on"]},{"id":"s90","t":"s","q":"They _____ what kinds of help people need.","tag":"词汇与结构","a":0,"o":["find out","look for"]},{"id":"s91","t":"s","q":"They ______ programs to meet the needs of the individuals.","tag":"词汇与结构","a":0,"o":["set up","set off"]},{"id":"s92","t":"s","q":"They live next to this mountain for _________.","tag":"词汇与结构","a":1,"o":["generation","generations"]},{"id":"s93","t":"s","q":"They must try to _________ the boundaries of knowledge.","tag":"词汇与结构","a":1,"o":["expand out","extend"]},{"id":"s94","t":"s","q":"They tend to blame themselves ______ the abuse and make excuses for the abuser.","tag":"词汇与结构","a":0,"o":["for","with"]},{"id":"s95","t":"s","q":"They tend to blame themselves for the abuse and make ______ for the abuser.","tag":"词汇与结构","a":1,"o":["excuse","excuses"]},{"id":"s96","t":"s","q":"This is the village ___ I spent my childhood.","tag":"词汇与结构","a":0,"o":["where","which"]},{"id":"s97","t":"s","q":"Victims of domestic violence usually have ______ self-esteem.","tag":"词汇与结构","a":0,"o":["low","lower"]},{"id":"s98","t":"s","q":"Video games are ______ with children and young people.","tag":"词汇与结构","a":0,"o":["popular","popularly"]},{"id":"s99","t":"s","q":"We are ______ the same age.","tag":"词汇与结构","a":1,"o":["in","of"]},{"id":"s100","t":"s","q":"We can’t afford a bicycle, ________a car.","tag":"词汇与结构","a":0,"o":["let alone","in spite of"]},{"id":"s101","t":"s","q":"We fear no death, let _____ difficulties.","tag":"词汇与结构","a":1,"o":["along","alone"]},{"id":"s102","t":"s","q":"We need to make sure what topics are proper ones to talk _______ in different cultures.","tag":"词汇与结构","a":1,"o":["with","about"]},{"id":"s103","t":"s","q":"When you feel _________, you should go to see a doctor.","tag":"词汇与结构","a":0,"o":["sick","sickly"]},{"id":"s104","t":"s","q":"With the development of science , robot cooks ________ in our families in the future.","tag":"词汇与结构","a":1,"o":["appeared","will appear"]},{"id":"s105","t":"s","q":"You _______ better let me drive.","tag":"词汇与结构","a":0,"o":["had","would"]},{"id":"s106","t":"s","q":"You are ____ to finish your homework on time.","tag":"词汇与结构","a":0,"o":["supposed","suppose"]},{"id":"s107","t":"s","q":"You’d better ____________ the car because you are drunk.","tag":"词汇与结构","a":1,"o":["to let me drive","let me drive"]},{"id":"s108","t":"s","q":"________ get drinks for other people at a party.","a":0,"o":["You should always offer to","You should never expect others to"]},{"id":"s109","t":"s","q":"According to paragraph one, what was the percentage of foreign students had no close American friends?","a":1,"o":["28%","38%"]},{"id":"s110","t":"s","q":"According to the passage, _______.","a":1,"o":["flowers and vegetables from Devon are on the market one month later","flowers and vegetables from Devon are on the market one month earlier"]},{"id":"s111","t":"s","q":"Chang’e put the pill into her mouth because___________.","a":1,"o":["she was very hungry and wanted to eat it","an evil follower wanted to steal the pill"]},{"id":"s112","t":"s","q":"Does Ms. Gareis say the activities shouldn’t be held repeatedly throughout the term?","a":1,"o":["Yes","No"]},{"id":"s113","t":"s","q":"England is a country _______.","a":0,"o":["with a variety of climate","with a single climate"]},{"id":"s114","t":"s","q":"How many ways the author suggests on how to make more friends?","a":1,"o":["Two","Three"]},{"id":"s115","t":"s","q":"If you want to make more friends, first you need to___________.","a":0,"o":["put yourself out","wait for others"]},{"id":"s116","t":"s","q":"In the north of England and the Midland, ______.","a":0,"o":["only the summer is not cold and wet","only the winter is cold and wet"]},{"id":"s117","t":"s","q":"In winter, people in Devon and Cornwall ______.","a":0,"o":["hardly see any snow","often see a lot of snow"]},{"id":"s118","t":"s","q":"Mid-autumn Day is for families to ___________ in China.","a":0,"o":["get together","go shopping"]},{"id":"s119","t":"s","q":"New Orleans is famous for its________________.","a":1,"o":["Rock","Jazz"]},{"id":"s120","t":"s","q":"One traditional gift and food that people give each other during the festival is the_________.","a":0,"o":["moon cake","rice dumpling"]},{"id":"s121","t":"s","q":"People don’t like the smell of smoke inside, so you should ________.","a":1,"o":["smoke in the room","go outside to smoke"]},{"id":"s122","t":"s","q":"The distance from the center of England to the south coast is about _____.","a":1,"o":["one hundred and fifty kilometers","one hundred and fifty miles"]},{"id":"s123","t":"s","q":"The main point of this passage is about __________.","a":0,"o":["how to make more friends","how to learn English well"]},{"id":"s124","t":"s","q":"What are the main crops in the central United States?","a":0,"o":["Corn and Wheat","Rice and Cotton"]},{"id":"s125","t":"s","q":"What did the Awards celebrate?","a":1,"o":["Sports achievements of middle school.","Academic achievements of middle school."]},{"id":"s126","t":"s","q":"What does the word “entries” in the second paragraph mean?","a":0,"o":["参加比赛的人","比赛的奖品"]},{"id":"s127","t":"s","q":"What is misunderstanding about joining a sports team?","a":0,"o":["You have to be good at playing a particular sport.","You have to be a member of the school."]},{"id":"s128","t":"s","q":"What is the best title for the passage?","a":0,"o":["Helping International Students Make Friends.","How to Learn a Foreign Language Well"]},{"id":"s129","t":"s","q":"What is the meaning of the word “online” in paragraph 3?","a":1,"o":["离线的","在线的"]},{"id":"s130","t":"s","q":"What’s the organizer’s attitude toward to the Award?","a":1,"o":["Negative.","Positive."]},{"id":"s131","t":"s","q":"What’s the reward of the Team Award?","a":1,"o":["A week-long trip to Japan.","A week-long trip to Malaysia."]},{"id":"s132","t":"s","q":"When you go to get a drink for yourself, you should _______.","a":1,"o":["only get a drink for yourself","offer to get drinks for other people in the group"]},{"id":"s133","t":"s","q":"Which of the following does the United States have?","a":1,"o":["Only one kind of people.","Different kinds of People."]},{"id":"s134","t":"s","q":"Which of the following statements about Chang’e is not true?","a":1,"o":["Chang’e was Houyi’s wife.","Chang’e was very selfish because she ate the pill."]},{"id":"s135","t":"s","q":"Which one is the capital of the United States?","a":0,"o":["Washington D.C.","New York"]},{"id":"s136","t":"s","q":"Which part of the United States is usually hot and dry?","a":1,"o":["North-East","South-West"]},{"id":"s137","t":"s","q":"Which school won the Team Award?","a":0,"o":["The King Edward VI Camp Hill School.","The King Edward VI Camp Hill Primary School."]},{"id":"s138","t":"s","q":"Which way is a good way to improve the relationship?","a":1,"o":["Stay in the dormitory and study alone.","Take part in some activities with local students."]},{"id":"s139","t":"s","q":"Who should work harder on improving the relationships between foreign and American students?","a":0,"o":["The college or university","The foreign students"]},{"id":"s140","t":"s","q":"Why did Houyi shoot down nine suns?","a":1,"o":["In order to get the pill from the Queen Mother.","In order to save the people and the earth."]},{"id":"s141","t":"s","q":"You say “It was very nice to meet you” when you _______.","a":0,"o":["leave other guests","meet other guests"]},{"id":"s142","t":"s","q":"You should not talk about _____ with new people.","a":1,"o":["the weather and sports","personal questions about family"]},{"id":"s143","t":"s","q":"Abusers use fear, guilt, shame to wear you down and keep you under his or her thumb.","tag":"翻译","a":1,"o":["施虐者利用恐惧感、负罪感和羞耻感安慰你，把你置于其保护之下。","施虐者利用恐惧感、负罪感和羞耻感击垮你，把你置于其掌控之下。"]},{"id":"s144","t":"s","q":"Boys’ and girls’ way of communication also differ greatly.","tag":"翻译","a":0,"o":["男孩的交流方式和女孩的交流方式不同。","男孩的交流方式和女孩的交流方式完全相同。"]},{"id":"s145","t":"s","q":"Don’t get confused by dreams and goals.","tag":"翻译","a":1,"o":["不要被梦想和目标所迷惑。","不要混淆梦想和目标。"]},{"id":"s146","t":"s","q":"Drink-driving was listed as a dangerous offence in China in 2014.","tag":"翻译","a":0,"o":["中国在2014 年把酒驾列为危险的罪行。","中国在2014年把酒驾列为危险的驾驶方式。"]},{"id":"s147","t":"s","q":"Even though Christmas is celebrated every year on December 25, the Christmas Season usually lasts two weeks.","tag":"翻译","a":1,"o":["尽管圣诞节每年12月25日庆祝，但圣诞季通常只持续两天。","尽管圣诞节只是在每年的12月25日那天庆祝，但圣诞季常常会延续两周。"]},{"id":"s148","t":"s","q":"Even though he left school at 16, he still managed to become the Prime Minister.","tag":"翻译","a":1,"o":["因为他16岁就辍学了，所以他没能当上首相。","尽管他年仅16 岁就辍学了，但他最终还是当上了首相。"]},{"id":"s149","t":"s","q":"He is slim with a light complexion.","tag":"翻译","a":1,"o":["他人瘦，肤色黑。","他人瘦，肤色浅。"]},{"id":"s150","t":"s","q":"Houyi cried for the loss of his wife.","tag":"翻译","a":1,"o":["后羿因失去妻子而生气。","后羿因失去妻子而哭泣。"]},{"id":"s151","t":"s","q":"I had to give up the chance to work in a big company.","tag":"翻译","a":1,"o":["我不得不接受在大公司工作的机会。","我不得不放弃在大公司工作的机会。"]},{"id":"s152","t":"s","q":"I heard you work part-time at the City Social Work Center.","tag":"翻译","a":1,"o":["我听说你在城市社会工作中心做全职。","我听说你在城市社会工作中心做兼职。"]},{"id":"s153","t":"s","q":"I hope I can join your company when I graduate from Yale.","tag":"翻译","a":1,"o":["当我从耶鲁大学毕业后，我希望你可以加入我的公司。","当我从耶鲁大学毕业后，我希望可以加入到你的公司。"]},{"id":"s154","t":"s","q":"I need to find out who helped me.","tag":"翻译","a":1,"o":["我得找出谁会帮助我。","我得找出曾经帮助我的人。"]},{"id":"s155","t":"s","q":"I was appointed as one of the deputy general managers in my company last week.","tag":"翻译","a":0,"o":["上周，我被任命为公司的副总经理。","上周，我被任命为公司的总经理。"]},{"id":"s156","t":"s","q":"I’m not good at making friends with my colleagues, let alone my boss.","tag":"翻译","a":0,"o":["我不擅长和同事交朋友，更不用说和老板了。","我不擅长和同事交朋友，只是不太会和老板交朋友。"]},{"id":"s157","t":"s","q":"If she had a car, she would give me a lift.","tag":"翻译","a":1,"o":["她要是有车，就会借给我开。","她要是有车，也许就会让我搭便车。"]},{"id":"s158","t":"s","q":"In order to be employed, you need to make a very good first impression.","tag":"翻译","a":1,"o":["为了被雇用，你需要给人留下深刻的最后印象。","为了得到工作，你需要给人一个良好的第一印象。"]},{"id":"s159","t":"s","q":"In those years, a very young mother was not as common as it is now, so her mother was laughedat and looked down upon for that.","tag":"翻译","a":0,"o":["在那些年间，年轻的母亲并不像现在这样普遍，所以她母亲常因早育受到嘲笑和歧视。","在那些年间，年轻的母亲比现在更普遍，所以她母亲常因早育受到嘲笑和歧视。"]},{"id":"s160","t":"s","q":"It will not help the situation.","tag":"翻译","a":0,"o":["这无济于事。","这对形势有帮助。"]},{"id":"s161","t":"s","q":"Passers-by were shocked to see the group.","tag":"翻译","a":0,"o":["路人看到那帮人感到很震惊。","路人看到那帮人都笑了。"]},{"id":"s162","t":"s","q":"Police asked students to always be on their guard when walking to school.","tag":"翻译","a":0,"o":["警方告诫学生们，走路去上学的途中一定要时刻保持警惕。","警方告诫学生们，走路去上学的途中要时刻保持安静。"]},{"id":"s163","t":"s","q":"She says efforts on how to improve relationships between foreign and American students have yet to be studied in detail.","tag":"翻译","a":0,"o":["她说如何改善外国学生和美国学生之间的关系尚未被详细研究。","她说如何改善外国学生和美国学生之间的关系已经被详细研究过了。"]},{"id":"s164","t":"s","q":"Some of the ticket machines require exact money.","tag":"翻译","a":1,"o":["有些售票机可以找零。","有些售票机不予找零。"]},{"id":"s165","t":"s","q":"The authors have insisted that these stories will only ever be available in book form.","tag":"翻译","a":1,"o":["作者们坚持这些故事只会以电子书的形式出版。","作者们坚持这些故事只会以书的形式出版。"]},{"id":"s166","t":"s","q":"The longer the trip is, the higher the cost of the ticket.","tag":"翻译","a":0,"o":["旅途越长，票价越高。","旅途越长，票价越低。"]},{"id":"s167","t":"s","q":"The Mid-Autumn Festival, as the name suggests, falls on the fifteenth day of the eighth lunar month.","tag":"翻译","a":1,"o":["中秋节，顾名思义，恰逢阴历八月初一。","中秋节，顾名思义，恰逢阴历八月十五。"]},{"id":"s168","t":"s","q":"The new law sees drunk driving as a crime.","tag":"翻译","a":1,"o":["新法规认定醉驾是一种事故。","新法规认定醉驾是犯罪。"]},{"id":"s169","t":"s","q":"The possibilities range from cafés to high-class restaurants.","tag":"翻译","a":0,"o":["这里的选择很多，既有咖啡馆，又有高档餐厅。","这里的选择很少，只有咖啡馆，没有高档餐厅。"]},{"id":"s170","t":"s","q":"Then you need to decide on the route before you set off.","tag":"翻译","a":1,"o":["接下来，你需要在出发后决定走哪条路。","接下来，你需要在出发前决定走哪条路。"]},{"id":"s171","t":"s","q":"There was food and drink on the table but all people had vanished.","tag":"翻译","a":1,"o":["桌上有食物和饮料，所有人都在吃喝。","桌上有食物和饮料，可所有人都消失了。"]},{"id":"s172","t":"s","q":"There’s a certain beauty in being a lone wolf.","tag":"翻译","a":1,"o":["做一个孤独的人一点美妙之处都没有。","做一个特立独行的人一定有些美妙之处。"]},{"id":"s173","t":"s","q":"They tend to blame themselves for the abuse and make excuses for the abuser.","tag":"翻译","a":1,"o":["他们往往为虐待事件责备施暴者，为自己寻找借口。","他们往往为虐待事件责备自己，为施暴者寻找借口。"]},{"id":"s174","t":"s","q":"They thought the attack was part of the show when they saw a person appearing at the front of the theater during the movie, pointing a gun at the crowd.","tag":"翻译","a":0,"o":["当看到电影院前面出现一个人拿着枪指向观众的时候，他们还以为那是电影的一部分。","当看到电影院前面出现一个人拿着枪指向观众的时候，他们立刻报了警。"]},{"id":"s175","t":"s","q":"They were too drunk to tell him clearly what to do.","tag":"翻译","a":1,"o":["他们喝得不多，所以能够清楚地告诉他做什么。","他们喝得太醉，以至于不能清楚地告诉他做什么。"]},{"id":"s176","t":"s","q":"Those who break the traffic law should be punished.","tag":"翻译","a":0,"o":["那些违反交通法的人应该受到惩罚。","那些违反交通法的人应该受到教育。"]},{"id":"s177","t":"s","q":"You deserve to feel valued, respected, and safe.","tag":"翻译","a":1,"o":["你理应感到被忽视、被尊重和安全。","你理应受到重视、尊重和保护。"]},{"id":"s178","t":"s","q":"You need to turn your dreams into action.","tag":"翻译","a":1,"o":["你需要将行动转变为梦想。","你需要将梦想转变为行动。"]},{"id":"s179","t":"s","q":"You’ve been working so hard for it.","tag":"翻译","a":1,"o":["你一直在为它而担心着。","你一直为这件事而努力着。"]},{"id":"s180","t":"s","q":"— Do you mind my smoking here?\n— _____________________","tag":"交际用语","a":0,"o":["Yes, I do.","No, I don’t."]},{"id":"s181","t":"s","q":"— Excuse me. How much is the shirt？\n— _____________________","tag":"交际用语","a":1,"o":["50 yuan in all.","50 each."]},{"id":"s182","t":"s","q":"— Have you got a table for four, Waiter?\n— _____________________","tag":"交际用语","a":1,"o":["No, I don’t think so.","Yes, sure. This way, please."]},{"id":"s183","t":"s","q":"— I got a promotion in my company.\n— _____________________","tag":"交际用语","a":0,"o":["Congratulations on your promotion.","I’m sorry to hear that."]},{"id":"s184","t":"s","q":"— I have failed the driving test again!\n— _____________________","tag":"交际用语","a":1,"o":["Congratulations!","Cheer up!"]},{"id":"s185","t":"s","q":"— I hope I can join your company when I graduate from Yale.\n— _____________________","tag":"交际用语","a":0,"o":["You are definitely welcome.","You are definitely lucky."]},{"id":"s186","t":"s","q":"— It is cold today. What would you like to do this afternoon?\n— _____________________","tag":"交际用语","a":0,"o":["I would like to stay indoors.","I would like to go swimming."]},{"id":"s187","t":"s","q":"— It’s raining outside! Can I borrow your umbrella for a moment? I need to pick my packages.\n— _______________","tag":"交际用语","a":0,"o":["Sure, you can take it if you want; just be careful with it.","No, you can’t. It’s my new one."]},{"id":"s188","t":"s","q":"— Thank you for inviting me.\n— _____________________","tag":"交际用语","a":1,"o":["Don’t mention it.","Thank you for coming."]},{"id":"s189","t":"s","q":"— What’s the weather like in your hometown?\n— _____________________","tag":"交际用语","a":0,"o":["It’s cold in winter and hot in summer..","It’s Chinese food."]},{"id":"s190","t":"s","q":"— Are you free this Sunday? I need to talk to you about our assignment.\n— _____________________","tag":"交际用语","a":1,"o":["Sure. I’m free all day, so let’s meet then.","I’m afraid not. I need to pay a visit to my grandpa, and sorry about that."]},{"id":"s191","t":"s","q":"— But actually I’m at work. So rather not wait. Would you mind taking a message?\n— __________________ Go ahead.","tag":"交际用语","a":1,"o":["Yes, I do","No, not at all"]},{"id":"s192","t":"s","q":"— Can I borrow your car for a few days?\n— _____________________","tag":"交际用语","a":1,"o":["No, I can’t. I’m too busy.","Sure, here is the key. Enjoy your journey"]},{"id":"s193","t":"s","q":"— Congratulations! I just heard the news about your promotion.\n— _____________________","tag":"交际用语","a":1,"o":["Not at all.","Thank you."]},{"id":"s194","t":"s","q":"— Could you pass me the salt and pepper?\n— _____________________","tag":"交际用语","a":1,"o":["No, I don’t like it.","OK, here you are."]},{"id":"s195","t":"s","q":"— Do you know that David injured his leg yesterday?\n— _____________________","tag":"交际用语","a":0,"o":["How did that happen?","That’s all right."]},{"id":"s196","t":"s","q":"— Do you like seafood？\n— _________________","tag":"交际用语","a":0,"o":["Not really.","Yes, I do like."]},{"id":"s197","t":"s","q":"— Finally, the class is over, wanna have dinner together?\n— _____________________","tag":"交际用语","a":0,"o":["I would love to, but I have to attend basketball training tonight; maybe next time.","Sure, I have no plans, so let’s go now; I’ll pay."]},{"id":"s198","t":"s","q":"— Goodbye, John. Come back again sometime.\n— Sure. _____________________","tag":"交际用语","a":1,"o":["Yes, I do.","Yes, I will."]},{"id":"s199","t":"s","q":"— Haven’t seen you for ages, Mike. ________________\n— Pretty good. Everything goes well.","tag":"交际用语","a":0,"o":["How’s it going?","How old are you?"]},{"id":"s200","t":"s","q":"— Hello, Can I speak to Liu Hui, please?\n— _____________________","tag":"交际用语","a":1,"o":["Yes, he is.","Yes, speaking."]},{"id":"s201","t":"s","q":"— Hello, May I speak to Zhang Hua?\n— _______________. I’m afraid he isn’t in at the moment.","tag":"交际用语","a":1,"o":["Yes, speaking","One moment, please"]},{"id":"s202","t":"s","q":"— Hello. May I speak to Tom?\n— __________. He is coming.","tag":"交际用语","a":0,"o":["Hold on a moment","I’m Tom"]},{"id":"s203","t":"s","q":"— How about his weight?\n— _______________","tag":"交际用语","a":0,"o":["Medium, maybe a bit on the heavy side.","He is very tall, with long hair."]},{"id":"s204","t":"s","q":"— How do you do? Glad to meet you.\n— _____________________","tag":"交际用语","a":1,"o":["Nice to see you.","How do you do? Glad to meet you, too."]},{"id":"s205","t":"s","q":"— I was worried about my driving test, but I passed it.\n— ____________________","tag":"交际用语","a":1,"o":["I’m sorry to hear that.","Congratulations! That’s not easy."]},{"id":"s206","t":"s","q":"— If you play basketball on Saturday or Sunday, I’d like to play with you. How about this Saturday afternoon?\n— ______________","tag":"交际用语","a":1,"o":["That’s too bad.","That sounds great!"]},{"id":"s207","t":"s","q":"— Is there anything serious, doctor?\n— _____________________","tag":"交际用语","a":1,"o":["Yes, you must have an operation at once.","No, just stay in bed and drink some water."]},{"id":"s208","t":"s","q":"— It’s cold here. Do you mind if I close the window?\n— _____________________","tag":"交际用语","a":1,"o":["Yes, it is.","No, please."]},{"id":"s209","t":"s","q":"— It’s so glad to meet you here! Here, this is Cathleen, my fiancée.\n— _______________","tag":"交际用语","a":1,"o":["I’m sorry to hear that; hope things get better soon.","Good to see you here, and she looks great; wish you a happy life in the future."]},{"id":"s210","t":"s","q":"— Nice to meet you, Mr. Green. I’m Sandy and this is Brad, Ken and Emily?\n— __________","tag":"交际用语","a":1,"o":["Yes, I’m Sandy.","Pleased to meet you all."]},{"id":"s211","t":"s","q":"— Oh, no! It’s raining. We can’t go skating on the square.\n— ____________","tag":"交际用语","a":1,"o":["Congratulations!","What a shame!"]},{"id":"s212","t":"s","q":"— Please sign here with your signature to give consent to our company for using your personal information.\n— Hi, Li Ming. _______________","tag":"交际用语","a":1,"o":["No problem, I won’t read it; where do I sign?","OK, but could you tell me more about the purpose of using my information?"]},{"id":"s213","t":"s","q":"— Thank you for sharing this with me.\n— _________________","tag":"交际用语","a":0,"o":["My pleasure!","I’m sorry!"]},{"id":"s214","t":"s","q":"— Thank you too much for your lovely gift!\n— ___________________","tag":"交际用语","a":1,"o":["Never mind!","I’m glad you like it."]},{"id":"s215","t":"s","q":"— Tomorrow will be fine. Shall we go out for a picnic?\n— _____________________","tag":"交际用语","a":0,"o":["Sounds great!","That’s too bad."]},{"id":"s216","t":"s","q":"— We need some toothpaste.\n— _____________________","tag":"交际用语","a":1,"o":["Let’s sell some.","Let’s buy some."]},{"id":"s217","t":"s","q":"— What does your English teacher look like?\n— ________________","tag":"交际用语","a":0,"o":["She looks much like her mother.","She looks like a tea cup."]},{"id":"s218","t":"s","q":"— What would you like, tea or coffee?\n— ___________________","tag":"交际用语","a":1,"o":["Yes, please.","Coffee, please."]},{"id":"s219","t":"s","q":"— Which language do you speak at home?\n— _____________________","tag":"交际用语","a":0,"o":["English, most of the time.","I live at home."]},{"id":"s220","t":"s","q":"— Why did you stop my car, police officer?\n— You just ran a red light. __________________","tag":"交际用语","a":1,"o":["I’m sorry, I’ll be careful next time.","Your driver’s license please."]},{"id":"s221","t":"s","q":"— Would you like another slice of Christmas cake?\n— ___________. I am full.","tag":"交际用语","a":1,"o":["Yes, please.","No more, thanks."]},{"id":"s222","t":"s","q":"— Would you like to come to my house for dinner Sunday night?\n— _________________","tag":"交际用语","a":1,"o":["I’m sorry, I can’t make it. I’ll be busy.","All right! Thanks for inviting me."]},{"id":"j223","t":"j","q":"A very young mother in those years was as common as it is now.","a":1},{"id":"j224","t":"j","q":"All festivals celebrated in England can date back 100 years or more.","a":1},{"id":"j225","t":"j","q":"Chocolate came into England around 1657.","a":0},{"id":"j226","t":"j","q":"Chocolate comes from Europe.","a":1},{"id":"j227","t":"j","q":"Cocoa beans must be dried and roasted before being shelled and ground into chocolate.","a":0},{"id":"j228","t":"j","q":"Dreams always come true.","a":1},{"id":"j229","t":"j","q":"Dreams are the same as goals.","a":1},{"id":"j230","t":"j","q":"Dreams can inspire you, but goals can change your life.","a":0},{"id":"j231","t":"j","q":"Dreams can’t produce tangible results.","a":0},{"id":"j232","t":"j","q":"Emil Erich Kästner left Leipzig in 1927.","a":0},{"id":"j233","t":"j","q":"Emil Erich Kästner started school in Munich.","a":1},{"id":"j234","t":"j","q":"Emil Erich Kästner wrote his last story in 1979.","a":1},{"id":"j235","t":"j","q":"Emil Erich Kästner wrote Lottie and Lisa before World War II.","a":1},{"id":"j236","t":"j","q":"Emil Erich Kästner’s first children’s book is Emil and the Detectives.","a":0},{"id":"j237","t":"j","q":"Everyone else left the bar and drove off.","a":0},{"id":"j238","t":"j","q":"Goals can change your life.","a":0},{"id":"j239","t":"j","q":"Halloween falls on the end of November.","a":1},{"id":"j240","t":"j","q":"He is looking after the elderly at a nursing home nowadays.","a":1},{"id":"j241","t":"j","q":"He is proud of being a social worker.","a":0},{"id":"j242","t":"j","q":"He wants to change the world and make it better.","a":0},{"id":"j243","t":"j","q":"His major is marketing.","a":1},{"id":"j244","t":"j","q":"In the North, there is the beautiful city of New Orleans.","a":1},{"id":"j245","t":"j","q":"In the South-West it is often hot and moist.","a":1},{"id":"j246","t":"j","q":"In the United States, chocolate was first made in 1865.","a":1},{"id":"j247","t":"j","q":"It is better to practice as many as things each time when you learn to drive. .","a":1},{"id":"j248","t":"j","q":"It’s better to learn to drive in town centers.","a":1},{"id":"j249","t":"j","q":"Lessons from a qualified driving instructor are usually cheap.","a":1},{"id":"j250","t":"j","q":"Proper instructors can stop the car themselves when you have problems.","a":0},{"id":"j251","t":"j","q":"Susan still works hard to live her life.","a":0},{"id":"j252","t":"j","q":"Susan’s mother was laughed at and looked down upon by others.","a":0},{"id":"j253","t":"j","q":"Symbols of Halloween include ghosts, black cats and witches.","a":0},{"id":"j254","t":"j","q":"The birthday of Jesus Christ is on December 25.","a":0},{"id":"j255","t":"j","q":"The cacao tree is more commonly known as the cocoa bean.","a":0},{"id":"j256","t":"j","q":"The Central Plains of the United States are fertile with wheat and corn.","a":0},{"id":"j257","t":"j","q":"The man was too drunk to start his engine.","a":1},{"id":"j258","t":"j","q":"The man who walked out unsteadily from the bar was too drunk.","a":1},{"id":"j259","t":"j","q":"The police officer thought the man was drunk.","a":0},{"id":"j260","t":"j","q":"The police officer wanted to have a drink.","a":1},{"id":"j261","t":"j","q":"The United States has various landscapes.","a":0},{"id":"j262","t":"j","q":"The weather in the Mid-West is often cold and windy.","a":0},{"id":"j263","t":"j","q":"Though Susan was still a child, she tried to be a good mother.","a":0},{"id":"j264","t":"j","q":"Today, people all over the world know St. Valentine’s Day.","a":0},{"id":"j265","t":"j","q":"When Susan gave birth to a baby, she was seventeen.","a":1},{"id":"j266","t":"j","q":"You shouldn’t spend too much time on your first lessons.","a":0},{"id":"j267","t":"j","q":"Zhao Xin is studying in the Open University now.","a":0}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>

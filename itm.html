@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>信息化管理与运作刷题</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="信息化管理与运作课程的期末机考刷题页，共 296 道题，题型有单选题、多选题、判断题。一次显示一道题，点选项后马上判对错：答错的选项标红并给出正确答案，答错的题自动收进错题本。可以切换到背题模式直接看答案，也可以用答题卡跳到任意一题。用法和手机上的题库刷题 App 差不多。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@700&display=swap">
+<style>
+/* 布局：一张答题纸。顶部吸附进度和题型切换，中间一次一道题，底部固定翻页栏，答题卡从底部弹出 */
+:root{
+  --paper:#f2f4f7; --card:#ffffff; --ink:#172033; --muted:#5d687c; --line:#d9dee7;
+  --accent:#2446a6; --accent-soft:#e7ecf9; --on-solid:#ffffff;
+  --ok:#147a46; --ok-soft:#e1f2e8; --bad:#c2382c; --bad-soft:#fbe7e4;
+  --scrim:rgba(12,18,30,.45);
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --f-title:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+    --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+    --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+    --scrim:rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f131b; --card:#171c26; --ink:#e5e8ef; --muted:#98a1b3; --line:#2b3242;
+  --accent:#8fa8ff; --accent-soft:#1d2643; --on-solid:#0d1324;
+  --ok:#53c78a; --ok-soft:#132a1f; --bad:#ff7d70; --bad-soft:#341816;
+  --scrim:rgba(0,0,0,.6); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* 顶栏 */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:12px 10px;display:grid;gap:10px}
+.title-row{display:flex;align-items:center;gap:10px}
+.title-row h1{flex:1;min-width:0;margin:0;font:700 19px/1.3 var(--f-title);letter-spacing:.02em;text-wrap:balance}
+.title-row h1 small{display:block;font:500 12px/1.4 var(--f-body);color:var(--muted);letter-spacing:0;margin-top:2px}
+.seg{display:inline-flex;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.icon-btn{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted)}
+.icon-btn svg{width:18px;height:18px}
+a.icon-btn{text-decoration:none}
+.icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:10px}
+.prog-bar{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden;display:flex}
+.prog-bar i{display:block;height:100%}
+.prog-bar .p-ok{background:var(--ok)} .prog-bar .p-bad{background:var(--bad)}
+.prog-text{font-size:12px;color:var(--muted);white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:3px 10px;font-size:13px;line-height:1.5}
+.tab b{font:500 11px var(--f-mono);margin-left:4px;opacity:.8}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.tab.wrong-tab:not([aria-selected="true"]) b{color:var(--bad);opacity:1}
+
+/* 题目 */
+.wrap{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 20px;display:grid;gap:16px}
+.qcard.slide{animation:slide .22s ease-out}
+@keyframes slide{from{opacity:.3;transform:translateX(var(--dx,12px))}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.qcard.slide{animation:none}}
+.qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.qtype{color:var(--accent);font-weight:600;border:1px solid currentColor;padding:0 7px;border-radius:4px;font-size:12px;line-height:20px}
+.chip{font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.qno{margin-left:auto;font-size:12px}
+.stem{font-size:17px;line-height:1.8;white-space:pre-line;word-break:break-word;margin:0}
+.blank{display:inline-block;min-width:3em;height:1.1em;border-bottom:1.5px solid var(--ink);margin:0 .2em;vertical-align:-.1em}
+.blank.filled{height:auto;min-width:0;padding:0 .3em;color:var(--ok);font-weight:600;border-color:var(--ok);vertical-align:baseline}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;font-size:16px;line-height:1.55;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .15s,background-color .15s}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt:not(:disabled):active{transform:scale(.99)}
+@media (hover:hover){.opt:not(:disabled):hover{border-color:var(--accent)}}
+.bub{flex:none;width:30px;height:20px;margin-top:2px;border-radius:999px;border:1.5px solid var(--muted);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--muted)}
+.txt{flex:1;min-width:0;word-break:break-word}
+.note{flex:none;align-self:center;font-size:12px;font-weight:600}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .bub{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .bub{background:var(--ok);border-color:var(--ok);color:var(--on-solid)}
+.opt.is-ok .note{color:var(--ok)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .bub{background:var(--bad);border-color:var(--bad);color:var(--on-solid)}
+.opt.is-bad .note{color:var(--bad)}
+.opt.is-miss{border-color:var(--ok);border-style:dashed}
+.opt.is-miss .bub{border-color:var(--ok);color:var(--ok)}
+.opt.is-miss .note{color:var(--ok)}
+.opt.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion: reduce){.opt.shake{animation:none}}
+.hint{margin:0;font-size:13px;color:var(--muted)}
+.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;padding:0 14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wide{width:100%}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.essay{background:var(--paper);border-radius:12px;padding:14px 16px;white-space:pre-line;line-height:1.8;word-break:break-word}
+.essay-h{font-size:12px;font-weight:600;color:var(--ok);letter-spacing:.08em;margin-bottom:4px}
+.fb{border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:15px;line-height:1.65}
+.fb p{margin:0}
+.fb-h{font-weight:700}
+.fb.ok{background:var(--ok-soft)} .fb.ok .fb-h{color:var(--ok)}
+.fb.bad{background:var(--bad-soft)} .fb.bad .fb-h{color:var(--bad)}
+.fb.plain{background:var(--paper)}
+.fb .ans b{font-family:var(--f-mono);color:var(--ok);margin-right:4px}
+.fb .exp{color:var(--muted);font-size:14px}
+.linkbtn{justify-self:start;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.empty h2{margin:0;font:700 18px var(--f-title)}
+.empty p{margin:0;color:var(--muted);font-size:14px;max-width:26em}
+
+/* 底栏 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar-in{max-width:720px;margin:0 auto;padding-block:10px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.cardbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;font-size:12px;font-weight:600;padding:0 16px}
+.cardbtn .cnt{display:flex;gap:8px;font:500 12px var(--f-mono)}
+.cnt .c-ok{color:var(--ok)} .cnt .c-bad{color:var(--bad)}
+
+/* 弹层 */
+.scrim{position:fixed;inset:0;z-index:20;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:720px;max-height:82vh;overflow:auto;background:var(--card);border-radius:16px 16px 0 0;padding-block:16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:14px;align-content:start}
+.panel-h{display:flex;align-items:center;gap:10px}
+.panel-h h2{flex:1;margin:0;font:700 17px var(--f-title)}
+.panel-sum{margin:0;font-size:13px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:3px;border:1.5px solid var(--line);display:inline-block}
+.legend .l-ok{background:var(--ok-soft);border-color:var(--ok)} .legend .l-bad{background:var(--bad-soft);border-color:var(--bad)}
+.grid-h{font-size:12px;font-weight:600;color:var(--muted);margin:4px 0 -4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.cell{height:36px;border-radius:7px;border:1.5px solid var(--line);background:var(--card);font:500 13px var(--f-mono);color:var(--muted);padding:0}
+.cell.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.cell.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.cell.cur{outline:2px solid var(--accent);outline-offset:1px;color:var(--accent)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-of-type{border-bottom:0}
+.row label{flex:1;min-width:0}
+.row label small{display:block;color:var(--muted);font-size:12px}
+.switch{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background-color .15s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(18px)}
+.switch:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--on-solid)}
+.about{font-size:13px;color:var(--muted);line-height:1.7;margin:0;background:var(--paper);border-radius:10px;padding:10px 12px}
+/* 电脑：显示键盘提示，弹层改为居中对话框 */
+.kbd-hint{display:none;margin:14px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+.kbd-hint kbd{font:500 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin:0 2px;background:var(--card);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+@media (min-width:760px){
+  .scrim{align-items:center;padding:24px}
+  .panel{border-radius:16px;max-height:80vh;padding-block:20px}
+  .wrap{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="top-in gut">
+    <div class="title-row">
+      <a class="icon-btn back" href="index.html" aria-label="返回课程列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+      <h1 id="course">刷题<small id="courseSub"></small></h1>
+      <div class="seg" role="group" aria-label="模式">
+        <button type="button" id="modeDo" data-mode="do" aria-pressed="true">做题</button>
+        <button type="button" id="modeLearn" data-mode="learn" aria-pressed="false">背题</button>
+      </div>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="prog">
+      <div class="prog-bar" aria-hidden="true"><i class="p-ok" id="pOk"></i><i class="p-bad" id="pBad"></i></div>
+      <span class="prog-text mono" id="progText">0 / 0</span>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="题型"></div>
+  </div>
+</header>
+
+<main class="wrap gut" id="main">
+  <article class="qcard" id="qcard">
+    <div class="qmeta">
+      <span class="qtype" id="qtype">单选题</span>
+      <span class="chip" id="qsrc" hidden>真题</span>
+      <span class="chip" id="qtag" hidden></span>
+      <span class="qno mono" id="qno"></span>
+    </div>
+    <p class="stem" id="qstem">正在加载题目…</p>
+    <div id="qbody"></div>
+    <div class="fb" id="fb" hidden></div>
+  </article>
+  <section class="empty" id="empty" hidden>
+    <h2>错题本是空的</h2>
+    <p>做题时答错的题会自动收进这里。在错题本里重做答对一次，就会移出。</p>
+    <button type="button" class="btn primary" id="backAll">回到全部题目</button>
+  </section>
+  <p class="kbd-hint">键盘操作：<kbd>A</kbd>–<kbd>D</kbd> 选答案　<kbd>Enter</kbd> 提交 / 下一题　<kbd>←</kbd><kbd>→</kbd> 翻页</p>
+</main>
+
+<nav class="bar" aria-label="翻页">
+  <div class="bar-in gut">
+    <button type="button" class="btn" id="prev">上一题</button>
+    <button type="button" class="btn cardbtn" id="cardBtn"><span class="cnt"><span class="c-ok" id="nOk">✓0</span><span class="c-bad" id="nBad">✗0</span></span>答题卡</button>
+    <button type="button" class="btn primary" id="next">下一题</button>
+  </div>
+</nav>
+
+<div class="scrim" id="sheetCard" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="panel-h"><h2 id="cardTitle">答题卡</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <p class="panel-sum" id="cardSum"></p>
+    <div class="legend"><span><i></i>未答</span><span><i class="l-ok"></i>答对</span><span><i class="l-bad"></i>答错</span></div>
+    <div id="cardGrid"></div>
+  </section>
+</div>
+
+<div class="scrim" id="sheetSettings" hidden>
+  <section class="panel gut" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="panel-h"><h2 id="setTitle">设置</h2><button type="button" class="icon-btn" data-close aria-label="关闭">✕</button></div>
+    <div>
+      <div class="row"><label for="optShuffle">乱序出题<small>打乱题目顺序，选项顺序不变</small></label><input type="checkbox" class="switch" id="optShuffle"></div>
+      <div class="row"><label for="optAuto">答对自动下一题<small>答错时会停下来让你看正确答案</small></label><input type="checkbox" class="switch" id="optAuto"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="reshuffle">重新打乱</button>
+      <button type="button" class="btn danger" id="clearAll">清空答题记录</button>
+    </div>
+    <p class="about" id="about"></p>
+  </section>
+</div>
+
+<script type="application/json" id="quiz-data">{"key":"itm","title":"信息化管理与运作","sub":"闭卷 · 296 题","note":"共 296 题（单选 114 · 多选 89 · 判断 93），题目和答案来自复习资料《信息化管理运作.xls》。原资料里有 203 道选择题只给了正确答案，这些题只有两个选项：正确答案和一个编的错误答案。真实考试的选项会不同，记住正确答案本身更重要。","questions":[{"id":"s1","t":"s","q":"（ ）不是系统实施阶段的文档。","a":1,"o":["系统测试报告","系统运维日志"]},{"id":"s2","t":"s","q":"（ ）不是信息化组织机构的主要部门。","a":0,"o":["系统外包与管理部","系统开发与维护部"]},{"id":"s3","t":"s","q":"（ ）不属于DBA工作。","a":0,"o":["数据录入","数据库备份与恢复"]},{"id":"s4","t":"s","q":"（ ）不属于PMBOK的知识领域。","a":1,"o":["项目范围管理","项目收益管理"]},{"id":"s5","t":"s","q":"（ ）不属于波特五力模型所列的竞争力量。","a":1,"o":["潜在进入者","市场监控者"]},{"id":"s6","t":"s","q":"（ ）不属于事务处理型信息系统。","a":1,"o":["TPS","DSS"]},{"id":"s7","t":"s","q":"（ ）不属于网络安全技术。","a":1,"o":["防火墙","Web数据库"]},{"id":"s8","t":"s","q":"（ ）不属于云计算服务。","a":0,"o":["QaaS","IaaS"]},{"id":"s9","t":"s","q":"（ ）定义主要项目交付物和产生这些可交付物所必须做的项目工作，就此在所有项目干系人之间建立了共识。","a":1,"o":["项目章程","详细范围说明书"]},{"id":"s10","t":"s","q":"（ ）对原始信息进行有效地分类和排序，才有可能使之成为规则、有序、系统的二次信息，并方便存储、检索、传递和使用。","a":1,"o":["信息采集","信息整序"]},{"id":"s11","t":"s","q":"（ ）后来居上，已经成为继报纸、广播、电视之后最重要的传播媒体。","a":0,"o":["网络媒体","传统媒体"]},{"id":"s12","t":"s","q":"（ ）活动所占的比例最大，一般占整个维护工作的一半以上。","a":1,"o":["改正性维护","完善性维护"]},{"id":"s13","t":"s","q":"（ ）是CIO机制的组成部分。","a":0,"o":["业务部门的信息人员","外部咨询公司"]},{"id":"s14","t":"s","q":"（ ）是标准的本质特征。","a":0,"o":["统一","多样"]},{"id":"s15","t":"s","q":"（ ）是对具体应用系统所进行的总体规划，其主要任务是明确“应用系统是什么”的问题。","a":1,"o":["信息化战略规划","信息系统规划"]},{"id":"s16","t":"s","q":"（ ）是辅助决策者通过数据、模型和知识，以人机交互方式进行半结构化或非结构化决策的计算机应用系统。","a":1,"o":["事务处理系统","决策支持系统"]},{"id":"s17","t":"s","q":"（ ）是国家信息化体系的六大要素。","a":1,"o":["信息资源，国家信息网络，信息技术应用，信息技术和产业，信息化人才，信息化资金投入","信息资源，国家信息网络，信息技术应用，信息技术和产业，信息化人才，信息化政策、法规和标准"]},{"id":"s18","t":"s","q":"（ ）是我国标准体系中的主体。","a":1,"o":["行业标准","国家标准"]},{"id":"s19","t":"s","q":"（ ）是一种对企业信息系统进行总体规划和设计的结构化方法，其核心是识别企业过程。","a":0,"o":["企业系统规划法","关键成功因素法"]},{"id":"s20","t":"s","q":"（ ）是正式批准一个项目的文档，或者是批准现行项目进入下一阶段的文档。","a":0,"o":["项目章程","项目管理计划"]},{"id":"s21","t":"s","q":"（ ）是指将经过采集、处理并存储的信息提供给相关组织或者个人，以满足其信息需求的过程。","a":0,"o":["信息利用","信息采集"]},{"id":"s22","t":"s","q":"（ ）是指信息在生成利用全过程中，内容不被非法用户篡改（信息内容认证）。","a":1,"o":["可用性","一致性"]},{"id":"s23","t":"s","q":"（ ）最先提出“互联网+”的名词。","a":0,"o":["于扬","马化腾"]},{"id":"s24","t":"s","q":"“系统开发计划书”（即信息系统规划）是在（ ）阶段完成的。","a":1,"o":["系统分析","系统规划"]},{"id":"s25","t":"s","q":"“信息化投入总额占固定资产投资比重”是属于企业信息化基本指标体系的（ ）下的二级指标。","a":0,"o":["基础设施","信息化战略"]},{"id":"s26","t":"s","q":"A公司的某项目即将开始，项目经理估计该项目10天即可完成，如果出现问题耽搁了也不会超过20天完成，最快6天即可完成。根据项目历时估计中的三点估算法，你认为该项目的历时为（ ）。","a":0,"o":["11天","10天"]},{"id":"s27","t":"s","q":"CIO有时扮演教师、教练的角色，将信息化理念灌输到企业的各级员工，体现了CIO（ ）的职能。","a":0,"o":["信息的传播中介","信息的使用者"]},{"id":"s28","t":"s","q":"IT服务管理是规范IT服务进而提高信息系统运行水平的重要手段。（ ）是通过技术或行政手段对软件产品及其开发过程和生命周期进行控制、规范的一系列措施。","a":1,"o":["问题管理","配置管理"]},{"id":"s29","t":"s","q":"RFID是指（ ）。","a":1,"o":["条形码识别","射频识别"]},{"id":"s30","t":"s","q":"WBS是工作分解结构的简称，是项目范围计划的重要分析工具。下面关于WBS的说法错误的是（ ）。","a":1,"o":["WBS是项目范围计划的基础，应包含项目的全部工作","WBS最底层的工作单元称为功能模块"]},{"id":"s31","t":"s","q":"按照IBM的定义，“智慧地球”包括三个维度，（ ）不在其中。","a":0,"o":["能够提供基于位置服务（LBS）","更透彻的感知"]},{"id":"s32","t":"s","q":"本课程所用的“信息化”大多数情况下特指（ ）。","a":0,"o":["信息化是各级社会组织为顺应社会发展潮流，所从事的应用信息技术提高信息资源开发和利用效率的活动。","信息化是指各类企业购置计算机和软件系统的活动。"]},{"id":"s33","t":"s","q":"标准是对重复性事物和概念所作的统一规定。它以（ ）、技术和实践经验的综合成果为基础，经有关方面协商一致，由主管机构批准，以特定形式发布，作为共同遵守的准则和依据。","a":1,"o":["管理","科学"]},{"id":"s34","t":"s","q":"查找有关某一事物的发生与发展情况及相关资料是指（ ）。","a":1,"o":["数据检索","事实检索"]},{"id":"s35","t":"s","q":"从循环使用角度看，资源可分为（ ）。","a":1,"o":["自然资源和社会资源","可再生资源和不可再生资源"]},{"id":"s36","t":"s","q":"大数据思维方式出现了3个变化，下列（ ）不在其中。","a":0,"o":["社交网络数据成为数据分析主流","不是随机样本，而是全体数据"]},{"id":"s37","t":"s","q":"发布项目章程，标志着项目的正式启动。以下围绕项目章程的叙述中，（ ）是不正确的。","a":1,"o":["项目章程由项目发起人或高层管理者发布","项目经理应在制定项目章程后再任命"]},{"id":"s38","t":"s","q":"根据模型或权重系数确定方法的不同，评价方法被分为：主观赋权法和客观赋权法，其中（ ）属于主观赋权法。","a":1,"o":["熵权法","层次分析法"]},{"id":"s39","t":"s","q":"沟通管理的最终目标是（ ）。","a":1,"o":["提高项目团队的工作积极性","保障相关方之间有效沟通"]},{"id":"s40","t":"s","q":"管理大师德鲁克有句明言：“没有度量就没有管理”，就是强调（ ）在管理中的重要作用。","a":0,"o":["评价","计划"]},{"id":"s41","t":"s","q":"价值链分析法（Value-Chain Analysis）是从（ ）的价值链分析演变而来的，这种方法认为信息技术在组织的战略牵引方面能起关键作用。","a":0,"o":["波特","诺兰"]},{"id":"s42","t":"s","q":"简单地理解，资源就是对人类有用的、创造（ ）的东西。","a":1,"o":["价值","财富"]},{"id":"s43","t":"s","q":"教材罗列了许多制定战略规划的方法，（ ）不在其中。","a":0,"o":["层次分析法","关键成功因素法"]},{"id":"s44","t":"s","q":"经济上看，软件产品生产是一种（ ）初始版本成本、（ ）复制成本、可忽略产量限制的生产。","a":1,"o":["低、高","高、低"]},{"id":"s45","t":"s","q":"经项目各相关方同意的（ ）就是项目的基准，为项目的执行、监控和变更提供了基础。","a":0,"o":["项目管理计划","项目章程"]},{"id":"s46","t":"s","q":"联想信息化战略全景图中不包括（ ）。","a":0,"o":["BI","ERP"]},{"id":"s47","t":"s","q":"美国学者（ ）经过调查研究，提出了一个以其名字命名的模型，把组织IT应用发展划分为起步、扩展、控制、集成、数据管理、成熟等六个阶段。","a":0,"o":["诺兰（R.L. Nolan）","波特（M.E. Porter）"]},{"id":"s48","t":"s","q":"摩尔（Moore）定律揭示：在1970至2000年的30年间，微处理器芯片大约每（ ）个月集成度翻番，处理能力提高一倍，体积和价格减半。","a":0,"o":["18","6"]},{"id":"s49","t":"s","q":"某公司正在进行中的项目，当前的PV=2200元、EV=2000元、AC=2500元，当前项目的CPI和成本绩效是（ ）。","a":1,"o":["1.25；实际成本低于计划成本","0.80；实际成本超出了计划成本"]},{"id":"s50","t":"s","q":"某公司正在进行中的项目，当前的PV=2200元、EV=2000元、AC=2500元，当前项目的SV和项目状态是（ ）。","a":1,"o":["200元；项目比原计划超前","-200元；项目比原计划滞后"]},{"id":"s51","t":"s","q":"某公司最近在一家大型企业OA项目招标中胜出，小张被指定为该项目的项目经理。公司发布了项目章程，小张依据该章程等项目资料编制了由项目目标、可交付物、项目边界及成本和质量测量指标等内容组成的（ ）","a":0,"o":["范围说明书","项目章程"]},{"id":"s52","t":"s","q":"某软件开发项目的实际进度已经大幅滞后于计划进度，（ ）能够较为有效地缩短活动工期。","a":1,"o":["增加项目的范围以便分摊工作","请经验丰富的老程序员进行技术指导或协助完成工作"]},{"id":"s53","t":"s","q":"某项目完成估计需要12个月。在进一步分析后认为最少将花8个月，最糟糕的情况下将花28个月。那么，根据项目历时估计中的三点估算法，该项目的活动时间是（ ）个月。","a":0,"o":["14","12"]},{"id":"s54","t":"s","q":"某一主体拥有的信息可以被复制给其他主体，同时自身拥有的信息没有损失，体现了信息的（ ）特征。","a":1,"o":["可处理性","共享性"]},{"id":"s55","t":"s","q":"某一主体拥有的信息可以被复制给其他主体，同时自身拥有的信息没有损失，这便是信息天然的（ ）。","a":1,"o":["不可分性","共享性"]},{"id":"s56","t":"s","q":"评价指标体系应该遵循（ ）等原则。","a":0,"o":["完备性、科学性、可行性、重点性、动态性","完备性、科学性、可行性、独立性、静态性"]},{"id":"s57","t":"s","q":"企业价值创造的基本活动是指生产经营的实质性活动，（ ）属于这类活动。","a":0,"o":["生产加工","人力资源管理"]},{"id":"s58","t":"s","q":"企业信息化建设需要构建信息网络，它需要具体地建设企业的（ ）。","a":1,"o":["内网、外网、专网","内网、外网、公网"]},{"id":"s59","t":"s","q":"如果在挣值分析中，出现成本偏差CV<0的情况，说法正确的是（ ）。","a":1,"o":["项目成本节约","项目成本超支"]},{"id":"s60","t":"s","q":"软件或信息系统等信息产品的使用与其应用环境（如硬件和操作系统等）紧密相关，它体现了信息的（ ）。","a":1,"o":["共享性","不可分性"]},{"id":"s61","t":"s","q":"事业单位是指国家为了社会公益目的，由国家机关举办或者其他组织利用国有资产举办的，从事（ ）、科技、文化、卫生等活动的社会服务组织。","a":1,"o":["工业","教育"]},{"id":"s62","t":"s","q":"微软（MS）的（ ）是著名的项目管理软件。","a":1,"o":["Visio","Project"]},{"id":"s63","t":"s","q":"文摘、索引、目录属于下列哪类文献？（ ）","a":0,"o":["二次信息","一次信息"]},{"id":"s64","t":"s","q":"我们将既具备信息需求又具有信息行为的人，称之为（ ）.","a":1,"o":["用户","客户"]},{"id":"s65","t":"s","q":"系统测（调）试是在（ ）阶段完成的。","a":1,"o":["系统设计","系统实施"]},{"id":"s66","t":"s","q":"下列哪个部分不是CIO的基本职能？ （ ）","a":1,"o":["信息的传播中介","战略的决策者"]},{"id":"s67","t":"s","q":"下列哪些类型不属于信息化组织机构。（ ）","a":1,"o":["CIO领导的信息化管理委员会","领导业务部门的信息化机构"]},{"id":"s68","t":"s","q":"项目范围管理是对项目的（ ）进行控制的管理过程。","a":1,"o":["质量标准","工作内容"]},{"id":"s69","t":"s","q":"项目计划的种类很多，但（ ）是必不可少的主要项目计划。","a":1,"o":["范围计划、质量计划、沟通计划","范围计划、进度计划、成本计划"]},{"id":"s70","t":"s","q":"项目经理小张对自己正在做的一个项目进行挣值分析后，出现进度偏差SV>0的情况，以下说法正确的是（ ）。","a":1,"o":["项目进度滞后","项目进度超前"]},{"id":"s71","t":"s","q":"项目经理小张对自己正在做的一个项目进行挣值分析后，发现CPI>1，则可以判断该项目（ ）。","a":0,"o":["成本节约","成本超支"]},{"id":"s72","t":"s","q":"项目启动阶段涉及到PMBOK的2个知识领域：整体管理和（ ）。","a":0,"o":["相关方管理","范围管理"]},{"id":"s73","t":"s","q":"项目团队建设内容一般不包括（ ）。","a":1,"o":["团队培训","职责分配"]},{"id":"s74","t":"s","q":"项目整体管理的主要过程是（ ）。","a":0,"o":["制定项目管理计划、指导和管理项目执行、项目整体变更控制","制定项目章程、制定项目管理计划、项目范围控制"]},{"id":"s75","t":"s","q":"信息采集的方法有很多，其中，（ ）是指在采集计划范围内，对某一学科、某一国别、某一特定信息尽可能全面，系统地进行采集。","a":1,"o":["随机采集法","定向采集法"]},{"id":"s76","t":"s","q":"信息的存储形式应该在全国甚至全世界范围内保持一致，体现信息存储的（ ）原则。","a":0,"o":["统一性","准确性"]},{"id":"s77","t":"s","q":"信息化规划是信息化工作的（ ）的全局安排。","a":1,"o":["局部性","前瞻性"]},{"id":"s78","t":"s","q":"信息化绩效评价具有（ ）等特征。","a":1,"o":["直接性、短期性、独立性","间接性、长期性、互补性"]},{"id":"s79","t":"s","q":"信息化涉及组织外部的多个利益主体，但（ ）不属于其中。","a":1,"o":["政府部门","业务部门"]},{"id":"s80","t":"s","q":"信息化实施指在信息化规划的指导下，具体完成各类信息化建设任务。它包括两方面的工作：信息化项目管理和（ ）","a":0,"o":["信息系统运作","信息化战略规划"]},{"id":"s81","t":"s","q":"信息化项目管理是为了（ ）而实施的管理活动。","a":1,"o":["降低项目成本并缩短工期","满足甚至超越项目利益相关人的需求"]},{"id":"s82","t":"s","q":"信息技术革命具有技术（ ）等特征。","a":0,"o":["科学化、群体化、智能化、高新性","数字化、网络化、小型化、智能化"]},{"id":"s83","t":"s","q":"信息论专家美国学者申农把信息看成是（ ）。","a":1,"o":["“消除随机性的东西”","“减少不确定性的东西”"]},{"id":"s84","t":"s","q":"信息系统的文档分为三类：用户文档、开发文档与（ ）文档。","a":1,"o":["技术","管理"]},{"id":"s85","t":"s","q":"信息系统运行大致涉及两类人员：（ ）和系统维护管理人员。","a":1,"o":["系统开发人员","终端用户"]},{"id":"s86","t":"s","q":"移动互联网是传统互联网与（ ）技术结合的统一体。","a":1,"o":["有线通信","无线通信"]},{"id":"s87","t":"s","q":"以下关于项目整体管理的叙述，正确的是（ ）。","a":0,"o":["项目整体管理是对项目管理过程组中的不同过程和活动进行识别、定义、整合、统一和协调的过程","项目整体管理只关注项目的进度和成本两个方面"]},{"id":"s88","t":"s","q":"以下关于信息和信息化的论述中，不正确的是（ ）。","a":0,"o":["信息、材料和能源是支配人类社会发展的三大基本要素，这三者之间不可以相互转化","信息、材料和能源是支配人类社会发展的三大基本要素，这三者之间可以相互转化"]},{"id":"s89","t":"s","q":"以下均主要用于项目控制，除了：（ ）","a":0,"o":["效益一成本分析","变更控制系统"]},{"id":"s90","t":"s","q":"以下哪个工作不属于风险监控的范围？（ ）","a":1,"o":["风险监视","风险计划"]},{"id":"s91","t":"s","q":"以下属于一次文献的是（ ）。","a":0,"o":["实验数据","年鉴"]},{"id":"s92","t":"s","q":"以下用于项目范围管理的是（ ）。","a":0,"o":["工作分解结构（WBS）","关键路径法（CPM）"]},{"id":"s93","t":"s","q":"用（ ）方法进行信息化规划，比较适用于业务相对稳定的组织，通过对业务流程的信息化集成，实现组织整体信息化。","a":1,"o":["从上向下（Top-Down）","从下向上（Bottom-Up）"]},{"id":"s94","t":"s","q":"与信息内涵相近的词有（ ）。","a":0,"o":["音信、消息、情报","数据、知识、技术"]},{"id":"s95","t":"s","q":"在本课程中，社会信息资源特指除（ ）和（ ）以外的其他社会组织或个人所拥有的信息资源。","a":0,"o":["政府、企业","政府、事业单位"]},{"id":"s96","t":"s","q":"在采集计划范围内，对某一学科、某一国别、某一特定信息尽可能全面，系统地进行采集，被称为（ ）。","a":0,"o":["定向采集法","随机采集法"]},{"id":"s97","t":"s","q":"在国家信息化体系六要素中，（ ）是国家信息化的核心任务，是国家信息化建设取得实效的关键。","a":1,"o":["信息网络的建设","信息资源的开发和利用"]},{"id":"s98","t":"s","q":"在企业信息化基本指标体系中，（ ）不属于应用状况的二级指标。","a":0,"o":["计算机联网率","电子商务应用率"]},{"id":"s99","t":"s","q":"在企业信息化基本指标体系中，软件、硬件、网络、信息化人力资源、通讯设备等投入反映了（ ）情况。","a":1,"o":["信息化战略","基础设施"]},{"id":"s100","t":"s","q":"在软件使用过程中，由于新的硬软件配置、数据环境、数据格式、输入输出方式、存储介质等的改变，要求软件做出的调整和修改被称为（ ）。","a":1,"o":["改正性维护","适应性维护"]},{"id":"s101","t":"s","q":"在系统分析、系统设计、编码和测试、人员培训、记录文件等方面的成本属于（ ）。","a":1,"o":["运行成本","开发成本"]},{"id":"s102","t":"s","q":"在项目进度控制中，（ ）不适合用于缩短活动工期。","a":0,"o":["准确确定项目进度的当前状态","增加项目工作的资源投入"]},{"id":"s103","t":"s","q":"在项目人力资源计划编制中，一般会涉及组织结构图和职位描述。其中，根据组织现有的部门、单位或团队进行分解，把工作包和项目的活动列在负责的部门下面的图采用的是（ ）。","a":1,"o":["工作分解结构（WBS）","组织分解结构（OBS）"]},{"id":"s104","t":"s","q":"在信息化评价的步骤中，（ ）是整个评价体系的主体。","a":1,"o":["确定评价目的和原则","确定评价模型"]},{"id":"s105","t":"s","q":"在信息系统使用过程中，由于用户需求增加而产生的软件修改或者再开发称为（ ）。","a":1,"o":["改正性维护","完善性维护"]},{"id":"s106","t":"s","q":"在信息系统运行过程中，维护的工作量会占到系统运行生命期的（ ）以上，工作量非常之大。","a":0,"o":["70%","30%"]},{"id":"s107","t":"s","q":"在整个项目生命周期里，（ ）阶段耗用的资源是最多的，时间也最长，其效果是项目成功的关键。","a":0,"o":["项目执行","项目启动"]},{"id":"s108","t":"s","q":"在制订项目进度计划时可以使用各种图形工具来辅助决策，下面对甘特图的描述不正确的是（ ）。","a":1,"o":["甘特图直观地表示各活动的开始和结束时间","甘特图表现各个活动的顺序和它们之间的因果关系"]},{"id":"s109","t":"s","q":"在制定项目计划时，项目经理应遵循编制原则和要求，应注意项目计划要和项目规模相符。以下关于项目计划的叙述中，（ ）是不正确的。","a":0,"o":["应由项目经理独立进行编制","应由项目团队成员共同参与编制"]},{"id":"s110","t":"s","q":"在智慧城市建设中，（ ）是指借助多元化基础网络设施搭建的信息传输与互联网络。","a":0,"o":["智慧神经","智慧大脑"]},{"id":"s111","t":"s","q":"制定项目计划时，首先应关注的是项目（ ）。","a":0,"o":["范围说明书","风险登记册"]},{"id":"s112","t":"s","q":"专供战略层决策者使用的信息系统是（ ）。","a":0,"o":["经理信息系统","事务处理系统"]},{"id":"s113","t":"s","q":"组织的基础信息调研不包括（ ）。","a":1,"o":["组织战略调研","组织信息化投入调研"]},{"id":"s114","t":"s","q":"最高层面的信息化规划是（ ）。","a":1,"o":["信息系统规划","信息化战略规划"]},{"id":"m115","t":"m","q":"（ ）等增加了政府的信息透明度和服务职能，提高了政府的工作效率。","a":[0,1,3,4],"o":["信息服务","在线信息发布","纸质公文流转","政府网站建设","网上审批"]},{"id":"m116","t":"m","q":"（ ）构成了组织的基本要素。","a":[0,1,2,3,5],"o":["信息","关系","人员","职责","资金","岗位"]},{"id":"m117","t":"m","q":"（ ）是支配人类社会发展的三大基本要素。","a":[0,2,3],"o":["材料","资金","能源","信息"]},{"id":"m118","t":"m","q":"CIO机制是一个信息化管理体系，它包括（ ）。","a":[0,1,2,3],"o":["信息部门","信息化管理委员会","业务部门的信息人员","CIO","外部咨询顾问"]},{"id":"m119","t":"m","q":"CIO应该具备的主要能力有（ ）。","a":[0,2,3],"o":["项目管理能力","编程能力","沟通能力","协调能力"]},{"id":"m120","t":"m","q":"IT服务管理主要包括（ ）等内容。","a":[0,2,3,4],"o":["故障管理","采购管理","问题管理","性能管理","配置管理"]},{"id":"m121","t":"m","q":"SWOT矩阵包括哪些内容？（ ）","a":[0,1,2,4],"o":["优势","机会","劣势","策略","威胁"]},{"id":"m122","t":"m","q":"按通信有效范围划分，无线（移动）通信技术可分为：（ ）等几类。","a":[0,1,3],"o":["中程","短程","超长程","长程"]},{"id":"m123","t":"m","q":"被称为互联网公司的有（ ）等。","a":[0,1,2],"o":["百度","亚马逊","雅虎","IBM"]},{"id":"m124","t":"m","q":"常见的激励措施有（ ）。","a":[0,1,2,4],"o":["培训","旅游","团队建设","处罚","奖金"]},{"id":"m125","t":"m","q":"从管理对象来看，信息资源管理是对信息活动中的（ ）等各个要素的管理。","a":[1,2,3,4],"o":["市场","信息","设备","资金","人"]},{"id":"m126","t":"m","q":"存储信息的新兴材料载体有（ ）。","a":[0,1,3,4],"o":["生物载体（如蛋白质、细菌等）","光性载体（如光盘等）","纸质载体（如纸张、羊皮纸等）","晶体载体（如硅片、集成电路等）","磁性载体（如磁带、磁盘、磁泡等）"]},{"id":"m127","t":"m","q":"大多数人把信息与（ ）等同看待。","a":[0,1,2],"o":["音信","消息","情报","货币"]},{"id":"m128","t":"m","q":"大数据具有（ ）等4V特点。","a":[0,1,2,4],"o":["Value","Velocity","Variety","Visual","Vast"]},{"id":"m129","t":"m","q":"高新技术具有（ ）等“高”特征。","a":[1,2,3,4,5],"o":["高成本","高智力","高驱动","高增殖","高风险","高时效"]},{"id":"m130","t":"m","q":"根据我国国情，把社会组织分为（ ）类。","a":[0,1,3,4],"o":["政府机构","企业","军事机构","其他","事业单位"]},{"id":"m131","t":"m","q":"工业革命主要包括（ ）。","a":[0,1],"o":["电气化","机械化","信息化"]},{"id":"m132","t":"m","q":"广义信息资源包括（ ）等。","a":[1,2,3],"o":["自然资源","信息生产者","信息技术或工具","信息"]},{"id":"m133","t":"m","q":"国家信息化测评中心经过多年的研究与实践，提出并发布了企业信息化评价的指标体系，它包括：（ ）。","a":[1,2,3],"o":["财务指标","评议指标","补充（效能）指标","基本指标"]},{"id":"m134","t":"m","q":"国家信息化常被分解为（ ）等。","a":[0,2,3],"o":["领域信息化","国际信息化","区域信息化","企业信息化"]},{"id":"m135","t":"m","q":"过去几十年来，计算机应用经历了（ ）等多个阶段。","a":[0,1,2,4],"o":["移动互联时代","大型机时代","网络时代","手工时代","微机时代"]},{"id":"m136","t":"m","q":"开展信息化规划的方式有很多种，如（ ）等。","a":[1,2,3,4],"o":["从左向右（Left-Right）","由外而内（Out-Inside）","从下向上（Bottom-Up）","中间开花（Middle-Out）","由上而下（Top-Down）"]},{"id":"m137","t":"m","q":"企业价值创造的基本活动是指生产经营的实质性活动，它包含了（ ）等活动。","a":[0,1,3,4,5],"o":["原料供应","生产加工","财务管理","售后服务","市场营销","成品储运"]},{"id":"m138","t":"m","q":"企业内部信息是指内部产生的（ ）等信息。","a":[0,1,2,4],"o":["市场","人力资源","会计","气象","生产"]},{"id":"m139","t":"m","q":"企业外部信息是指外部产生的信息，（ ）属于企业外部信息。","a":[0,1,3],"o":["生产资源分布与生产信息","市场信息","企业财务报表","宏观社会环境信息"]},{"id":"m140","t":"m","q":"企业信息化基本指标体系的一级指标包括：（ ）等。","a":[0,1,2,4,5],"o":["信息安全","人力资源","信息化战略","市场份额","基础设施","效益"]},{"id":"m141","t":"m","q":"企业信息化是指企业在（ ）等各个层次应用信息技术，深入开发和广泛利用内外部信息资源，不断提高其经营管理效率和水平，进而提高企业经济效益和竞争力的活动。","a":[1,2,3,4],"o":["社会","管理","生产","决策","经营"]},{"id":"m142","t":"m","q":"人工采集指人通过感知器官——（ ）或利用简单工具（如测量距离用的皮尺、测量温度用的温度计）等直接获得并记录信息的方式。","a":[0,1,2,3,4],"o":["触觉","味觉","视觉","嗅觉","听觉","第六感"]},{"id":"m143","t":"m","q":"商务智能技术包括（ ）等。","a":[0,2,3,4],"o":["数据清洗（ETL）","数据录入","数据展现","数据仓库","数据挖掘"]},{"id":"m144","t":"m","q":"社会资源包括（ ）。","a":[0,2,3,4],"o":["信息资源","矿产资源","人力资源","技术资源","资本资源"]},{"id":"m145","t":"m","q":"社会组织是指一定的人群为实现某种目标，按照特定的相互关系和活动规则所组成的群体。其基本的构成要素是（ ）。","a":[0,1,2,3,4],"o":["岗位","职责","关系","人员","信息","资金"]},{"id":"m146","t":"m","q":"数据维护是信息系统维护的核心，数据库管理工作是由数据库管理员（DBA）来完成的。DBA的职责是（ ）。","a":[0,2,3,4,5],"o":["决定数据库的存储结构和存取策略","编写应用程序代码","决定数据库中的信息内容和结构","监控数据库的运行","数据库的改进和重组、重构","定义数据的安全性要求和完整性约束条件"]},{"id":"m147","t":"m","q":"数字化、网络化的信息社会与农业社会、工业社会明显不同，表现为如下特点（ ）。","a":[0,1,3],"o":["非物质性","超时空性","物质性","可扩展性"]},{"id":"m148","t":"m","q":"数字化是指把（ ）等类型的信息进行0-1二进制编码。","a":[1,2,3,4],"o":["气味","图像","声音","文字","图形"]},{"id":"m149","t":"m","q":"文献信息依据其记录方式和载体材料又可分为（ ）等几类。","a":[0,2,3,4,5],"o":["印刷型","雕刻型","声像型","刻写型","缩微型","机读型"]},{"id":"m150","t":"m","q":"物联网把任何物品与互联网连接起来，进行信息交换和通讯，以实现智能化（ ）。","a":[0,1,2,4,5],"o":["管理","定位","监控","计费","识别","跟踪"]},{"id":"m151","t":"m","q":"系统维护的主要内容有（ ）维护等。","a":[1,2,3,4],"o":["用户","设备","数据","程序","代码"]},{"id":"m152","t":"m","q":"系统文档管理工作主要有（ ）。","a":[0,1,3,4],"o":["文档管理的制度化、标准化","维护文档的可追踪性","文档的公开发布","文档管理的人员保证","维护文档的一致性"]},{"id":"m153","t":"m","q":"狭义信息资源指人类社会经济活动中经过加工处理有序化并大量积聚的有用信息的集合。按狭义信息资源加工处理程度划分，可分为（ ）。","a":[1,2,3],"o":["零次信息","三次信息","二次信息","一次信息"]},{"id":"m154","t":"m","q":"现代信息技术主要包括（ ）。","a":[0,1,2,3],"o":["控制技术","计算机技术","传感技术","通信技术","生物技术"]},{"id":"m155","t":"m","q":"项目进度压缩是指在不改变项目范围、进度制约条件、强加日期或其他进度目标的前提下缩短项目的进度时间。以下可用于进度压缩的方法是（ ）。","a":[0,1,3,4],"o":["改进方法和技术","使用经验更丰富的人员","降低项目质量标准","快速跟进","追加资源"]},{"id":"m156","t":"m","q":"项目相关方是指那些积极参与项目，或是其利益会受到项目执行的影响，或是其利益会受到项目结果影响的个人和组织，比如（ ）等。","a":[0,1,3,4,5],"o":["硬件供应商","项目组成员","与项目无关的个人","政府有关部门","信息系统的最终用户","社区公众"]},{"id":"m157","t":"m","q":"项目总结的目的就是检查项目团队成员及相关方是否按规定履行了所有职责，主要活动包括（ ）等。","a":[0,1,2,3,4],"o":["客户满意度调查","项目后评估","项目团队内部总结","召开项目总结大会","整理项目文档","重新制定项目章程"]},{"id":"m158","t":"m","q":"项目总结的目的就是检查项目团队成员及相关方是否按规定履行了所有职责。其主要活动包括：（ ）等。","a":[0,1,3,4,5],"o":["召开项目总结大会","客户满意度调查","重新制定项目章程","整理项目文档","项目团队内部总结","项目后评估"]},{"id":"m159","t":"m","q":"信息产业包括（ ）等。","a":[0,1,3],"o":["信息设备制造","信息内容生产","信息资源开采","信息服务"]},{"id":"m160","t":"m","q":"信息的检索途径包括（ ）等，检索时可以根据需要加以选择。","a":[0,2,3,4,5],"o":["序号途径","颜色途径","信息提供者途径","分类途径","信息名称途径","主题途径"]},{"id":"m161","t":"m","q":"信息管理是一个从产生信息需求到信息（ ）和利用的过程。","a":[0,1,2,4,5],"o":["检索","采集","传递","销毁","加工","存储"]},{"id":"m162","t":"m","q":"信息化标准是针对（ ）而专门制定的标准。","a":[0,1,3],"o":["信息产品","信息","能源","信息技术"]},{"id":"m163","t":"m","q":"信息化评价不仅对信息化过程的结果所进行的状态（水平）评价，也对信息化的（ ）等各个环节的绩效评价。","a":[0,1,2,3],"o":["规划","运作","实施","组织","淘汰"]},{"id":"m164","t":"m","q":"信息化评价的基本步骤，包括（ ）。","a":[0,1,2,3,5],"o":["确定评价模型","明确评价主体和客体","确定评价目的、原则及其指标体系","调查、统计各指标值","取消评价指标","评价计算与分析"]},{"id":"m165","t":"m","q":"信息化评价的基本步骤包括（ ）等。","a":[0,1,2,3,5],"o":["确定评价模型","确定评价目的、原则及其指标体系","评价计算与分析","明确评价主体和客体","撤销评价客体","调查、统计各指标值"]},{"id":"m166","t":"m","q":"信息化体系架构包括（ ）等。","a":[0,1,2,3,5],"o":["应用架构","技术架构（开发架构）","操作架构","数据架构","生产架构","信息基础设施架构"]},{"id":"m167","t":"m","q":"信息化战略规划的主要步骤包括：（ ）等。","a":[0,2,3],"o":["信息化战略目标设计和制定","系统开发与编码","能力和现状分析","基础信息调研"]},{"id":"m168","t":"m","q":"信息化组织是一个逐步展开的逻辑过程，具体包括（ ）等。","a":[0,1,2,3,5],"o":["进行活动与资源的匹配","将各部分结为有机整体","赋予各类人员相应的责、权、利","建立信息化组织机构","取消现有业务部门","确定信息化目标"]},{"id":"m169","t":"m","q":"信息技术的发展和应用呈现出（ ）等特点或趋势。","a":[0,1,2,3,5],"o":["网络化","系统化","数字化","小型化","大型化","智能化"]},{"id":"m170","t":"m","q":"信息技术具体包括有关信息的（ ）等方面的技术。","a":[0,1,2,3,4],"o":["存储","传输","收集","加工","显示","销毁"]},{"id":"m171","t":"m","q":"信息加工的基本原则有（ ）。","a":[0,1,3,4,5],"o":["通俗性原则","准确性原则","随意性原则","及时性原则","标准性原则","系统性原则"]},{"id":"m172","t":"m","q":"信息检索要遵循的基本原则有（ ）。","a":[1,2,3,4,5],"o":["随意性","目的性","规范性","全面性","准确性","时间性"]},{"id":"m173","t":"m","q":"信息系统安全层次模型包含（ ）等层次。","a":[1,2,3],"o":["经济安全","技术安全","实体安全","行为规范"]},{"id":"m174","t":"m","q":"信息系统安全防护的主要任务是（ ）。","a":[0,1,3,4],"o":["采取技术的和管理的措施，保证信息资源可用","建立可审查的机制，实现责任追究性","降低系统的开发成本","建立有效的责任机制，防止用户否认其行为","采用数据加密技术，使信息在其处理过程中，不被非法者获得"]},{"id":"m175","t":"m","q":"信息系统安全与信息资源的利用和权属相关，它主要关注信息资源开发利用过程中面临的（ ）等方面问题。","a":[1,2,3,4],"o":["美观性","认证性","一致性","保密性","可用性"]},{"id":"m176","t":"m","q":"信息系统操作可以分为（ ）等。","a":[1,2,3],"o":["开发操作","基本操作","维护操作","业务操作"]},{"id":"m177","t":"m","q":"信息系统的生命周期可以划分为（ ）等阶段。","a":[0,1,2,4,5],"o":["系统实施","系统规划","系统分析","系统采购","系统设计","系统运行与维护"]},{"id":"m178","t":"m","q":"信息系统的运维管理包括（ ）。","a":[1,2],"o":["系统开发管理","维护管理","日常运行管理"]},{"id":"m179","t":"m","q":"信息系统培训通常要进行（ ）等工作。","a":[0,2,3,4],"o":["培训的目标","开发环境搭建","培训方式和内容","培训教材与相关文档","培训对象分类"]},{"id":"m180","t":"m","q":"信息系统是由（ ）等部分构成的有机整体。","a":[0,1,2,3,4],"o":["数据","人","硬件","处理规程","软件","资金"]},{"id":"m181","t":"m","q":"信息资源除了具有一般资源特性外，还有（ ）的等许多特性。","a":[0,1,2,4],"o":["不同一性","不可分性","驾驭性","可消耗性","共享性"]},{"id":"m182","t":"m","q":"信息资源的作用包括以下几个方面（ ）。","a":[1,2,3,4,5],"o":["信息资源是社会财富的唯一来源","信息资源是人类的必备条件","信息资源是社会的粘合剂","信息资源是科技进步的源泉","信息资源是经济发展的动力","信息是人类社会的产物，它反过来又作用于人类，促使其变革和发展"]},{"id":"m183","t":"m","q":"信息资源管理有关的法律可以归纳（ ）等类。","a":[0,2,3,4,5],"o":["信息市场管理","信息生产设备制造","信息公开","信息采集","信息资源利用","信息安全"]},{"id":"m184","t":"m","q":"一次信息指未经加工或粗略加工的原始信息，如（ ）都属于原始信息。","a":[0,2,3],"o":["原始调查数据","年鉴","实验数据","会议纪录"]},{"id":"m185","t":"m","q":"一个组织的信息化管理包括（ ）等环节。","a":[0,1,2,4],"o":["信息化规划","信息化评价","信息化实施","信息化采购","信息化组织"]},{"id":"m186","t":"m","q":"一个组织的信息化管理包括（ ）环节。","a":[0,1,2,4],"o":["信息化组织","信息化规划","信息化评价","信息化采购","信息化实施"]},{"id":"m187","t":"m","q":"移动互联网应用呈现出（ ）等新特征，对组织的信息化发展有着深远的影响。","a":[0,1,2],"o":["高粘性","碎片化","个性化","标准化"]},{"id":"m188","t":"m","q":"以下（ ）是CIO应该具备的知识和能力。","a":[0,1,2,3,5],"o":["技术知识","协调能力","业务知识","项目管理能力","财务审计能力","沟通能力"]},{"id":"m189","t":"m","q":"以下（ ）属于可再生资源。","a":[1,2,3],"o":["矿产资源","动植物资源","人力资源","信息资源"]},{"id":"m190","t":"m","q":"以下（ ）属于企业内部信息资源。","a":[0,1,3],"o":["生产信息","人力资源信息","行业政策信息","营销信息"]},{"id":"m191","t":"m","q":"以下（ ）属于信息系统生命周期中系统实施阶段的任务。","a":[0,1,3],"o":["人员培训","设备安装与调试","系统需求调查","系统测试与转换"]},{"id":"m192","t":"m","q":"以下可以体现信息技术的移动性特征的是（ ）应用。","a":[1,2],"o":["固定办公","泛在互联","移动商务"]},{"id":"m193","t":"m","q":"以下属于三次文献的有（ ）。","a":[0,1,3,4],"o":["综述","专题报告","会议纪录","百科全书","年鉴"]},{"id":"m194","t":"m","q":"以下属于社会公共事务型项目的是（ ）。","a":[0,1,3],"o":["铁路订票项目","医院电子病历项目","企业ERP项目","电力调度项目"]},{"id":"m195","t":"m","q":"在当今高科技环境下，为了成功激励一个团队，（ ）可以被用来提高团队整体的战斗力。","a":[0,1,2,4],"o":["马斯洛的需求层次动机理论","Y理论","泰穆汗的权力理论","X理论的惩罚机制","赫兹伯格的双因素激励理论"]},{"id":"m196","t":"m","q":"在人类历史中，哪些信息工具发明对人类文明具有革命性影响？（ ）","a":[0,1,2,3],"o":["印刷术","语言","文字","电话","算盘"]},{"id":"m197","t":"m","q":"在信息系统维护工作中，通常包括（ ）等。","a":[0,1,2,4],"o":["完善性维护","适应性维护","预防性维护","设计性维护","改正性维护"]},{"id":"m198","t":"m","q":"政府信息资源管理的任务包括：（ ）。","a":[0,1,3,4,5],"o":["政府信息基础设施的管理","政府信息化的项目管理","企业信息化项目的审批","政府信息的安全管理","制定和实施政府信息资源开发利用规划","制定政府信息资源管理相关的法律和法规管理机构"]},{"id":"m199","t":"m","q":"制定风险计划的主要过程包括（ ）。","a":[0,1,2,3],"o":["列举项目风险","制定风险应对计划","评估风险的发生概率及后果","识别主要风险","编写项目章程"]},{"id":"m200","t":"m","q":"自然资源包括（ ）。","a":[0,1,2,3,5],"o":["气候资源","水资源","矿产资源","生物资源","人力资源","土地资源"]},{"id":"m201","t":"m","q":"组织信息化建设不是一蹴而就的，是一个不断演进的过程，应该采取（ ）的原则。","a":[0,2,3,4,5],"o":["先进适用","急于求成","逐步升级","讲求实效","分步实施","统筹规划"]},{"id":"m202","t":"m","q":"组织战略的制定包括（ ）等基本过程。","a":[0,2,3],"o":["战略决策","战略资源出售","环境分析","战略规划的形成和完善"]},{"id":"m203","t":"m","q":"组织战略一般包括（ ）等几类。","a":[0,2,3],"o":["经营战略","个人战略","总战略","职能战略"]},{"id":"j204","t":"j","q":"“建立最佳秩序、取得最佳效益”是建立标准系统的基本目标。","a":0},{"id":"j205","t":"j","q":"CIO并不能决定企业战略，但是他可以通过自己的工作，影响战略的决策，使信息技术在企业战略的选择和执行中起到更好的支持作用。","a":0},{"id":"j206","t":"j","q":"CIO机制是以CIO为核心，以信息技术部门为支撑，以业务部门为信息化实施主体的信息化管理体系。","a":0},{"id":"j207","t":"j","q":"CIO即Chief Information Officer，中文译为首席信息官或信息主管。","a":0},{"id":"j208","t":"j","q":"IBM公司于2006年3月推出了它的弹性计算云（Elastic Compute Cloud；EC2）服务，云计算迅速地把它从电子零售商蜕变成一家真正的互联网公司。","a":1},{"id":"j209","t":"j","q":"Wi-Fi（Wireless Fidelity即无线保真）是一种主流中程移动通讯技术。","a":1},{"id":"j210","t":"j","q":"本质上，信息系统运作是指信息系统运行过程中的不同人的行为总和，包括一系列的策划、操作、运行与维护管理等工作。","a":0},{"id":"j211","t":"j","q":"参加各种会议、旅游、舞会、聚会、走亲访友、娱乐、网络交流等属于信息的社交采集法。","a":0},{"id":"j212","t":"j","q":"产生信息孤岛的本质原因是：不同软件产品而导致大量的异构、独立的信息系统不能有效地交换信息","a":1},{"id":"j213","t":"j","q":"典型的组织信息化战略规划书一般包括以下几个部分：1） 环境分析、2） 信息化战略、3） 信息化体系架构设计、4） 信息技术标准、5） 项目分派和管理。","a":0},{"id":"j214","t":"j","q":"二次信息指在一次信息的基础上加工整理而成的信息，如文摘、索引、目录等。","a":0},{"id":"j215","t":"j","q":"关键路径是项目中用时最长的工作路径，在这条路径上，任何一项活动的时间改变，都会直接导致项目总工期的改变。","a":0},{"id":"j216","t":"j","q":"管理是一个“计划（决策）、组织、执行、评价和反馈”不断循环而无止境的过程。","a":0},{"id":"j217","t":"j","q":"国家信息化包含领域信息化、区域信息化、企业信息化和家庭与个人信息化等多个层面。","a":0},{"id":"j218","t":"j","q":"国家信息化体系包括信息资源、信息网络、信息技术应用、信息技术和产业、信息化人才队伍、信息化政策法规和标准规范等6大要素。","a":0},{"id":"j219","t":"j","q":"计算机又称“电脑”，它相当于人类的神经系统。","a":1},{"id":"j220","t":"j","q":"计算机知识培训包括计算机基础知识、信息化绩效评估、最新或前沿技术及其应用和发展趋势等。","a":1},{"id":"j221","t":"j","q":"价值链分析法较适用于企业业务流程重组战略分析。","a":0},{"id":"j222","t":"j","q":"尽早识别项目相关方及其利益关注点，有利于提高项目的成功率。","a":0},{"id":"j223","t":"j","q":"精准营销、推荐服务等体现信息技术个性化应用。","a":0},{"id":"j224","t":"j","q":"决定是否对进度的偏差采取纠正措施是进度控制的一个重要内容。","a":0},{"id":"j225","t":"j","q":"里程碑计划标明了每个活动的起止日期，用于项目组成员的日常工作安排和项目经理的跟踪。","a":1},{"id":"j226","t":"j","q":"里程碑是项目生命周期中的特定时刻，在这一时刻，通常有重大交付物完成。","a":0},{"id":"j227","t":"j","q":"描述组织信息化建设的方向、重点、步骤和措施等的策略被称为信息化战略，组织战略是其重要组成部分。","a":1},{"id":"j228","t":"j","q":"企业的价值创造活动可分为基本活动和辅助活动两类。","a":0},{"id":"j229","t":"j","q":"企业系统规划法也称业务系统规划法（BSP，Business System Planning），是20世纪70年代由MIT提出的，是一种对企业信息系统进行总体规划和设计的结构化方法。","a":1},{"id":"j230","t":"j","q":"企业信息化基本指标结合不同行业、不同对象特点，以标杆库和标杆值为参照，以信息化实效为评价目标的效能评价指标，形成对企业信息化实效的定量分析结论。","a":1},{"id":"j231","t":"j","q":"企业信息化基本指标是反映信息化基本情况的统计调查指标，可以对企业信息化基本发展状况进行标准化的定性分析。","a":1},{"id":"j232","t":"j","q":"企业信息化基本指标适用于任何企业，主要用于企业评优工作（如信息化500强评选）。","a":1},{"id":"j233","t":"j","q":"企业信息化评议指标是对影响企业信息化实效的特殊非定量因素进行判断的评价指标，以此形成对企业信息化评价的定性分析结论。","a":0},{"id":"j234","t":"j","q":"社会大众是最广泛的信息使用者。","a":0},{"id":"j235","t":"j","q":"所谓“信息孤岛”是指数据信息单元单独存放、不能自动地实现信息共享与交换，需要靠人工与外界进行联系的一种现象。","a":0},{"id":"j236","t":"j","q":"所有信息都是资源。","a":1},{"id":"j237","t":"j","q":"通过技术或行政手段对软件产品及其开发过程和生命周期进行控制、规范的一系列措施被称为IT服务的性能管理。","a":1},{"id":"j238","t":"j","q":"通过信息化水平的测评，可以认清组织信息化所处的阶段，有助于制订科学的信息化战略规划，因地制宜地开展信息化项目建设工作。","a":0},{"id":"j239","t":"j","q":"同一个团队开发难度相似的系统，工作状态不同，项目质量可能差别很大。","a":0},{"id":"j240","t":"j","q":"网络图或甘特图可以表示项目活动及历时，便于项目团队直观地把握进度。","a":0},{"id":"j241","t":"j","q":"微电子技术的特点是精细或超精细的“微”加工技术。","a":0},{"id":"j242","t":"j","q":"委员会领导下的信息组织机构同时也受业务部门的领导。","a":1},{"id":"j243","t":"j","q":"物联网（Internet of Things），其概念是美国麻省理工学院（MIT）的Kevin Ash-ton教授于2001年首次提出。","a":1},{"id":"j244","t":"j","q":"物联网具有泛在性、移动性、位置性等特点。","a":1},{"id":"j245","t":"j","q":"系统设计的任务是实现新系统的逻辑模型。","a":1},{"id":"j246","t":"j","q":"系统维护管理人员是维护信息系统、保证终端用户能正常使用信息系统功能的专业人员。","a":0},{"id":"j247","t":"j","q":"项目的独特性体现在每个项目都有一个明确的开始时间和结束时间。","a":1},{"id":"j248","t":"j","q":"项目计划书应该尽可能的详细、越厚越好。","a":1},{"id":"j249","t":"j","q":"项目经理可以借助现代项目管理软件提供的各种图表（如人力资源平衡表、人力资源使用情况报表、人力资源超负荷报告等），查看人力资源的调配情况，实施团队管理。","a":0},{"id":"j250","t":"j","q":"项目经理在项目执行阶段的主要管理活动包括：项目团队的获取及管理、管理沟通和相关方参与、管理质量、实施采购等。","a":0},{"id":"j251","t":"j","q":"项目人力资源计划的核心是确定项目团队的组织结构和任务分配。","a":0},{"id":"j252","t":"j","q":"项目文档整理完毕后，项目资料一般是交给公司的项目管理办公室进行统一管理和维护。","a":0},{"id":"j253","t":"j","q":"项目要提供某一独特的产品，提供独特的服务或成果，因此“没有完全一样的项目”。","a":0},{"id":"j254","t":"j","q":"项目章程是对项目目标及交付物规格的简要描述，它的起草工作是由项目小组的文书完成的。","a":1},{"id":"j255","t":"j","q":"信息（化）法规是最基础的行为规范，组织在其上构建信息化规章制度，使具体的信息化工作得以有序开展。","a":0},{"id":"j256","t":"j","q":"信息、材料和能源是支配人类社会发展的三大基本要素，这三者之间不可以相互转化。","a":1},{"id":"j257","t":"j","q":"信息的共享性使得私有信息可能很容易被非法使用，所以私有信息的产权保护是当今信息资源安全管理的重要课题。","a":0},{"id":"j258","t":"j","q":"信息法规是调整信息活动中产生的各种社会关系的法律规范的总称。","a":0},{"id":"j259","t":"j","q":"信息化标准与规章制度建设，是信息系统运作的基础，只有符合国家的法律法规，遵照国际、国内的行业或部门标准，建立科学规范的规章制度，才能保证信息系统的优质、高效、安全地运行。","a":0},{"id":"j260","t":"j","q":"信息化规划通过调查分析掌握组织信息化现状和IT发展趋势，识别组织信息化的关键需求，设计组织信息化体系架构，建立组织信息化管理机制，实现组织信息化的全局性优化。","a":0},{"id":"j261","t":"j","q":"信息化评价包括对信息化过程的结果所进行的状态（水平）评价，和对信息化的规划、组织、实施和运作等各环节的绩效评价。","a":0},{"id":"j262","t":"j","q":"信息化评价可用一些简单指标来全面地描述其系统的结构功能与作用。","a":1},{"id":"j263","t":"j","q":"信息化项目是在特定的时间、质量、资金等的约束下，以应用信息技术为目标的一系列活动。","a":0},{"id":"j264","t":"j","q":"信息化要紧跟技术发展趋势，使用最先进的技术，追求“高精尖”，提高信息化水平。","a":1},{"id":"j265","t":"j","q":"信息化战略规划是组织信息化建设的指导纲领，是避免重复建设、统一建设标准，消除“信息孤岛”的重要工作。","a":0},{"id":"j266","t":"j","q":"信息化组织机构最核心的部门是系统运行维护与管理部。","a":1},{"id":"j267","t":"j","q":"信息化组织既是信息化实施的必要前提，也是信息化实施的动态保障。","a":0},{"id":"j268","t":"j","q":"信息技术应用所具有的高投入、高产出、高风险等高新性，也使得信息化工作充满复杂性和挑战，是一项名副其实的系统工程。信息化已经成为一个与时俱进、不断发展变化的新常态过程。","a":0},{"id":"j269","t":"j","q":"信息加工指将采集来的大量原始信息进行筛选和判别、分类和排序、计算和研究，著录和标引、编目和组织等，使之成为二次信息的活动。","a":0},{"id":"j270","t":"j","q":"信息是对客观世界中各种事物的运动状态和变化的反映，是客观事物之间相互联系和相互作用的表征，表现的是客观事物运动状态和变化的实质内容。","a":0},{"id":"j271","t":"j","q":"信息系统安全防护本质上属于风险管理范畴，它可以为组织带来效益。","a":1},{"id":"j272","t":"j","q":"信息系统是数据密集型的应用软件，数据维护是信息系统维护的核心。","a":0},{"id":"j273","t":"j","q":"信息系统运行可以分为单机（或离线）系统和网络（或在线）系统两种方式，目前网络信息系统是组织信息系统应用的主流，它又分为C/S和B/S两种模式。","a":0},{"id":"j274","t":"j","q":"信息系统运作的主要目标就是：通过组织和筹划，保证信息系统优质高效安全地运行，以提高组织信息资源开发与利用的效率，进而满足管理目标最优化的需要。","a":0},{"id":"j275","t":"j","q":"信息组织机构即信息技术部门。","a":1},{"id":"j276","t":"j","q":"行业是生产同类产品或提供同类服务的经济活动基本单位的总和。","a":0},{"id":"j277","t":"j","q":"许多项目的失败在于沟通不善。","a":0},{"id":"j278","t":"j","q":"验收工作一般由监理、业主和承建单位共同进行，需要完成正式的验收报告。","a":0},{"id":"j279","t":"j","q":"移动商务包括O2O（线上交易线下服务）、LBS（基于位置服务）等从根本上改变着人们的商务方式。","a":0},{"id":"j280","t":"j","q":"以传感技术为基础的物联网将会把人类带入物物互联的时代，极大提高信息采集、识别和利用的效率。","a":0},{"id":"j281","t":"j","q":"用数据流程图、数据字典、处理逻辑说明、存取分析等构建系统物理模型。","a":1},{"id":"j282","t":"j","q":"在我国许多单位（政府、企事业）都经历了由计算机室，到计算中心、网络中心，再到信息中心这一信息化组织演变，它是组织信息化由简到繁的自然发展的过程。","a":0},{"id":"j283","t":"j","q":"在项目监控阶段，项目经理首先要识别项目进度、成本、范围、风险、质量等方面的偏差。","a":0},{"id":"j284","t":"j","q":"在项目结束阶段，应该调查客户对项目的满意程度。调查内容只涉及项目的执行情况，不用涉及公司的整体项目管理水平。","a":1},{"id":"j285","t":"j","q":"在项目开始前没必要通过合同明确地描述或定义最终的产品是什么，因为项目的产品、成果或服务是不可见的。","a":1},{"id":"j286","t":"j","q":"在项目收尾阶段，要对项目做必要的总结，它关系到客户满意和项目经验积累。","a":0},{"id":"j287","t":"j","q":"战略目标集转化法、价值链分析法、关键成功因素法、挣值分析法都是辅助人们制定信息化战略的规划方法。","a":1},{"id":"j288","t":"j","q":"只有到了信息集成阶段，企业进入战略信息管理时期，才有了真正意义上的CIO。","a":0},{"id":"j289","t":"j","q":"制定项目章程是编写一份正式批准项目并授权项目经理在项目活动中使用组织资源的文件的过程。","a":0},{"id":"j290","t":"j","q":"智慧地球或智慧星球（Smarter Planet）是由Google首席执行官埃里克?施密特（Eric Schmidt）在2008年11月抛出的一个概念。","a":1},{"id":"j291","t":"j","q":"中国互联网络信息中心（CNNIC）负责着国家网络基础资源的运行管理和服务。","a":0},{"id":"j292","t":"j","q":"组织结构分解图（OBS）能揭示每个组织单元负责的工作内容，是在一般组织结构图基础上的细化。","a":0},{"id":"j293","t":"j","q":"组织起源于个人或小群体无法实现目标。","a":0},{"id":"j294","t":"j","q":"组织战略是对组织的战术目标及其达到策略所做的综合说明。","a":1},{"id":"j295","t":"j","q":"作为名词，信息化组织特指一个单位设立的专门负责信息化管理工作的职能机构。","a":0},{"id":"j296","t":"j","q":"作为现代信息处理的主要工具，信息系统是一个以提供信息服务为主要目的的数据密集型、人机交互的计算机应用系统。","a":0}]}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('quiz-data').textContent);
+  var KEY = 'quiz:' + C.key + ':v2';
+  var Q = C.questions;
+  var byId = {}, order = {};
+  Q.forEach(function(q, i){ byId[q.id] = q; order[q.id] = i; });
+  var TN = {s:'单选题', m:'多选题', j:'判断题', e:'问答题'};
+  var TABS = [['all','全部'],['s','单选'],['m','多选'],['j','判断'],['e','问答'],['wrong','错题本']];
+  var LET = 'ABCDEFGH';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function defaults(){ return {mode:'do', filter:'all', shuffle:false, seed:7, auto:true, rec:{}, rec2:{}, wrong:{}, wlist:[], pos:{}}; }
+  var S = defaults();
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) S[k] = o[k]; } } catch (e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+  var list = [], idx = 0, pending = null, peek = false, autoT = null, lastDir = 0;
+
+  function rng(seed){ var s = (seed >>> 0) || 1; return function(){ s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  function hash(str){ var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function shuffled(a, seed){ a = a.slice(); var r = rng(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function recs(){ return S.filter === 'wrong' ? S.rec2 : S.rec; }
+  function wrongCount(){ return Object.keys(S.wrong).filter(function(id){ return byId[id]; }).length; }
+
+  function buildList(){
+    var ids;
+    if (S.filter === 'wrong') ids = S.wlist.filter(function(id){ return byId[id]; });
+    else ids = Q.filter(function(q){ return S.filter === 'all' || q.t === S.filter; }).map(function(q){ return q.id; });
+    if (S.shuffle) ids = shuffled(ids, (S.seed ^ hash(S.filter)) >>> 0);
+    list = ids;
+    idx = Math.max(0, Math.min(S.pos[S.filter] || 0, list.length - 1));
+  }
+
+  function setFilter(f){
+    if (f === 'wrong') {
+      S.wlist = Object.keys(S.wrong).filter(function(id){ return byId[id]; }).sort(function(a, b){ return order[a] - order[b]; });
+      S.rec2 = {}; S.pos.wrong = 0;
+    }
+    S.filter = f; pending = null; peek = false; lastDir = 0;
+    buildList(); save(); render(); window.scrollTo(0, 0);
+  }
+
+  function go(d){
+    clearTimeout(autoT);
+    var n = idx + d;
+    if (n < 0 || n >= list.length) return;
+    idx = n; S.pos[S.filter] = idx; pending = null; peek = false; lastDir = d;
+    save(); render(); window.scrollTo(0, 0);
+  }
+  function jump(i){ lastDir = 0; idx = i; S.pos[S.filter] = i; pending = null; peek = false; save(); render(); window.scrollTo(0, 0); }
+
+  function sameSet(a, b){ a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function(x, i){ return x === b[i]; }); }
+
+  function answer(q, pick){
+    if (S.mode !== 'do') return;
+    var R = recs(); if (R[q.id]) return;
+    var ok = q.t === 'm' ? sameSet(pick, q.a) : q.t === 'e' ? !!pick : pick === q.a;
+    R[q.id] = {p: pick, ok: ok};
+    if (ok) { if (S.filter === 'wrong') delete S.wrong[q.id]; }
+    else { S.wrong[q.id] = (S.wrong[q.id] || 0) + 1; try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {} }
+    pending = null; peek = false; lastDir = 0;
+    save(); render(!ok);
+    if (ok && S.auto && idx < list.length - 1) {
+      var at = idx; clearTimeout(autoT);
+      autoT = setTimeout(function(){ if (idx === at) go(1); }, q.t === 'e' ? 250 : 650);
+    }
+  }
+
+  function redo(q){ delete recs()[q.id]; pending = null; peek = false; lastDir = 0; save(); render(); }
+
+  var BLANK = /（\s*）|\(\s*\)|_{3,}/g;
+  function stemHTML(q, reveal){
+    var n = (q.q.match(BLANK) || []).length;
+    return esc(q.q).replace(BLANK, function(){
+      return (reveal && q.t === 's' && n === 1) ? '<span class="blank filled">' + esc(q.o[q.a]) + '</span>' : '<span class="blank"></span>';
+    });
+  }
+  function ansLetters(q){
+    if (q.t === 'j') return q.a === 0 ? '正确' : '错误';
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return LET[i]; }).join('');
+    return LET[q.a];
+  }
+  function ansText(q){
+    if (q.t === 'm') return q.a.slice().sort().map(function(i){ return q.o[i]; }).join('；');
+    if (q.t === 's') return q.o[q.a];
+    return '';
+  }
+
+  function optsHTML(q, r, reveal){
+    var labels = q.t === 'j' ? ['正确', '错误'] : q.o;
+    var correct = q.t === 'm' ? q.a : [q.a];
+    var picked = r ? (q.t === 'm' ? r.p : [r.p]) : (pending || []);
+    return '<div class="opts" role="group">' + labels.map(function(t, i){
+      var cls = 'opt', note = '';
+      var isC = correct.indexOf(i) > -1, isP = picked.indexOf(i) > -1;
+      if (reveal) {
+        if (isC) {
+          if (r && q.t === 'm' && !isP) { cls += ' is-miss'; note = '漏选'; }
+          else { cls += ' is-ok'; note = '正确答案'; }
+        } else if (r && isP) { cls += ' is-bad'; note = '你选的'; }
+      } else if (isP) cls += ' sel';
+      var bub = q.t === 'j' ? (i === 0 ? '✓' : '✗') : LET[i];
+      var aria = (q.t === 'm' && !reveal) ? ' aria-pressed="' + isP + '"' : '';
+      return '<button type="button" class="' + cls + '" data-i="' + i + '"' + (reveal ? ' disabled' : '') + aria + '>' +
+        '<span class="bub">' + bub + '</span><span class="txt">' + esc(t) + '</span>' +
+        (note ? '<span class="note">' + note + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function render(shakeWrong){
+    var R = recs();
+    renderTop(R);
+    var empty = list.length === 0;
+    $('qcard').hidden = empty; $('empty').hidden = !empty;
+    $('prev').disabled = empty || idx === 0;
+    $('next').disabled = empty;
+    if (empty) { $('next').textContent = '下一题'; return; }
+    var q = byId[list[idx]], r = R[q.id];
+    var learn = S.mode === 'learn';
+    var reveal = learn || !!r;
+
+    $('qtype').textContent = TN[q.t];
+    $('qsrc').hidden = q.src !== '真题';
+    $('qtag').hidden = !q.tag; $('qtag').textContent = q.tag || '';
+    $('qno').textContent = (idx + 1) + ' / ' + list.length;
+    $('qstem').innerHTML = stemHTML(q, reveal);
+
+    var body = '';
+    if (q.t === 'e') {
+      var show = learn || r || peek;
+      if (show) body = '<div class="essay"><div class="essay-h">参考答案</div>' + esc(q.a) + '</div>';
+      else body = '<button type="button" class="btn primary wide" id="peek">查看答案</button><p class="hint" style="margin-top:8px">先自己想一想，再点开对照。</p>';
+      if (!learn && peek && !r) body += '<div class="grade"><button type="button" class="btn" data-g="0">没记住</button><button type="button" class="btn primary" data-g="1">记住了</button></div>';
+    } else {
+      body = optsHTML(q, r, reveal);
+      if (q.t === 'm' && !reveal) {
+        var n = pending ? pending.length : 0;
+        body += '<p class="hint" style="margin-top:10px">多选题：选好全部答案后点提交。</p>' +
+          '<button type="button" class="btn primary wide" id="submit" style="margin-top:10px"' + (n ? '' : ' disabled') + '>' +
+          (n ? '提交答案（已选 ' + n + ' 项）' : '提交答案') + '</button>';
+      }
+    }
+    $('qbody').innerHTML = body;
+
+    var fb = $('fb'), html = '', cls = 'fb';
+    var exp = q.x ? '<p class="exp">解析：' + esc(q.x) + '</p>' : '';
+    var redoBtn = '<button type="button" class="linkbtn" id="redo">重做这题</button>';
+    if (r && !learn) {
+      if (q.t === 'e') { cls += r.ok ? ' ok' : ' bad'; html = '<p class="fb-h">' + (r.ok ? '已标记：记住了' : '已标记：没记住，已收进错题本') + '</p>' + redoBtn; }
+      else if (r.ok) { cls += ' ok'; html = '<p class="fb-h">✓ 回答正确</p>' + exp + redoBtn; }
+      else {
+        cls += ' bad';
+        var line = q.t === 'j' ? '这句话是<b>' + (q.a === 0 ? '对的' : '错的') + '</b>，正确答案：' + ansLetters(q)
+          : '正确答案：<b>' + ansLetters(q) + '</b>' + esc(ansText(q));
+        html = '<p class="fb-h">✗ 回答错误</p><p class="ans">' + line + '</p>' + exp + redoBtn;
+      }
+    } else if (learn && q.t !== 'e') {
+      cls += ' plain';
+      html = '<p class="ans">答案：<b>' + ansLetters(q) + '</b>' + (q.t === 'j' ? '' : esc(ansText(q))) + '</p>' + exp;
+    }
+    fb.className = cls; fb.innerHTML = html; fb.hidden = !html;
+
+    var last = idx === list.length - 1;
+    $('next').textContent = last ? '答题卡' : '下一题';
+
+    var card = $('qcard');
+    if (lastDir) { card.style.setProperty('--dx', (lastDir > 0 ? 14 : -14) + 'px'); card.classList.remove('slide'); void card.offsetWidth; card.classList.add('slide'); }
+    if (shakeWrong) {
+      var bad = card.querySelectorAll('.opt.is-bad');
+      for (var b = 0; b < bad.length; b++) bad[b].classList.add('shake');
+    }
+  }
+
+  function renderTop(R){
+    $('course').firstChild.nodeValue = C.title;
+    $('courseSub').textContent = C.sub;
+    $('modeDo').setAttribute('aria-pressed', S.mode === 'do');
+    $('modeLearn').setAttribute('aria-pressed', S.mode === 'learn');
+    var counts = {all: Q.length, s:0, m:0, j:0, e:0, wrong: wrongCount()};
+    Q.forEach(function(q){ counts[q.t]++; });
+    $('tabs').innerHTML = TABS.filter(function(t){ return t[0] === 'all' || t[0] === 'wrong' || counts[t[0]] > 0; }).map(function(t){
+      return '<button type="button" role="tab" class="tab' + (t[0] === 'wrong' ? ' wrong-tab' : '') + '" data-f="' + t[0] + '" aria-selected="' + (S.filter === t[0]) + '">' + t[1] + '<b>' + counts[t[0]] + '</b></button>';
+    }).join('');
+    var ok = 0, bad = 0;
+    list.forEach(function(id){ var r = R[id]; if (r) { if (r.ok) ok++; else bad++; } });
+    var n = list.length || 1;
+    $('pOk').style.width = (ok / n * 100) + '%';
+    $('pBad').style.width = (bad / n * 100) + '%';
+    $('progText').textContent = '已答 ' + (ok + bad) + ' / ' + list.length;
+    $('nOk').textContent = '✓' + ok; $('nBad').textContent = '✗' + bad;
+  }
+
+  function openSheet(id){ $(id).hidden = false; var f = $(id).querySelector('[data-close]'); if (f) f.focus(); }
+  function closeSheets(){ $('sheetCard').hidden = true; $('sheetSettings').hidden = true; disarm(); }
+  function sheetOpen(){ return !$('sheetCard').hidden || !$('sheetSettings').hidden; }
+
+  function openCard(){
+    var R = recs(), ok = 0, bad = 0, html = '', lastT = null;
+    var grouped = !S.shuffle && S.filter === 'all';
+    var cells = list.map(function(id, i){
+      var q = byId[id], r = R[id], c = 'cell';
+      if (r) { c += r.ok ? ' ok' : ' bad'; if (r.ok) ok++; else bad++; }
+      if (i === idx) c += ' cur';
+      var head = '';
+      if (grouped && q.t !== lastT) { head = (lastT ? '</div>' : '') + '<p class="grid-h">' + TN[q.t] + '</p><div class="grid">'; lastT = q.t; }
+      return head + '<button type="button" class="' + c + '" data-j="' + i + '" aria-label="第' + (i + 1) + '题">' + (i + 1) + '</button>';
+    }).join('');
+    html = grouped ? cells + '</div>' : '<div class="grid">' + cells + '</div>';
+    $('cardGrid').innerHTML = list.length ? html : '<p class="hint">这里还没有题目。</p>';
+    var done = ok + bad;
+    $('cardSum').textContent = '已答 ' + done + ' / ' + list.length + ' 题' + (done ? '，正确率 ' + Math.round(ok / done * 100) + '%' : '') + (bad ? '，答错 ' + bad + ' 题' : '');
+    openSheet('sheetCard');
+    var cur = $('cardGrid').querySelector('.cur'); if (cur) cur.scrollIntoView({block:'center'});
+  }
+
+  var armT = null;
+  function disarm(){ var b = $('clearAll'); b.classList.remove('armed'); b.textContent = '清空答题记录'; clearTimeout(armT); }
+
+  function openSettings(){
+    $('optShuffle').checked = !!S.shuffle; $('optAuto').checked = !!S.auto;
+    $('reshuffle').hidden = !S.shuffle;
+    $('about').textContent = C.note;
+    disarm(); openSheet('sheetSettings');
+  }
+
+  // 事件
+  $('tabs').addEventListener('click', function(e){ var b = e.target.closest('[data-f]'); if (b && b.dataset.f !== S.filter) setFilter(b.dataset.f); });
+  document.querySelector('.seg').addEventListener('click', function(e){ var b = e.target.closest('[data-mode]'); if (!b) return; S.mode = b.dataset.mode; pending = null; peek = false; lastDir = 0; save(); render(); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  $('next').addEventListener('click', function(){ if (idx >= list.length - 1) openCard(); else go(1); });
+  $('cardBtn').addEventListener('click', openCard);
+  $('btnSettings').addEventListener('click', openSettings);
+  $('backAll').addEventListener('click', function(){ setFilter('all'); });
+  $('cardGrid').addEventListener('click', function(e){ var b = e.target.closest('[data-j]'); if (!b) return; closeSheets(); jump(+b.dataset.j); });
+  document.querySelectorAll('.scrim').forEach(function(s){ s.addEventListener('click', function(e){ if (e.target === s || e.target.closest('[data-close]')) closeSheets(); }); });
+  $('optShuffle').addEventListener('change', function(e){ S.shuffle = e.target.checked; S.pos = {}; $('reshuffle').hidden = !S.shuffle; buildList(); save(); render(); });
+  $('optAuto').addEventListener('change', function(e){ S.auto = e.target.checked; save(); });
+  $('reshuffle').addEventListener('click', function(){ S.seed = (Math.random() * 1e9) >>> 0; S.pos[S.filter] = 0; buildList(); save(); render(); closeSheets(); });
+  $('clearAll').addEventListener('click', function(){
+    var b = $('clearAll');
+    if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = '再点一次确认清空'; armT = setTimeout(disarm, 4000); return; }
+    S.rec = {}; S.rec2 = {}; S.wrong = {}; S.wlist = []; S.pos = {};
+    if (S.filter === 'wrong') S.filter = 'all';
+    buildList(); save(); render(); closeSheets();
+  });
+
+  function pickOption(i){
+    var q = byId[list[idx]]; if (!q || S.mode !== 'do' || recs()[q.id]) return;
+    var n = q.t === 'j' ? 2 : (q.o ? q.o.length : 0);
+    if (i < 0 || i >= n) return;
+    if (q.t === 'm') {
+      pending = pending || [];
+      var k = pending.indexOf(i); if (k > -1) pending.splice(k, 1); else pending.push(i);
+      lastDir = 0; render();
+    } else if (q.t === 's' || q.t === 'j') answer(q, i);
+  }
+
+  $('qbody').addEventListener('click', function(e){
+    var q = byId[list[idx]]; if (!q) return;
+    var o = e.target.closest('.opt'); if (o && !o.disabled) { pickOption(+o.dataset.i); return; }
+    if (e.target.closest('#submit')) { if (pending && pending.length) answer(q, pending.slice()); return; }
+    if (e.target.closest('#peek')) { if (S.mode === 'do') { peek = true; lastDir = 0; render(); } return; }
+    var g = e.target.closest('[data-g]'); if (g) answer(q, g.dataset.g === '1');
+  });
+  $('fb').addEventListener('click', function(e){ if (e.target.closest('#redo')) redo(byId[list[idx]]); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (sheetOpen()) { if (e.key === 'Escape') closeSheets(); return; }
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') { go(1); e.preventDefault(); return; }
+    if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); return; }
+    var q = byId[list[idx]]; if (!q) return;
+    if (e.key === 'Enter' && e.target === document.body) {
+      if (q.t === 'm' && pending && pending.length && !recs()[q.id]) answer(q, pending.slice()); else go(1);
+      return;
+    }
+    var i = LET.indexOf(e.key.toUpperCase());
+    if (i < 0 && /^[1-8]$/.test(e.key)) i = +e.key - 1;
+    if (i >= 0 && e.key.length === 1) pickOption(i);
+  });
+
+  var sx = 0, sy = 0, st = 0;
+  $('main').addEventListener('touchstart', function(e){ var t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); }, {passive:true});
+  $('main').addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dy) < 50 && Date.now() - st < 600) go(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  buildList(); render();
+})();
+</script>
+
+</body>
+</html>
